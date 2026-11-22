@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>التفاعلات والمعادلات الكيميائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>/* layout: light header with lesson tabs + station stepper; stations are calm white cards; simulations sit in framed stages */
+:root{color-scheme:light;--bg:#f3f6f9;--paper:#fff;--ink:#1c2434;--mu:#5b6678;--line:#d3dbe6;--pri:#0d7a84;--pri2:#dff1f2;--acc:#d9480f;--acc2:#fff0e6;--ok:#17874f;--ok2:#e2f5ea;--bad:#cf2f45;--bad2:#fde9ec;--sun:#f2b100;--sun2:#fff5d1;--sim:#fbfdff;
+--ff:'Noto Naskh Arabic','Noto Serif','Traditional Arabic',Georgia,serif}
+:root[data-skin=green]{--bg:#edf4ee;--paper:#fcfffc;--ink:#16281f;--mu:#52655a;--line:#c5d8cb;--pri:#1d7a4e;--pri2:#dcefe2;--acc:#c42a1c;--acc2:#fde8e4;--sim:#f8fcf9}
+:root[data-skin=night]{color-scheme:dark;--bg:#0e1422;--paper:#171f33;--ink:#eef2fb;--mu:#a7b2c9;--line:#2d3a59;--pri:#4fd1c5;--pri2:#1b3440;--acc:#ffb454;--acc2:#3a2c18;--ok:#5ad79a;--ok2:#163526;--bad:#ff8090;--bad2:#3b1a22;--sun:#ffd166;--sun2:#39311a;--sim:#111a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.9 var(--ff)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+bdi[dir=ltr],.ltr{direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{margin:0;line-height:1.5;text-wrap:balance}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--line)}
+.top .in{max-width:1100px;margin:auto;padding:6px 16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:1.25rem;font-weight:700;flex:1 1 auto}.top h1 small{font-size:.8rem;font-weight:500;color:var(--mu);margin-inline-start:8px}
+.tb2{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:0 10px;font-size:.85rem;font-weight:600;line-height:1.9}
+.stars{background:var(--sun2);border:1.5px solid var(--sun);border-radius:99px;padding:0 12px;font-weight:700;font-size:.9rem}
+.steps{max-width:1100px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:6px 16px 8px;scrollbar-width:thin}
+.steps button{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:0 10px;font-size:.88rem;font-weight:600;white-space:nowrap;display:flex;gap:6px;align-items:center;line-height:2}
+.steps button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pri2);font-size:.78rem;line-height:1}
+.steps button.on{background:var(--pri);color:#fff;border-color:var(--pri)}.steps button.on b{background:#fff;color:var(--pri)}
+.steps button.star b{background:var(--sun);color:#1c2434}
+.steps button.grp{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.teams{max-width:1100px;margin:auto;padding:4px 16px 8px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.teams[hidden]{display:none}
+.team{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--sim)}
+.team input{width:6.5em;border:0;background:transparent;font-weight:700;text-align:center}.team b{font-size:1.5rem;min-width:1.6em;text-align:center;color:var(--acc)}
+.team button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-weight:700;line-height:1}
+main{max-width:1100px;margin:auto;padding:16px 16px 26px;display:grid;gap:14px}
+main>*,.card>*,.g2>*{min-width:0}
+.sth{display:flex;gap:12px;align-items:center}
+.sth .no{flex:none;width:54px;height:54px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:1.6rem;font-weight:700}
+.sth h2{font-size:1.6rem}.sth p{margin:0;color:var(--mu);font-size:1rem;line-height:1.6}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(20,35,70,.06);display:grid;gap:10px}
+.card>h3{font-size:1.2rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card>h3 .n,.n{background:var(--pri);color:#fff;border-radius:8px;padding:0 10px;font-size:.9rem;font-weight:700;line-height:1.8}
+.card.tint{background:var(--pri2)}.card.sun{background:var(--sun2)}
+.mu{color:var(--mu);font-size:.95rem;margin:0}.c{text-align:center}.m0{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.c{justify-content:center}.row.sb{justify-content:space-between}
+.btn{border:1.5px solid var(--ink);background:var(--paper);border-radius:10px;padding:0 16px;font-weight:700;line-height:2.1}
+.btn:hover{filter:brightness(.97)}.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}.btn.sun{background:var(--sun);border-color:var(--sun);color:#1c2434}
+.btn.sm{padding:0 10px;font-size:.88rem;line-height:1.9}.btn:disabled{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:0 14px;font-weight:600;font-size:.95rem;line-height:2}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}.chip.ok{background:var(--ok2);border-color:var(--ok);color:var(--ink)}.chip.no{background:var(--bad2);border-color:var(--bad);color:var(--ink)}
+.disc{border:2px dashed var(--ok);background:var(--ok2);border-radius:12px;padding:8px 14px}.disc[hidden],.warn[hidden],.card[hidden],div[hidden]{display:none}
+.disc b.t{color:var(--ok)}
+.warn{border:2px dashed var(--bad);background:var(--bad2);border-radius:12px;padding:8px 14px}
+.say{background:var(--pri2);border-radius:10px;padding:6px 14px}.say:empty{display:none}
+.cap{min-height:2.2em;text-align:center;font-weight:700;background:var(--sun2);border-radius:10px;padding:2px 12px}
+.big{font-size:1.4rem;font-weight:700}
+.eq{direction:ltr;unicode-bidi:isolate;font-size:1.45rem;font-weight:700;text-align:center;background:var(--bg);border-radius:10px;padding:4px 10px;overflow-x:auto;white-space:nowrap}
+sub.st{font-size:.55em;color:var(--mu);font-weight:600}.eq .cf{color:var(--acc)}
+.rl{border-radius:6px;padding:0 3px}
+.svgx{display:block;width:100%;height:auto;margin:auto;direction:ltr}.svgx text{font-family:var(--ff);fill:var(--ink)}
+.sim{border:1.5px solid var(--line);border-radius:14px;background:var(--sim);padding:6px;overflow:hidden}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px;align-items:start}
+/* molecules alive */
+.mv{transform-box:fill-box;transform-origin:center;animation:rock 4s ease-in-out infinite alternate}
+@keyframes rock{from{transform:translate(-2px,2px) rotate(-14deg)}to{transform:translate(2px,-2px) rotate(14deg)}}
+.nomo .mv{animation:none}
+/* balancer */
+.beq{direction:ltr;display:flex;gap:6px;align-items:flex-start;justify-content:safe center;overflow-x:auto;padding:4px 2px}
+.beq .op{align-self:flex-start;font-size:1.5rem;font-weight:700;padding-top:38px;flex:none}
+.term{flex:1 1 0;min-width:96px;max-width:200px;display:grid;gap:4px;justify-items:center}
+.hd{display:grid;gap:2px;justify-items:center}
+.cfr{display:flex;align-items:center;gap:2px}
+.sb1{width:30px;height:34px;border:1.5px solid var(--line);background:var(--pri2);border-radius:8px;font-weight:700;line-height:1}
+.cfi{width:46px;height:38px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);text-align:center;font-size:1.35rem;font-weight:700;color:var(--acc);padding:0}
+.cfi.ok{border-color:var(--ok);background:var(--ok2)}.cfi.no{border-color:var(--bad);background:var(--bad2)}
+.fm{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.term .mols{width:100%;border:1.5px dashed var(--line);border-radius:12px;background:var(--sim)}
+.cmp .beq{align-items:center;gap:8px;justify-content:flex-start}.cmp .beq .op{padding-top:0;align-self:center}
+.cmp .term{flex:0 0 auto;min-width:0;max-width:none}.cmp .hd{display:flex;gap:4px;align-items:center}
+.cmp .term .mols{width:128px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.tool{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:0 6px;width:168px;text-align:center}
+.tool.eqv{border-color:var(--ok);background:var(--ok2)}.tool .nm{font-size:.82rem;font-weight:700;direction:rtl;unicode-bidi:isolate;line-height:1.7}
+.verd{text-align:center;font-weight:700;border-radius:10px;padding:2px 10px}.verd:empty{display:none}
+.verd.ok{background:var(--ok2);color:var(--ok)}.verd.half{background:var(--sun2)}.verd.no{background:var(--bg);color:var(--mu)}
+/* sheet rows */
+.sheet{display:grid;gap:8px}
+.srow{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;display:grid;gap:4px;background:var(--paper)}
+.srow.done{border-color:var(--ok);background:var(--ok2)}
+.srow .tp{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.srow .tg{font-size:.85rem;font-weight:700;color:var(--pri)}.srow .ft{font-size:.9rem;font-weight:600}
+/* chambers / slots */
+.chm{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;direction:ltr}
+.chm>.box{border:2px solid var(--line);border-radius:14px;background:var(--sim);padding:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chm>.box>small{flex:1 1 100%;text-align:center;color:var(--mu);font-weight:700;direction:rtl;font-size:.82rem;line-height:1.4}
+.chm>.arw{align-self:center;font-size:1.8rem;font-weight:700;color:var(--acc)}
+.slot{display:grid;gap:3px;justify-items:center;width:132px}
+.slot .nm{font-size:.82rem;font-weight:700;direction:rtl;text-align:center;line-height:1.4;min-height:2.6em;display:grid;align-items:center}
+.slot .bx{min-width:96px;height:44px;border:2px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font-size:1.2rem;font-weight:700;background:var(--paper);padding:0 8px}
+.slot .bx.act{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}.slot .bx.full{border-style:solid}
+.slot .bx.ok{background:var(--ok2);border-color:var(--ok)}.slot .bx.no{background:var(--bad2);border-color:var(--bad)}.slot .bx.half{background:var(--sun2);border-color:var(--sun)}
+.sts{display:flex;gap:2px}.sts button{border:1.5px solid var(--line);background:var(--paper);border-radius:6px;font-size:.75rem;font-weight:700;padding:0 5px;line-height:1.6;font-family:Georgia,serif}
+.sts button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.bank{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{border:2px solid var(--ink);border-radius:10px;background:var(--paper);font-size:1.2rem;font-weight:700;padding:0 14px;line-height:1.9}.tile:disabled{opacity:.3}
+@media (max-width:640px){.chm{grid-template-columns:1fr}.chm>.arw{transform:rotate(90deg);justify-self:center}}
+/* activity ladder */
+.lad{display:grid;gap:2px;direction:rtl;font-size:.88rem}
+.lad div{display:flex;justify-content:space-between;gap:8px;border:1.5px solid var(--line);border-radius:7px;padding:0 10px;font-weight:600;background:var(--paper);line-height:1.6}
+.lad div.a{background:#ff8a66;color:#1c2434;border-color:#1c2434}.lad div.b{background:#35c6c0;color:#1c2434;border-color:#1c2434}
+.lad small{font-size:.78rem;font-weight:700;text-align:center;color:var(--mu);display:block;line-height:1.5}
+/* ions */
+.ions{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.ion{border:1.5px solid #1c2434;border-radius:10px;padding:0 12px;font-size:1.15rem;font-weight:700;min-width:58px;text-align:center;color:#1c2434}
+.ion.p{background:#ffd2c4}.ion.m{background:#cfe2ff}
+.stp{display:inline-flex;align-items:center;gap:6px;direction:ltr}
+.stp button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-weight:700;line-height:1}
+.meter{direction:ltr;display:flex;gap:10px;justify-content:center;font-weight:700;font-size:1.1rem}.meter .p{color:var(--acc)}.meter .m{color:#2563eb}
+/* key (decision) */
+.key{display:grid;gap:8px}.kq{border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;display:grid;gap:6px;background:var(--sim)}
+.kq.done{border-color:var(--ok)}.kq b.r{color:var(--ok)}
+.typ{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.typ[hidden]{display:none}
+.typ button{border:1.5px solid var(--ink);border-radius:12px;padding:4px;font-weight:700;background:var(--paper);line-height:1.6}
+.typ button small{display:block;font-size:.8rem;direction:ltr;color:var(--mu);font-family:Georgia,serif}
+.typ button.ok{background:var(--ok2);border-color:var(--ok)}.typ button.no{background:var(--bad2);border-color:var(--bad)}
+/* mcq */
+.q .qt{font-weight:700}.q .tg{display:inline-block;background:var(--ink);color:var(--paper);border-radius:7px;padding:0 8px;font-size:.78rem;margin-inline-end:6px;line-height:1.8}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:2px 12px;text-align:start;display:flex;gap:8px;align-items:center;font-weight:600}
+.opt i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--pri2);display:grid;place-items:center;font-size:.85rem;font-weight:700;line-height:1}
+.opt.ok{background:var(--ok2);border-color:var(--ok)}.opt.no{background:var(--bad2);border-color:var(--bad)}
+.exp{font-size:.95rem}.exp:empty{display:none}
+.score{font-size:1.2rem;font-weight:700;text-align:center;background:var(--sun2);border:1.5px solid var(--sun);border-radius:12px;padding:4px}
+.pbar{height:10px;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:var(--paper)}.pbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.xs{overflow-x:auto}table.tb{border-collapse:collapse;width:100%;font-size:.95rem}
+.tb th{background:var(--ink);color:var(--paper);padding:2px 8px}.tb td{border:1.5px solid var(--line);padding:2px 8px;text-align:center}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto 30px;padding:0 16px}
+.sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.sym button{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:2px 6px;display:grid;justify-items:center;min-height:78px;align-content:center;line-height:1.5}
+.sym button b{font-size:1.4rem;direction:ltr;font-family:Georgia,serif}.sym button span{font-size:.85rem;color:var(--mu)}
+@media (max-width:560px){body{font-size:17px}.sth .no{width:44px;height:44px;font-size:1.3rem}.sth h2{font-size:1.3rem}.eq{font-size:1.1rem}.card{padding:10px}
+ .beq{flex-wrap:wrap;overflow:visible;row-gap:10px}.bal:not(.cmp) .term{flex:0 0 40%;max-width:40%}.cfi{width:40px}.cmp .term .mols{width:96px}.tool{width:150px}}
+@media (prefers-reduced-motion:reduce){.mv{animation:none}*{transition:none!important}}
+.labg{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:12px;align-items:start}.labg>*{min-width:0}
+@media (max-width:640px){.labg{grid-template-columns:1fr}.lad{grid-template-columns:1fr 1fr}.lad small{grid-column:1/-1}.top{position:static}}
+</style></head><body>
+<header class="top"><div class="in"><h1>التفاعلات والمعادلات الكيميائية<small>الصف الأول الثانوي · الفصل 4</small></h1><button class="tb2" id="tmb">🏆 الفرق</button><button class="tb2" id="mot">⏸ أوقف حركة الجسيمات</button><button class="tb2" id="skin"></button><span class="stars" id="stars"></span></div>
+<div class="teams" id="teams" hidden><div class="team"><input id="tn1" value="الفريق الأول" aria-label="اسم الفريق الأول"><button data-d="-1" aria-label="أنقص">−</button><b>0</b><button data-d="1" aria-label="زد">+</button></div><div class="team"><input id="tn2" value="الفريق الثاني" aria-label="اسم الفريق الثاني"><button data-d="-1" aria-label="أنقص">−</button><b>0</b><button data-d="1" aria-label="زد">+</button></div><button class="tb2" data-r="1">تصفير</button></div>
+<nav class="steps" id="steps" aria-label="محطات الدرس"></nav></header>
+<main id="app"></main>
+<div class="nav"><button class="btn" id="pv">→ السابقة</button><span class="mu" id="pg"></span><button class="btn pri" id="nx">المحطة التالية ←</button></div>
+<script>
+/* ================= أدوات عامة ================= */
+let TICKS=[],_lt=0,MOTION=true;
+function _loop(t){const dt=Math.min(.05,Math.max(0,(t-(_lt||t))/1000));_lt=t;for(const f of TICKS.slice()){try{f(dt,t/1000)}catch(e){console.error(e);TICKS=TICKS.filter(x=>x!==f)}}requestAnimationFrame(_loop)}
+requestAnimationFrame(_loop);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const win=(t,a,b)=>ease(clamp((t-a)/(b-a),0,1));
+const FS=n=>(window.innerWidth<=560?n*1.4:n).toFixed(1);
+const SUBD='₀₁₂₃₄₅₆₇₈₉',SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const LI=s=>'⁦'+s+'⁩';
+const bd=s=>`<bdi dir="ltr">${s}</bdi>`;
+const subd=d=>d.split('').map(x=>SUBD[x]).join('');
+const F=f=>f.replace(/\((s|l|g|aq)\)/g,'<sub class="st">($1)</sub>').replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+subd(d));
+const FT=f=>f.replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+subd(d));
+const fb=f=>bd(F(f));
+const eqH=s=>`<bdi dir="ltr">${s.split(' ').map(w=>w==='->'?'→':/^\d+[A-Z(]/.test(w)?w.replace(/^(\d+)(.*)$/,(m,c,r)=>`<span class="cf">${c}</span>`+F(r)):F(w)).join(' ')}</bdi>`;
+/* معادلة ملوّنة بالأدوار: 2A{Na} + B{Cl2} -> 2A{Na}B{Cl} */
+const PCOL={A:'#ff8a66',B:'#35c6c0',X:'#ffc531',Y:'#b79bff',O:'#f0627a'};
+const roleBg=k=>k.length>1?`linear-gradient(90deg,${PCOL[k[0]]} 50%,${PCOL[k[1]]} 50%)`:PCOL[k];
+const eqRole=s=>`<bdi dir="ltr">${s.split(' ').map(w=>{if(w==='->')return'→';if(w==='+')return'+';const m=/^(\d*)(.*)$/.exec(w);return(m[1]?`<span class="cf">${m[1]}</span>`:'')+m[2].replace(/([ABXYO]{1,2})\{([^}]*)\}/g,(q,k,f)=>`<span class="rl" style="background:${roleBg(k)};color:#1c2434">${F(f)}</span>`).replace(/(^|>)([^<]+)(?=<|$)/g,(q,a,t)=>a+(a?t:F(t)))}).join(' ')}</bdi>`;
+const eqPlain=s=>s.replace(/[ABXYO]{1,2}\{([^}]*)\}/g,'$1').replace(/HOH/g,'H2O');
+/* عزل الرموز اللاتينية داخل النص العربي */
+const LA='[A-Za-z0-9][A-Za-z0-9\\u2070-\\u209f\\u00b2\\u00b3\\u00b9%]*(?:\\.\\d+)?';
+const LCH='(?:(?:\\s*[+=/\\u00d7\\u2192\\u2212:-]\\s*|\\s+)'+LA+')*';
+const LX=new RegExp(LA+LCH,'g');
+function isoLTR(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;
+ while(n=w.nextNode()){const p=n.parentNode;if(!p||!/[A-Za-z0-9]/.test(n.nodeValue))continue;if(p.closest&&p.closest('svg,input,script,style,template,bdi[dir=ltr],.ltr,.eq,.beq,.bank,.ions,.tools,.meter,.stp,.chm'))continue;a.push(n)}
+ a.forEach(t=>{const v=t.nodeValue;LX.lastIndex=0;let m,i=0,any=0;const f=document.createDocumentFragment();
+  while(m=LX.exec(v)){if(m.index>i)f.appendChild(document.createTextNode(v.slice(i,m.index)));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];f.appendChild(b);i=m.index+m[0].length;any=1}
+  if(any){if(i<v.length)f.appendChild(document.createTextNode(v.slice(i)));t.parentNode.replaceChild(f,t)}})}
+const put=(sel,html)=>{const el=typeof sel==='string'?$(sel):sel;if(!el)return;el.innerHTML=html;isoLTR(el)};
+const dig=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
+
+/* ================= العناصر والصيغ ================= */
+const COL={H:'#eef2f8',Li:'#d17ad6',C:'#3a4258',N:'#3b6fd6',O:'#e2493a',F:'#9be15d',Na:'#9a6bd8',Mg:'#3fae6a',Al:'#aeb9c4',Si:'#c9a56b',P:'#f08a24',S:'#f2c81e',Cl:'#37b24d',K:'#b05ad0',Ca:'#8fc7b3',Cr:'#6f8fb0',Mn:'#b58bb8',Fe:'#c9773a',Ni:'#6fae8f',Cu:'#d0803c',Zn:'#8fa3b8',Br:'#9a4a2a',Rb:'#a04fa8',Ag:'#cfd6dd',Sn:'#9fb0a8',I:'#6a3d9a',Ba:'#58c08c',Pt:'#d9dde2',Au:'#f0b90b',Pb:'#7b8494'};
+const EN={H:'الهيدروجين',Li:'الليثيوم',C:'الكربون',N:'النيتروجين',O:'الأكسجين',F:'الفلور',Na:'الصوديوم',Mg:'الماغنسيوم',Al:'الألومنيوم',Si:'السيليكون',P:'الفوسفور',S:'الكبريت',Cl:'الكلور',K:'البوتاسيوم',Ca:'الكالسيوم',Cr:'الكروم',Mn:'المنجنيز',Fe:'الحديد',Ni:'النيكل',Cu:'النحاس',Zn:'الخارصين',Br:'البروم',Rb:'الروبيديوم',Ag:'الفضة',Sn:'القصدير',I:'اليود',Ba:'الباريوم',Pt:'البلاتين',Au:'الذهب',Pb:'الرصاص'};
+const RAD={H:.62,C:.86,N:.82,O:.82,F:.8};const rad=e=>RAD[e]||1;
+const LIGHT=new Set(['H','S','Al','Ag','Pt','Ca','Zn','F','Au','Sn']);
+const INK='#1c2434';
+const _pc={};
+function parse(f){if(_pc[f])return _pc[f];let i=0;const n1=()=>{const m=/^\d+/.exec(f.slice(i));if(!m)return 1;i+=m[0].length;return +m[0]};
+ const grp=()=>{const o=[];while(i<f.length&&f[i]!==')'){if(f[i]==='('){i++;const g=grp();i++;const k=n1();for(let j=0;j<k;j++)o.push(...g)}else{const m=/^[A-Z][a-z]?/.exec(f.slice(i));if(!m||!(m[0] in COL))throw new Error('formula '+f);i+=m[0].length;const k=n1();for(let j=0;j<k;j++)o.push(m[0])}}return o};
+ const seq=grp(),cnt={},order=[];seq.forEach(e=>{if(!(e in cnt)){cnt[e]=0;order.push(e)}cnt[e]++});return _pc[f]={seq,cnt,order}}
+function parseEq(s){const side=t=>t.split(' + ').map(w=>{const m=/^(\d*)(.+?)(?:\((s|l|g|aq)\))?$/.exec(w.trim());return{c:+m[1]||1,f:m[2],st:m[3]||''}});const[a,b]=s.split(' -> ');return{r:side(a),p:side(b)}}
+const _sv={};
+function solve(s){if(_sv[s])return _sv[s];const eq=parseEq(s),sp=[...eq.r,...eq.p],R=eq.r.length,els=[...new Set(sp.flatMap(x=>parse(x.f).order))];
+ const M=els.map(e=>sp.map((x,i)=>(parse(x.f).cnt[e]||0)*(i<R?1:-1)));
+ for(let mx=1;mx<=16;mx++){const c=sp.map(()=>1);const rec=i=>{if(i===sp.length)return c.includes(mx)&&M.every(r=>r.reduce((t,v,j)=>t+v*c[j],0)===0);for(let v=1;v<=mx;v++){c[i]=v;if(rec(i+1))return true}return false};if(rec(0))return _sv[s]=c.slice()}return null}
+const withCoef=(s,c)=>{const eq=parseEq(s),sp=[...eq.r,...eq.p],R=eq.r.length;return sp.map((x,i)=>(i===R?'-> ':i?'+ ':'')+(c[i]>1?c[i]:'')+x.f+(x.st?'('+x.st+')':'')).join(' ')};
+
+/* أشكال الجسيمات */
+const row=(els,k=.9)=>{let x=0;const xs=els.map((e,i)=>{if(i)x+=(rad(els[i-1])+rad(e))*k;return x});return els.map((e,i)=>[e,xs[i]-x/2,0])};
+const ring=(els,R,a0=-Math.PI/2)=>els.map((e,i)=>{const a=i/els.length*2*Math.PI+a0;return[e,R*Math.cos(a),R*Math.sin(a)]});
+const rep=(e,n)=>Array(n).fill(e);
+const SH={H2O:[['O',0,-.25],['H',-1.05,.7],['H',1.05,.7]],H2O2:row(['H','O','O','H']),NH3:[['N',0,-.35],['H',-1.2,.55],['H',0,1.05],['H',1.2,.55]],
+ SO2:[['S',0,-.3],['O',-1.45,.6],['O',1.45,.6]],N2O:row(['N','N','O']),HCN:row(['H','C','N']),KCN:row(['K','C','N']),CO:row(['C','O']),
+ NaOH:row(['Na','O','H']),KOH:row(['K','O','H']),LiOH:row(['Li','O','H']),NaN3:row(['Na','N','N','N']),
+ NH4NO3:[['N',-1.9,0],['H',-1.9,-1.3],['H',-1.9,1.3],['H',-3.2,0],['H',-.75,-.1],['N',1.2,0],['O',1.2,-1.5],['O',1.2,1.5],['O',2.75,0]],
+ N2O5:[['O',0,0],['N',-1.5,0],['N',1.5,0],['O',-2.3,-1.3],['O',-2.3,1.3],['O',2.3,-1.3],['O',2.3,1.3]],
+ N2O4:[['N',-.8,0],['N',.8,0],['O',-1.7,-1.3],['O',-1.7,1.3],['O',1.7,-1.3],['O',1.7,1.3]],N2H4:[['N',-.8,0],['N',.8,0],['H',-1.5,-1.2],['H',-1.5,1.2],['H',1.5,-1.2],['H',1.5,1.2]],
+ HNO3:[['N',0,0],['O',0,-1.5],['O',1.3,.8],['O',-1.3,.8],['H',-2.3,1.5]],
+ H2SO4:[['S',0,0],...ring(rep('O',4),1.7,-Math.PI/4),['H',-2.2,-2.1],['H',2.2,2.1]],
+ CaCO3:[['Ca',-2.6,0],['C',0,0],...ring(rep('O',3),1.55,0)],KClO3:[['K',-2.7,0],['Cl',0,0],...ring(rep('O',3),1.7,0)],
+ AgNO3:[['Ag',-2.6,0],['N',0,0],...ring(rep('O',3),1.5,0)],P4:[['P',-.9,-.9],['P',.9,-.9],['P',-.9,.9],['P',.9,.9]],
+ P4O10:[['P',-.9,-.9],['P',.9,-.9],['P',-.9,.9],['P',.9,.9],...ring(rep('O',10),2.85)],
+ C2H6O:[['C',-1.6,0],['C',0,0],['O',1.55,0],['H',-1.7,-1.4],['H',-1.7,1.4],['H',-2.95,0],['H',0,-1.4],['H',0,1.4],['H',2.6,.5]]};
+function shape(f){if(SH[f])return SH[f];const p=parse(f),s=p.seq,o=p.order;let m;
+ if(s.length<=2)return SH[f]=row(s);
+ if(m=/^C(\d*)H(\d+)$/.exec(f)){const n=+m[1]||1,h=+m[2],a=[];for(let i=0;i<n;i++)a.push(['C',(i-(n-1)/2)*1.6,0]);let k=0;for(let i=0;i<n&&k<h;i++){a.push(['H',(i-(n-1)/2)*1.6,-1.4]);k++;if(k<h){a.push(['H',(i-(n-1)/2)*1.6,1.4]);k++}}if(k<h){a.push(['H',-(n-1)/2*1.6-1.4,0]);k++}if(k<h){a.push(['H',(n-1)/2*1.6+1.4,0]);k++}return SH[f]=a}
+ if(m=/^([A-Z][a-z]?)\(OH\)(\d)$/.exec(f)){const n=+m[2];return SH[f]=[[m[1],0,0],...ring(rep('O',n),1.75),...ring(rep('H',n),3)]}
+ if(o.length===2&&p.cnt[o[0]]===1&&!f.includes('(')){const n=p.cnt[o[1]];return SH[f]=n<=2?row([o[1],o[0],o[1]].slice(n===1?1:0)):[[o[0],0,0],...ring(rep(o[1],n),rad(o[0])+rad(o[1])-.15)]}
+ if(o.length===2&&p.cnt[o[1]]===1&&p.cnt[o[0]]===2&&!f.includes('('))return SH[f]=row([o[0],o[1],o[0]]);
+ if(o.length===2&&p.cnt[o[0]]===2&&p.cnt[o[1]]===3&&!f.includes('('))return SH[f]=row([o[1],o[0],o[1],o[0],o[1]]);
+ const c=Math.ceil(Math.sqrt(s.length*1.5));return SH[f]=s.map((e,i)=>[e,(i%c-(c-1)/2)*1.6,(Math.floor(i/c)-(Math.ceil(s.length/c)-1)/2)*1.6])}
+function bbox(sh){let a=1e9,b=-1e9,c=1e9,d=-1e9;sh.forEach(p=>{const r=rad(p[0]);a=Math.min(a,p[1]-r);b=Math.max(b,p[1]+r);c=Math.min(c,p[2]-r);d=Math.max(d,p[2]+r)});return{w:b-a,h:d-c,cx:(a+b)/2,cy:(c+d)/2}}
+const atomC=(e,x,y,u,lab)=>{const r=rad(e)*u,t=lab||e;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="${COL[e]}" stroke="${INK}" stroke-width="${u>9?2:1.2}"/>${r>=7.5?`<text y="${(r*.34).toFixed(1)}" font-size="${(r*(t.length>2?.7:t.length>1?.85:1.05)).toFixed(1)}" font-weight="700" text-anchor="middle" style="fill:${LIGHT.has(e)?INK:'#fff'}">${t}</text>`:''}</g>`};
+const sortR=a=>a.slice().sort((p,q)=>rad(q[0])-rad(p[0]));
+/* n جسيمات حيّة داخل صندوق */
+function molsSVG(f,n,W=150,H=104){const sh=shape(f),b=bbox(sh);let g='';
+ if(n>0){let u,cols,rows;for(u=15;u>=2.5;u-=.5){cols=Math.max(1,Math.floor(W/((b.w+.7)*u)));rows=Math.ceil(n/cols);if((b.w+.7)*u<=W&&rows*(b.h+.7)*u<=H)break}
+  cols=Math.ceil(n/rows);for(let m=0;m<n;m++){const cx=W/2+(m%cols-(cols-1)/2)*(b.w+.7)*u,cy=H/2+(Math.floor(m/cols)-(rows-1)/2)*(b.h+.7)*u;
+   g+=`<g class="mv" style="animation-delay:-${((m*1.7+f.length*.9)%4).toFixed(1)}s;animation-duration:${3+(m+f.length)%3}s">${sortR(sh).map(p=>atomC(p[0],cx+(p[1]-b.cx)*u,cy+(p[2]-b.cy)*u,u)).join('')}</g>`}}
+ return `<svg class="svgx" viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} من ${f}">${g}</svg>`}
+
+/* ================= أداة وزن المعادلة ================= */
+function seesaw(L,Rr){const a=clamp((Rr-L)*5,-15,15),ok=L===Rr,c=ok?'#17874f':'#cf2f45';
+ return `<svg viewBox="0 0 160 62" width="160" height="62" style="display:block;margin:auto"><path d="M80,58 l-10,0 l10,-22 l10,22 z" fill="#7b8494"/><g transform="rotate(${a} 80 34)"><line x1="18" y1="34" x2="142" y2="34" stroke="#7b8494" stroke-width="4" stroke-linecap="round"/>
+<circle cx="24" cy="20" r="14" fill="#fff" stroke="${c}" stroke-width="3"/><text x="24" y="26" font-size="16" font-weight="700" text-anchor="middle" style="font-family:Georgia,serif;fill:${INK}">${L}</text>
+<circle cx="136" cy="20" r="14" fill="#fff" stroke="${c}" stroke-width="3"/><text x="136" y="26" font-size="16" font-weight="700" text-anchor="middle" style="font-family:Georgia,serif;fill:${INK}">${Rr}</text></g>
+<text x="80" y="16" font-size="15" font-weight="700" text-anchor="middle" style="fill:${c}">${ok?'=':'≠'}</text></svg>`}
+/* o: compact صف واحد بخانات كتابة · mols الجسيمات · tools الموازين · live الحكم الفوري · blank خانات فارغة */
+function Balancer(host,str,o={}){const eq=parseEq(str),sp=[...eq.r,...eq.p],R=eq.r.length,els=[...new Set(sp.flatMap(x=>parse(x.f).order))],max=o.max||20;
+ let c=sp.map(()=>1),done=false,tools=o.tools!==false,mols=o.mols!==false;
+ host.className='bal'+(o.compact?' cmp':'');
+ host.innerHTML=`<div class="beq">${sp.map((s,i)=>`${i===R?'<div class="op">→</div>':i?'<div class="op">+</div>':''}<div class="term"><div class="hd"><span class="cfr">${o.compact?'':`<button class="sb1" data-d="-1" data-i="${i}" aria-label="أنقص">−</button>`}<input class="cfi" inputmode="numeric" maxlength="2" data-i="${i}" value="${o.blank?'':1}" aria-label="معامل ${s.f}">${o.compact?'':`<button class="sb1" data-d="1" data-i="${i}" aria-label="زد">+</button>`}</span><span class="fm">${F(s.f+(s.st?'('+s.st+')':''))}</span></div><div class="mols"></div></div>`).join('')}</div><div class="tools"></div><div class="verd"></div>`;
+ const ins=[...host.querySelectorAll('.cfi')],ms=[...host.querySelectorAll('.mols')],tl=host.querySelector('.tools'),vd=host.querySelector('.verd');
+ const counts=()=>els.map(e=>[e,sp.reduce((t,s,i)=>t+(i<R?c[i]*(parse(s.f).cnt[e]||0):0),0),sp.reduce((t,s,i)=>t+(i>=R?c[i]*(parse(s.f).cnt[e]||0):0),0)]);
+ const state=()=>{const bal=counts().every(x=>x[1]===x[2]),g=c.reduce(gcd);return bal?(g===1?2:1):0};
+ const draw=()=>{ms.forEach((m,i)=>{m.style.display=mols?'':'none';if(mols)m.innerHTML=molsSVG(sp[i].f,Math.min(c[i],24),o.compact?128:150,o.compact?84:104)});
+  tl.style.display=tools?'':'none';if(tools)tl.innerHTML=counts().map(k=>`<div class="tool${k[1]===k[2]?' eqv':''}"><div class="nm"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${COL[k[0]]};border:1.5px solid ${INK}"></span> ${k[0]} ${EN[k[0]]||''}</div>${seesaw(k[1],k[2])}</div>`).join('');
+  const st=state();if(o.live!==false){vd.className='verd '+(st===2?'ok':st===1?'half':'no');vd.textContent=st===2?'😀 موزونة! عدد ذرات كل عنصر متساوٍ في الطرفين':st===1?'موزونة… لكن اختصر المعاملات إلى أبسط نسبة':'🤔 ليست موزونة بعد'}
+  if(o.onChange)o.onChange(c,st);if(st===2&&!done&&o.live!==false){done=true;o.onOk&&o.onOk(c)}};
+ host.onclick=e=>{const b=e.target.closest('.sb1');if(!b)return;const i=+b.dataset.i;c[i]=clamp(c[i]+ +b.dataset.d,1,max);ins[i].value=c[i];draw()};
+ host.oninput=e=>{const x=e.target.closest('.cfi');if(!x)return;const v=dig(x.value);x.value=v;x.classList.remove('ok','no');c[+x.dataset.i]=clamp(+v||1,1,max);draw()};
+ draw();return{get:()=>c.slice(),state,counts,set:v=>{c=v.slice();ins.forEach((x,i)=>x.value=c[i]);draw()},opt:(k,v)=>{if(k==='mols')mols=v;else tools=v;draw()},
+  mark:ok=>ins.forEach(x=>{x.classList.toggle('ok',ok);x.classList.toggle('no',!ok)}),lock:()=>ins.forEach(x=>x.readOnly=true)}}
+
+/* ================= مشغّل الحركة ================= */
+function player(host,build,o={}){host.innerHTML=`<div class="sim pv"></div><div class="cap"></div><div class="row c"><button class="btn acc pp"></button><input type="range" min="0" max="100" value="0" aria-label="مرحلة التفاعل" style="flex:1 1 160px;max-width:340px;accent-color:#d9480f"></div>`;
+ const pv=host.querySelector('.pv'),pp=host.querySelector('.pp'),sl=host.querySelector('input'),cp=host.querySelector('.cap');let t=0,on=!!o.auto,tau=0,lastCap='';const upd=build(pv);if(!upd.cap)cp.style.display='none';
+ const fr=()=>{upd(t,MOTION?tau:0);sl.value=Math.round(t*100);if(upd.cap){const s=upd.cap(t);if(s!==lastCap){lastCap=s;put(cp,s)}}};
+ const set=p=>{on=p;pp.textContent=p?'⏸ أوقف':t>=1?'↺ أعد العرض':(o.label||'▶ شغّل التفاعل')};
+ pp.onclick=()=>{if(t>=1)t=0;set(!on)};sl.oninput=()=>{t=+sl.value/100;set(false);fr()};
+ const tick=(dt,T)=>{if(!pv.isConnected){TICKS=TICKS.filter(x=>x!==tick);return}tau=T;if(on){t+=dt*(o.speed||.26);if(t>=1){t=1;set(false)}}if(on||MOTION)fr()};TICKS.push(tick);set(on);fr();return{play:()=>{t=0;set(true)}}}
+
+/* حركة عامة: كل الذرات تعيد ترتيبها (للتكوين والاحتراق والتفكك) والجزيئات تتأرجح وهي ساكنة */
+function fitZone(Z,gs,u,force){const act=gs.map((g,i)=>({g,i})).filter(o=>o.g.k>0);if(!act.length)return{mols:[],labs:[]};
+ const wt=act.map(o=>Math.sqrt(o.g.k)*(o.g.b.w+1)),tot=wt.reduce((a,b)=>a+b,0);let x=Z.x;const mols=[],labs=[];
+ for(let a=0;a<act.length;a++){const g=act[a].g,W=Z.w*wt[a]/tot,cw=(g.b.w+1)*u,ch=(g.b.h+1)*u;let cols=Math.max(1,Math.floor(W/cw));const rows=Math.ceil(g.k/cols);
+  if(!force&&(cw>W+1||rows*ch>Z.h+1))return null;cols=Math.ceil(g.k/rows);
+  for(let m=0;m<g.k;m++)mols.push({gi:act[a].i,cx:x+W/2+(m%cols-(cols-1)/2)*cw,cy:Z.y+Z.h/2+(Math.floor(m/cols)-(rows-1)/2)*ch});labs.push({gi:act[a].i,x:x+W/2});x+=W}
+ return{mols,labs}}
+function animBuild(host,str,fx){const eq=parseEq(str),R=eq.r,P=eq.p;
+ const ZL={x:8,y:40,w:300,h:200},ZP={x:412,y:40,w:300,h:200};
+ const G=l=>l.map(s=>{const sh=shape(s.f);return{f:s.f,k:s.c,sh,b:bbox(sh)}});const gL=G(R),gP=G(P);let u,pL,pP;
+ for(u=22;u>=3;u-=.5){pL=fitZone(ZL,gL,u);pP=fitZone(ZP,gP,u);if(pL&&pP)break}if(!(pL&&pP)){u=3;pL=fitZone(ZL,gL,u,1);pP=fitZone(ZP,gP,u,1)}
+ const atoms=[],pool={};let mi=0;
+ gL.forEach((g,gi)=>pL.mols.filter(m=>m.gi===gi).forEach(m=>{mi++;g.sh.forEach(a=>(pool[a[0]]=pool[a[0]]||[]).push({c:[m.cx,m.cy],o:[(a[1]-g.b.cx)*u,(a[2]-g.b.cy)*u],ph:mi*1.9}))}));
+ gP.forEach((g,gi)=>pP.mols.filter(m=>m.gi===gi).forEach(m=>{mi++;g.sh.forEach(a=>{const s=pool[a[0]].shift();atoms.push({el:a[0],s,e:{c:[m.cx,m.cy],o:[(a[1]-g.b.cx)*u,(a[2]-g.b.cy)*u],ph:mi*1.9}})})}));
+ atoms.forEach((a,i)=>{a.bx=(i*37)%50-25;a.by=(i*53)%110-55;a.d=((i*29)%10)/10*.34});atoms.sort((p,q)=>rad(q.el)-rad(p.el));
+ const lab=(x,t,c)=>`<text class="${c}" x="${x.toFixed(0)}" y="266" font-size="${FS(16)}" font-weight="700" text-anchor="middle">${t}</text>`;
+ host.innerHTML=`<svg class="svgx" style="max-width:820px" viewBox="0 0 720 280" role="img" aria-label="حركة الذرات في التفاعل"><text x="158" y="24" font-size="${FS(15)}" font-weight="700" text-anchor="middle">قبل التفاعل</text><text x="562" y="24" font-size="${FS(15)}" font-weight="700" text-anchor="middle">بعد التفاعل</text>
+<path d="M332,140 h50 m-12,-11 l12,11 l-12,11" stroke="#d9480f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text class="fx" x="358" y="118" font-size="30" text-anchor="middle">${fx||''}</text>
+${pL.labs.map(l=>lab(l.x,(R[l.gi].c>1?R[l.gi].c+' ':'')+FT(R[l.gi].f),'l0')).join('')}${pP.labs.map(l=>lab(l.x,(P[l.gi].c>1?P[l.gi].c+' ':'')+FT(P[l.gi].f),'l1')).join('')}<g class="ats">${atoms.map(a=>atomC(a.el,0,0,u)).join('')}</g></svg>`;
+ const AG=[...host.querySelectorAll('.ats>g')],L0=[...host.querySelectorAll('.l0')],L1=[...host.querySelectorAll('.l1')],FX=host.querySelector('.fx');
+ const pos=(m,tau,w)=>{const th=.24*Math.sin(tau*1.1+m.ph)*w,c=Math.cos(th),s=Math.sin(th);return[m.c[0]+m.o[0]*c-m.o[1]*s+2.5*Math.sin(tau*.8+m.ph)*w,m.c[1]+m.o[0]*s+m.o[1]*c+2.5*Math.cos(tau*.9+m.ph)*w]};
+ return(t,tau)=>{AG.forEach((g,i)=>{const a=atoms[i],tl=clamp((t-a.d)/.66,0,1),e=ease(tl),bw=Math.sin(Math.PI*tl),p=pos(a.s,tau,1),q=pos(a.e,tau,1);
+   g.setAttribute('transform',`translate(${(p[0]+(q[0]-p[0])*e+a.bx*bw).toFixed(1)} ${(p[1]+(q[1]-p[1])*e+a.by*bw).toFixed(1)})`)});
+  L0.forEach(l=>l.setAttribute('opacity',clamp(1-t*3,0,1).toFixed(2)));L1.forEach(l=>l.setAttribute('opacity',clamp(t*4-3,0,1).toFixed(2)));FX.setAttribute('opacity',(Math.sin(Math.PI*clamp(t,0,1))).toFixed(2))}}
+
+/* ================= الإحلال: أيونات تتبادل في أماكنها ================= */
+const CHG={Li:1,Na:1,K:1,Rb:1,Ag:1,H:1,Ca:2,Ba:2,Mg:2,Zn:2,Fe:2,Ni:2,Sn:2,Pb:2,Cu:2,Mn:2,Pt:2,Al:3,Au:3};
+const AN={F:1,Cl:1,Br:1,I:1,NO3:1,OH:1,CN:1,SO4:2,CO3:2,PO4:3},POLY=new Set(['NO3','OH','CN','SO4','CO3','PO4']);
+const ANC={Cl:'#8fdc9b',Br:'#d39a7c',I:'#bda6e6',F:'#cdf094',NO3:'#9cc0ff',SO4:'#ffe07a',OH:'#ffaa9f',CO3:'#cfd6e0',CN:'#a6e4dc',PO4:'#f6c095'};
+function comp(c,a){if(c==='H'&&a==='OH')return'H2O';const x=CHG[c],y=AN[a],l=x*y/gcd(x,y),nc=l/x,na=l/y;return c+(nc>1?nc:'')+(POLY.has(a)&&na>1?'('+a+')'+na:a+(na>1?na:''))}
+const unitN=(c,a)=>{const x=CHG[c],y=AN[a],l=x*y/gcd(x,y);return[l/x,l/y]};
+/* هندسة الوحدة: v أيونات موجبة، k أيونات سالبة (بوحدة u) */
+function geo(v,k){const s=2.05;
+ if(v===1&&k===1)return{V:[[-s/2,0]],K:[[s/2,0]],w:4.3,h:2.2};
+ if(v===1&&k===2)return{V:[[0,0]],K:[[-s,0],[s,0]],w:6.4,h:2.2};
+ if(v===2&&k===1)return{V:[[-s,0],[s,0]],K:[[0,0]],w:6.4,h:2.2};
+ if(v===1&&k===3)return{V:[[0,.2]],K:[[0,-1.75],[1.85,1.2],[-1.85,1.2]],w:6,h:4.9};
+ if(v===3&&k===1)return{V:[[0,-1.75],[1.85,1.2],[-1.85,1.2]],K:[[0,.2]],w:6,h:4.9};
+ if(v===2&&k===3)return{V:[[-s,0],[s,0]],K:[[-2*s,0],[0,0],[2*s,0]],w:10.5,h:2.2};
+ if(v===3&&k===2)return{V:[[-2*s,0],[0,0],[2*s,0]],K:[[-s,0],[s,0]],w:10.5,h:2.2};
+ const n=v+k,V=[],K=[];for(let i=0;i<n;i++)(i%2?V.length<v?V:K:K.length<k?K:V).push([(i-(n-1)/2)*s,0]);return{V,K,w:n*s+.3,h:2.2}}
+function layU(cx,cy,n,g,u){const V=[],K=[];for(let i=0;i<n;i++){const y=cy+(i-(n-1)/2)*(g.h+.7)*u;g.V.forEach(p=>V.push([cx+p[0]*u,y+p[1]*u]));g.K.forEach(p=>K.push([cx+p[0]*u,y+p[1]*u]))}return{V,K}}
+const byY=a=>a.slice().sort((p,q)=>p[1]-q[1]||p[0]-q[0]);
+const pairs=(n,x,cy,u,di,r=1)=>{const o=[];if(di){for(let i=0;i<n;i++){const j=Math.floor(i/2),m=Math.ceil(n/2);o.push([x+(i%2?.9:-.9)*r*u,cy+(j-(m-1)/2)*2.6*u])}}else{const cols=n>4?2:1,rows=Math.ceil(n/cols);for(let i=0;i<n;i++)o.push([x+((i%cols)-(cols-1)/2)*2.1*u,cy+(Math.floor(i/cols)-(rows-1)/2)*2.2*u])}return o};
+function ionG(o,x,y,u){if(o.k==='an'){const w=(o.lab.length>2?2.5:2.05)*u,h=1.75*u;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h/2).toFixed(1)}" fill="${o.col}" stroke="${INK}" stroke-width="2"/><text y="${(u*.33).toFixed(1)}" font-size="${(u*(o.lab.length>3?.78:.92)).toFixed(1)}" font-weight="700" text-anchor="middle" style="fill:${INK}">${o.lab}</text></g>`}
+ return atomC(o.el,x,y,u*(o.sc||1),o.lab)}
+/* مشهد عام من أجسام لها موضع بداية ونهاية ونافذة زمنية */
+function sceneRun(host,objs,o){const W=720,H=o.H||300,u=o.u;
+ return Object.assign((t,tau)=>{let g='';
+  (o.labels||[]).forEach(l=>{const op=l.w?win(t,l.w[0],l.w[1])*(l.out?-1:1)+(l.out?1:0):1;g+=`<text x="${l.x}" y="${l.y}" font-size="${FS(l.s||14)}" font-weight="700" text-anchor="middle" opacity="${op.toFixed(2)}"${l.c?` style="fill:${l.c}"`:''}>${l.t}</text>`});
+  if(o.flash){const k=clamp((t-o.flash.a)/.22,0,1);if(k>0&&k<1)o.flash.at.forEach(p=>g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(u*(1+2.2*k)).toFixed(1)}" fill="none" stroke="#d9480f" stroke-width="3" opacity="${(1-k).toFixed(2)}"/>`)}
+  objs.forEach((b,i)=>{let x,y;if(b.nr){const m=Math.sin(Math.PI*clamp(t,0,1));x=b.p0[0]+(b.pm[0]-b.p0[0])*m;y=b.p0[1]+(b.pm[1]-b.p0[1])*m}
+   else{const e=win(t,b.a,b.b),bw=Math.sin(Math.PI*clamp((t-b.a)/(b.b-b.a),0,1));x=b.p0[0]+(b.p1[0]-b.p0[0])*e;y=b.p0[1]+(b.p1[1]-b.p0[1])*e+(b.bow||0)*bw;if(b.dy2)y+=b.dy2*win(t,.8,1)}
+   const ph=(b.grp||i)*1.7;x+=1.8*Math.sin(tau*1.1+ph);y+=1.8*Math.cos(tau*.9+ph);g+=ionG(b,x,y,u)});
+  host.innerHTML=`<svg class="svgx" style="max-width:860px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'حركة التفاعل'}">${g}</svg>`},{cap:o.cap})}
+/* إحلال بسيط: A حرّ يأخذ مكان B داخل المركب
+   c:{A,B,X, water, hal, nr}  — فلز: A,B فلزان و X أيون سالب · هالوجين: A,B هالوجينان و X=Na · ماء: A فلز قلوي، B=H، X=OH */
+function replScene(host,c){let vb,kb,va,ka,n0,n1,diA=false,diB=false;
+ if(c.hal){vb=kb=va=ka=1;n0=n1=2;diA=diB=true}
+ else if(c.water){vb=kb=va=ka=1;n0=n1=2;diB=true}
+ else{[vb,kb]=unitN(c.B,c.X);[va,ka]=unitN(c.A,c.X);const l=kb*ka/gcd(kb,ka);n0=l/kb;n1=l/ka}
+ const g0=geo(vb,kb),g1=geo(va,ka),rows=Math.max(n0,n1),u=Math.min(24,220/(rows*(Math.max(g0.h,g1.h)+.7)),300/Math.max(g0.w,g1.w));
+ const L0=layU(360,160,n0,g0,u),L1=layU(360,160,n1,g1,u),nA=n1*va,nB=n0*vb,objs=[];
+ const mk=(sym,isAn)=>isAn&&!c.hal?{k:'an',lab:FT(sym),col:ANC[sym]||'#ddd'}:{k:'cat',el:sym,lab:sym};
+ /* الماء: OH تُرسم ذرتين O و H، والمتغيّر يلتصق بالأكسجين */
+ const K0=byY(L0.K),K1=byY(L1.K),V0=byY(L0.V),V1=byY(L1.V);
+ const slotW=(Kp,el)=>{const d=(rad(el)+.82)*.9*u;return[Kp[0]-.2*u-.83*d,Kp[1]-.15*u+.56*d]};
+ K0.forEach((p,i)=>{if(c.water){const O=[p[0]-.2*u,p[1]-.15*u];objs.push({k:'cat',el:'O',lab:'O',p0:O,p1:O,a:0,b:1,grp:i+1});objs.push({k:'cat',el:'H',lab:'H',p0:[O[0]+1.0*u,O[1]+.72*u],p1:[O[0]+1.0*u,O[1]+.72*u],a:0,b:1,grp:i+1})}
+  else objs.push(Object.assign(mk(c.X,!c.hal),{p0:p,p1:c.nr?p:K1[i],a:.35,b:.62,grp:i+1}))});
+ const v0=c.water?K0.map(p=>slotW(p,'H')):V0,v1=c.water?K0.map(p=>slotW(p,c.A)):V1;
+ const endB=pairs(nB,628,160,u,diB,rad(c.B)),stA=pairs(nA,92,160,u,diA,rad(c.A));
+ v0.forEach((p,i)=>objs.push(Object.assign(mk(c.B,c.hal),{p0:p,p1:c.nr?p:endB[i],a:.42,b:.92,bow:(i%2?26:-26),grp:c.nr||c.water?i+1:20+i})));
+ stA.forEach((p,i)=>objs.push(Object.assign(mk(c.A,c.hal),c.nr?{p0:p,pm:[p[0]+150,p[1]],nr:1}:{p0:p,p1:v1[i],a:.02,b:.52,grp:40+(diA?Math.floor(i/2):i)})));
+ const nm=s=>c.hal?FT(s+'2'):s,cmp0=c.water?'H₂O':c.hal?'Na'+c.B:FT(comp(c.B,c.X)),cmp1=c.water?c.A+'OH':c.hal?'Na'+c.A:FT(comp(c.A,c.X)),outN=c.water?'H₂':nm(c.B);
+ return sceneRun(host,objs,{u,aria:'إحلال بسيط',flash:c.nr?null:{a:.42,at:v0},
+  labels:c.nr?[{x:92,y:26,t:'العنصر الحر '+nm(c.A)},{x:360,y:26,t:'المركب '+cmp0},{x:360,y:288,t:'NR  لا يحدث تفاعل',w:[.55,.8],c:'#cf2f45',s:18}]:
+   [{x:92,y:26,t:'العنصر الحر '+nm(c.A)},{x:360,y:26,t:'المركب '+cmp0,w:[.5,.7],out:1},{x:360,y:26,t:'المركب الجديد '+cmp1,w:[.6,.8]},{x:628,y:26,t:'خرج حرًّا: '+outN,w:[.75,.95]}],
+  cap:t=>c.nr?(t<.4?`${nm(c.A)} يقترب من المركب ويحاول…`:t<.9?`…لكنه أقل نشاطًا من ${c.B}، فلا يستطيع أن يطرده.`:`لم يتغير شيء: نكتب NR.`):
+   t<.05?`اضغط «شغّل» وراقب: من سيأخذ مكان من؟`:t<.42?`${c.hal?'ذرات '+c.A:'ذرة '+c.A} تقترب من المركب ${bd(cmp0)}`:t<.7?`${c.A} أنشط من ${c.B}: يطرده ويأخذ <b>مكانه نفسه</b> في المركب`:`${c.A} حلّ محل ${c.B} ← المركب الجديد ${bd(cmp1)}، و ${c.B} خرج ${diB?'وكوّن جزيئات '+bd(outN):'عنصرًا حرًّا'}`})}
+/* إحلال مزدوج: الأيونان السالبان يتبادلان موقعيهما. d:{A,X,B,Y,out,kind} و c المعاملات */
+function dblScene(host,d,c){const[va,ka]=unitN(d.A,d.X),[vb,kb]=unitN(d.B,d.Y),[va2,ka2]=unitN(d.A,d.Y),[vb2,kb2]=unitN(d.B,d.X);
+ const gs=[geo(va,ka),geo(vb,kb),geo(va2,ka2),geo(vb2,kb2)],rows=Math.max(...c),u=Math.min(19,220/(rows*2.9),290/Math.max(...gs.map(g=>g.w)),220/Math.max(...gs.map((g,i)=>c[i]*(g.h+.7))));
+ const L=[layU(190,150,c[0],gs[0],u),layU(530,150,c[1],gs[1],u),layU(190,150,c[2],gs[2],u),layU(530,150,c[3],gs[3],u)],objs=[];
+ const dyL=d.out==='AY'?[30,0,-34][d.kind]:0,dyR=d.out==='BX'?[30,0,-34][d.kind]:0;
+ const add=(sym,an,P0,P1,a,b,bow,dy,gb)=>{const p0=byY(P0),p1=byY(P1);p0.forEach((p,i)=>objs.push({k:an?'an':'cat',el:sym,lab:FT(sym)+(an?(AN[sym]>1?SUPD[AN[sym]]:'')+'⁻':(CHG[sym]>1?SUPD[CHG[sym]]:'')+'⁺'),col:ANC[sym],sc:sym==='H'?1.25:1,p0:p,p1:p1[i],a,b,bow,dy2:dy,grp:gb+i}))};
+ add(d.A,0,L[0].V,L[2].V,.3,.62,0,dyL,1);add(d.B,0,L[1].V,L[3].V,.3,.62,0,dyR,20);
+ add(d.X,1,L[0].K,L[3].K,.12,.72,-70,dyR,40);add(d.Y,1,L[1].K,L[2].K,.12,.72,70,dyL,60);
+ const stt=k=>k===d.out?['s','l','g'][d.kind]:'aq',full=withCoef(`${comp(d.A,d.X)}(aq) + ${comp(d.B,d.Y)}(aq) -> ${comp(d.A,d.Y)}(${stt('AY')}) + ${comp(d.B,d.X)}(${stt('BX')})`,c);
+ const N={AX:FT(comp(d.A,d.X)),BY:FT(comp(d.B,d.Y)),AY:FT(comp(d.A,d.Y)),BX:FT(comp(d.B,d.X))},tag=['↓ راسب','ماء','↑ غاز'][d.kind],ox=d.out==='AY'?190:530;
+ return sceneRun(host,objs,{u,H:310,aria:'إحلال مزدوج',labels:[{x:190,y:24,t:N.AX,w:[.3,.55],out:1},{x:530,y:24,t:N.BY,w:[.3,.55],out:1},{x:190,y:24,t:N.AY,w:[.65,.8]},{x:530,y:24,t:N.BX,w:[.65,.8]},
+   {x:360,y:156,t:'+',s:22},{x:ox,y:d.kind===2?44:292,t:tag,w:[.85,1],c:'#d9480f',s:17}],
+  cap:t=>t<.05?'مركّبان في المحلول، كلٌّ منهما أيون موجب مع أيون سالب.':t<.3?'الأيونان السالبان يتركان شريكيهما…':t<.75?`${bd(FT(d.X)+'⁻')} يذهب إلى ${bd(d.B)}، و ${bd(FT(d.Y)+'⁻')} يذهب إلى ${bd(d.A)}: <b>تبادلا الموقعين</b>`:`الناتجان ${bd(N.AY)} و ${bd(N.BX)}. ${bd(d.out==='AY'?N.AY:N.BX)}: ${['راسب يغادر المحلول','ماء','غاز يتصاعد'][d.kind]}`+(t>=.97?`<div class="eq" style="margin-top:4px">${eqH(full)}</div>`:'')})}
+
+/* ================= نمط التفاعل بالمكعبات ================= */
+const PAT={syn:{b:[['A',120,430,-30],['B',220,474,30]],pl:[170],pr:[]},dec:{b:[['A',148,410,-30],['B',192,520,30]],pl:[],pr:[465]},
+ comb:{b:[['A',110,420,-30],['O',215,464,30]],pl:[165],pr:[],fire:1},single:{b:[['A',80,410,-46],['B',185,540,40],['X',229,454,0]],pl:[132],pr:[497]},
+ double:{b:[['A',60,390,0],['X',104,544,-52],['B',190,500,0],['Y',234,434,52]],pl:[147],pr:[467]}};
+function patSVG(type,t,tau){const P=PAT[type],e=ease(clamp(t,0,1)),bw=Math.sin(Math.PI*clamp(t,0,1));let g='';
+ P.b.forEach((b,i)=>{const x=b[1]+(b[2]-b[1])*e,y=70+b[3]*bw+2*Math.sin(tau*1.2+i),tx=b[0]==='O'?'O₂':b[0];g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-22" y="-22" width="44" height="44" rx="10" fill="${PCOL[b[0]]}" stroke="${INK}" stroke-width="2"/><text y="7" font-size="${tx.length>1?17:21}" font-weight="700" text-anchor="middle" style="fill:${INK};font-family:Georgia,serif">${tx}</text></g>`});
+ P.pl.forEach(x=>g+=`<text x="${x}" y="78" font-size="24" font-weight="700" text-anchor="middle">+</text>`);P.pr.forEach(x=>g+=`<text x="${x}" y="78" font-size="24" font-weight="700" text-anchor="middle" opacity="${clamp(t*4-3,0,1).toFixed(2)}">+</text>`);
+ if(P.fire)g+=`<text x="530" y="82" font-size="34" text-anchor="middle" opacity="${clamp(t*4-3,0,1).toFixed(2)}">🔥</text>`;
+ return `<svg class="svgx" style="max-width:600px" viewBox="0 0 600 140" role="img" aria-label="نمط التفاعل"><path d="M290,70 h44 m-11,-10 l11,10 l-11,10" stroke="#d9480f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${g}</svg>`}
+const patBuild=type=>h=>(t,tau)=>h.innerHTML=patSVG(type,t,tau);
+
+/* ================= أسئلة الاختيار ================= */
+const LET=['أ','ب','ج','د'];
+function MCQ(q,i){const o=shuf(q.slice(2,6));return `<div class="card q" data-c="${o.indexOf(q[2])}"><div class="qt"><span class="tg">${q[0]}</span>${i?i+'. ':''}${q[1]}</div><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}"><i>${LET[j]}</i><span>${x}</span></button>`).join('')}</div><div class="exp"></div><template>${q[6]}</template></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q');if(!q||q.dataset.d)return;q.dataset.d=1;const ok=+b.dataset.j===+q.dataset.c;
+ q.querySelectorAll('.opt')[q.dataset.c].classList.add('ok');if(!ok)b.classList.add('no');put(q.querySelector('.exp'),(ok?'✓ أحسنت! ':'✗ ')+q.querySelector('template').innerHTML);
+ q.dispatchEvent(new CustomEvent('answered',{bubbles:true,detail:{ok}}))});
+const chipsHTML=(id,labels,on)=>`<div class="chips" id="${id}">${labels.map((l,i)=>`<button class="chip${i===on?' on':''}" data-i="${i}">${l}</button>`).join('')}</div>`;
+const bindChips=(id,fn)=>{const el=$('#'+id);if(!el)return;el.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;el.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));fn(+c.dataset.i,c)}};
+
+/* ================= المحطات، النجوم، المظهر، الفرق ================= */
+let SC=[],cur=0,STAR={};const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}};
+STAR=store('rx2-stars')||{};
+function award(i){if(STAR[i])return;STAR[i]=1;store('rx2-stars',STAR);rail()}
+const GR=[['الدرس 4-1: تمثيل التفاعلات ووزن المعادلات',[0,1,2,3]],['الدرس 4-2: تصنيف التفاعلات',[4,5,6,7]],['الختام',[8]]];
+function rail(){$('#steps').innerHTML=GR.map(g=>`<button class="grp" data-i="${g[1][0]}">${g[0]}</button>`+g[1].map(i=>`<button data-i="${i}" class="${i===cur?'on':''}${STAR[i]?' star':''}"><b>${STAR[i]?'★':i+1}</b>${SC[i].t}</button>`).join('')).join('');
+ $('#stars').textContent=LI('★ '+Object.keys(STAR).length+' / '+SC.length)}
+function go(i){TICKS=[];cur=i;const s=SC[i];$('#app').innerHTML=`<div class="sth"><div class="no">${i+1}</div><div><h2>${s.t}</h2><p>${s.s}</p></div></div>`+s.h();isoLTR($('#app'));s.i&&s.i();rail();
+ const ob=$('#steps button.on');ob&&ob.scrollIntoView({inline:'center',block:'nearest'});$('#pv').disabled=i===0;$('#nx').disabled=i===SC.length-1;$('#pg').textContent=LI(`${i+1} / ${SC.length}`);window.scrollTo({top:0})}
+const SKINS=[['','فاتح'],['green','أخضر'],['night','ليلي']];
+function initChrome(){let sk=store('rx2-skin')||0;const ap=()=>{document.documentElement.dataset.skin=SKINS[sk][0];$('#skin').textContent='🎨 المظهر: '+SKINS[sk][1]};ap();
+ $('#skin').onclick=()=>{sk=(sk+1)%SKINS.length;store('rx2-skin',sk);ap()};
+ $('#mot').onclick=()=>{MOTION=!MOTION;document.body.classList.toggle('nomo',!MOTION);$('#mot').textContent=MOTION?'⏸ أوقف حركة الجسيمات':'▶ حرّك الجسيمات'};
+ $('#tmb').onclick=()=>{$('#teams').hidden=!$('#teams').hidden};
+ $('#teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){$$('#teams b').forEach(x=>x.textContent=0);return}const o=b.parentNode.querySelector('b');o.textContent=Math.max(0,+o.textContent+ +b.dataset.d)};
+ $('#steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1)}
+
+const wordEq=(r,p)=>'<bdi dir="ltr" class="weq">'+r.map(x=>'<bdi>'+x+'</bdi>').join(' + ')+' → '+p.map(x=>'<bdi>'+x+'</bdi>').join(' + ')+'</bdi>';
+/* ================================================================
+   1) من النموذج إلى المعادلة
+   ================================================================ */
+const T1=[
+ {txt:'يتفاعل غاز الميثان مع غاز الأكسجين فينتج غاز ثاني أكسيد الكربون وبخار الماء.',eq:'CH4(g) + O2(g) -> CO2(g) + H2O(g)',nm:['الميثان','الأكسجين','ثاني أكسيد الكربون','الماء'],x:['CO','H2','C']},
+ {txt:'يتفاعل الألومنيوم الصلب مع البروم السائل فينتج بروميد الألومنيوم الصلب.',eq:'Al(s) + Br2(l) -> AlBr3(s)',nm:['الألومنيوم','البروم','بروميد الألومنيوم'],x:['Br','AlBr','Al2']},
+ {txt:'يتفاعل الكربون الصلب مع الكبريت الصلب لتكوين ثاني كبريتيد الكربون السائل.',eq:'C(s) + S(s) -> CS2(l)',nm:['الكربون','الكبريت','ثاني كبريتيد الكربون'],x:['CS','S2','Ca']},
+ {txt:'يتفكك غاز بروميد الهيدروجين إلى غاز الهيدروجين وغاز البروم.',eq:'HBr(g) -> H2(g) + Br2(g)',nm:['بروميد الهيدروجين','الهيدروجين','البروم'],x:['H','Br','H2Br']},
+ {txt:'يتفاعل غاز أول أكسيد الكربون مع غاز الأكسجين فينتج غاز ثاني أكسيد الكربون.',eq:'CO(g) + O2(g) -> CO2(g)',nm:['أول أكسيد الكربون','الأكسجين','ثاني أكسيد الكربون'],x:['O','C','C2O']},
+ {txt:'عند تسخين كلورات البوتاسيوم الصلبة ينتج كلوريد البوتاسيوم الصلب وغاز الأكسجين.',eq:'KClO3(s) -> KCl(s) + O2(g)',nm:['كلورات البوتاسيوم','كلوريد البوتاسيوم','الأكسجين'],x:['KClO','O','K2Cl']}];
+const SYM=[['+','يفصل بين مادتين أو أكثر من المتفاعلات أو النواتج'],['→','يفصل المتفاعلات عن النواتج ويبيّن اتجاه التفاعل'],['⇌','التفاعل يحدث في الاتجاهين (تفاعل عكسي)'],['(s)','الحالة الصلبة'],['(l)','الحالة السائلة'],['(g)','الحالة الغازية'],['(aq)','محلول مائي: المادة مذابة في الماء']];
+SC.push({t:'من النموذج إلى المعادلة',s:'اقرأ الوصف، تعرّف على كل جسيم من نموذجه، ثم اكتب صيغته وحالته',h:()=>`
+<div class="card"><h3><span class="n" id="t1n"></span> ابنِ المعادلة الرمزية</h3><div class="say" id="t1t"></div><div class="c big" id="t1w"></div>
+<div class="chm" id="t1s"></div><p class="mu c">اضغط خانة لتحديدها، ثم اضغط الصيغة المناسبة، ثم اختر الحالة الفيزيائية.</p><div class="bank" id="t1b"></div>
+<div class="row c"><button class="btn pri" id="t1c">تحقق</button><button class="btn" id="t1x">مهمة أخرى ←</button></div><div class="say c" id="t1f"></div>
+<div class="disc" id="t1d" hidden></div></div>
+<div class="card tint"><h3>رموز المعادلة · الجدول 4-6</h3><p class="mu">اضغط كل رمز لتكشف معناه.</p><div class="sym" id="sy">${SYM.map((s,i)=>`<button data-i="${i}"><b>${s[0]}</b><span>اضغط لتعرف</span></button>`).join('')}</div></div>`,
+ i:()=>{$('#sy').onclick=e=>{const b=e.target.closest('button');if(b)b.querySelector('span').textContent=SYM[+b.dataset.i][1]};
+  let k=0,slots,eq,sp,R,act,wins=0,T;
+  const slotH=(s,i)=>`<div class="slot"><div style="width:120px">${molsSVG(s.f,1,120,76)}</div><div class="nm">${T.nm[i]}</div><button class="bx${slots[i].f?' full':''}${i===act?' act':''}${slots[i].m||''}" data-i="${i}" aria-label="خانة ${T.nm[i]}">${slots[i].f?F(slots[i].f):'؟'}</button><div class="sts">${['s','l','g','aq'].map(x=>`<button data-i="${i}" data-s="${x}" class="${slots[i].st===x?'on':''}">(${x})</button>`).join('')}</div></div>`;
+  const draw=()=>{$('#t1s').innerHTML=`<div class="box"><small>المتفاعلات</small>${sp.slice(0,R).map((s,i)=>slotH(s,i)).join('')}</div><div class="arw">→</div><div class="box"><small>النواتج</small>${sp.slice(R).map((s,i)=>slotH(s,i+R)).join('')}</div>`;
+   $$('#t1b .tile').forEach(t=>t.disabled=slots.some(s=>s.f===t.dataset.f))};
+  const load=()=>{T=T1[k%T1.length];eq=parseEq(T.eq);sp=[...eq.r,...eq.p];R=eq.r.length;slots=sp.map(()=>({f:null,st:null}));act=0;
+   put('#t1n','مهمة '+(k%T1.length+1)+' من '+T1.length);put('#t1t',T.txt);put('#t1w',wordEq(T.nm.slice(0,R),T.nm.slice(R)));
+   $('#t1b').innerHTML=shuf([...sp.map(s=>s.f),...T.x]).map(f=>`<button class="tile" data-f="${f}">${F(f)}</button>`).join('');$('#t1f').textContent='';$('#t1d').hidden=true;draw()};
+  $('#t1b').onclick=e=>{const t=e.target.closest('.tile');if(!t||act<0)return;slots[act]={f:t.dataset.f,st:slots[act].st,m:''};const n=slots.findIndex(x=>!x.f);act=n;draw()};
+  $('#t1s').onclick=e=>{const b=e.target.closest('.bx'),s=e.target.closest('.sts button');if(b){act=+b.dataset.i;slots[act].f=null;slots[act].m='';draw()}if(s){slots[+s.dataset.i].st=s.dataset.s;slots[+s.dataset.i].m='';draw()}};
+  $('#t1c').onclick=()=>{if(slots.some(s=>!s.f)){put('#t1f','املأ الخانات كلها أولًا.');return}
+   slots.forEach((s,i)=>s.m=s.f!==sp[i].f?' no':s.st!==sp[i].st?' half':' ok');act=-1;draw();
+   if(slots.some(s=>s.m===' no')){put('#t1f','✗ الخانات الحمراء صيغتها لا تطابق النموذج. عُدّ الذرات في النموذج وانظر إلى ألوانها.');return}
+   if(slots.some(s=>s.m===' half')){put('#t1f','الصيغ صحيحة 👍 بقيت الحالة الفيزيائية للخانات الصفراء. أعد قراءة الوصف.');return}
+   put('#t1f','✓ معادلة رمزية صحيحة!');wins++;if(wins>=3)award(0);
+   const els=[...new Set(sp.flatMap(s=>parse(s.f).order))],cn=els.map(e=>[e,eq.r.reduce((t,s)=>t+(parse(s.f).cnt[e]||0),0),eq.p.reduce((t,s)=>t+(parse(s.f).cnt[e]||0),0)]),un=cn.filter(c=>c[1]!==c[2]);
+   $('#t1d').hidden=false;put('#t1d',`<b class="t">المعادلة التي كتبتها:</b><div class="eq">${eqH(T.eq)}</div><div class="tools">${cn.map(c=>`<div class="tool${c[1]===c[2]?' eqv':''}"><div class="nm">${c[0]} ${EN[c[0]]}</div>${seesaw(c[1],c[2])}</div>`).join('')}</div>
+<p class="m0">${un.length?`الصيغ صحيحة، لكن عُدّ الذرات: عدد ذرات ${un.map(c=>EN[c[0]]).join(' و')} ليس متساويًا في الطرفين. هل تختفي الذرات أو تظهر من العدم؟ الجواب في المحطة التالية.`:'عدد الذرات متساوٍ في الطرفين.'}</p>`)};
+  $('#t1x').onclick=()=>{k++;load()};load()}});
+
+/* ================================================================
+   2) هل تُخلق الذرات؟
+   ================================================================ */
+SC.push({t:'هل تُخلق الذرات؟',s:'ما الذي يجوز تغييره في المعادلة لتتساوى الذرات؟ جرّب بنفسك',h:()=>`
+<div class="card"><h3><span class="n">تجربة</span> تكوين الماء</h3><div class="eq">${F('H2(g) + O2(g)')} → ${F('H2O(l)')}</div>
+<p class="m0">في اليسار ذرتا أكسجين وفي اليمين ذرة واحدة. أمامك طريقتان لإصلاح ذلك. جرّب الاثنتين:</p>
+<div class="row c"><button class="btn" id="wA">✏️ أغيّر الرقم الصغير داخل الصيغة</button><button class="btn pri" id="wB">🔢 أغيّر العدد أمام الصيغة</button></div>
+<div id="b2"></div><div class="warn" id="w2" hidden></div>
+<div class="disc" id="d2" hidden><b class="t">ماذا اكتشفت؟</b><br>• الذرات لا تفنى ولا تُستحدث في التفاعل الكيميائي (<b>قانون حفظ الكتلة</b>)، فيجب أن يتساوى عدد ذرات كل عنصر في طرفي المعادلة.<br>• نصل إلى ذلك بتغيير العدد المكتوب <b>أمام</b> الصيغة فقط، ويسمى <b>المعامل</b>. الأرقام السفلية جزء من هوية المادة فلا تُمسّ.<br>• المعادلة التي تحقق ذلك تسمى <b>معادلة كيميائية رمزية موزونة</b>: ${eqH('2H2 + O2 -> 2H2O')}</div></div>
+<div class="card"><h3><span class="n">طبّق</span> من أين جاءت ذرة البروم الثالثة؟</h3><p class="m0">هذه معادلة الشكل 4-6 في كتابك. اجعلها موزونة بتغيير المعاملات، بالكتابة في الخانة أو بالزرّين + و −.</p>
+<div id="b3"></div><div class="disc" id="d3" hidden><b class="t">أحسنت.</b> ذرتا ألومنيوم وست ذرات بروم في كل طرف، كما في الشكل 4-7: ${eqH('2Al(s) + 3Br2(l) -> 2AlBr3(s)')}<br>المعاملات تُكتب أعدادًا صحيحة في <b>أبسط نسبة</b>، ولا يُكتب المعامل إذا كان 1.</div></div>`,
+ i:()=>{let a=0,b=0;const chk=()=>{if(a&&b)award(1)};
+  const A=()=>{$('#d2').hidden=true;$('#w2').hidden=false;$('#b2').className='bal';$('#b2').innerHTML=`<div class="beq">${['H2','O2','H2O2'].map((f,i)=>`${i===2?'<div class="op" style="padding-top:0;align-self:center">→</div>':i?'<div class="op" style="padding-top:0;align-self:center">+</div>':''}<div class="term"><span class="fm">${F(f)}</span><div class="mols">${molsSVG(f,1)}</div></div>`).join('')}</div><div class="tools"><div class="tool eqv"><div class="nm">H الهيدروجين</div>${seesaw(2,2)}</div><div class="tool eqv"><div class="nm">O الأكسجين</div>${seesaw(2,2)}</div></div>`;
+   put('#w2',`<b>الأعداد تساوت… لكنك غيّرت المادة!</b> ${fb('H2O2')} ليس ماء، بل <b>فوق أكسيد الهيدروجين</b> الذي يُستعمل مطهّرًا للجروح ومبيّضًا. التفاعل الذي نريد تمثيله ينتج ماء ${fb('H2O')}. جرّب الطريقة الثانية.`)};
+  const B=()=>{$('#w2').hidden=true;Balancer($('#b2'),'H2(g) + O2(g) -> H2O(l)',{max:9,onOk:()=>{$('#d2').hidden=false;a=1;chk()}})};
+  $('#wA').onclick=A;$('#wB').onclick=B;B();
+  Balancer($('#b3'),'Al(s) + Br2(l) -> AlBr3(s)',{max:9,onOk:()=>{$('#d3').hidden=false;b=1;chk()}})}});
+
+/* ================================================================
+   3) ميزان الذرات (تجريب حر)
+   ================================================================ */
+const FREE=[['H2(g) + Cl2(g) -> HCl(g)','الجدول 4-7'],['N2 + H2 -> NH3','صناعة الأمونيا'],['H2O -> H2 + O2','تحليل الماء بالكهرباء'],['Na(s) + Cl2(g) -> NaCl(s)','الشكل 4-9'],['CH4 + O2 -> CO2 + H2O','احتراق الميثان'],['SO2 + O2 -> SO3',''],['NaOH(aq) + CaBr2(aq) -> Ca(OH)2(s) + NaBr(aq)','مثال 4-1'],['FeCl3 + NaOH -> Fe(OH)3 + NaCl','تدريب 6'],['CS2 + O2 -> CO2 + SO2','تدريب 7'],['Zn + H2SO4 -> ZnSO4 + H2','تدريب 8'],['K2CrO4 + Pb(NO3)2 -> KNO3 + PbCrO4','سؤال 16'],['H3PO4 + Ca(OH)2 -> Ca3(PO4)2 + H2O','سؤال 17']];
+SC.push({t:'ميزان الذرات',s:'غيّر المعاملات وراقب الجسيمات تتكاثر والموازين تميل حتى تتزن',h:()=>`
+<div class="card"><h3>اختر معادلة وجرّب</h3>${chipsHTML('fq',FREE.map(f=>bd(F(f[0].split(' -> ')[0].replace(/\((s|l|g|aq)\)/g,'')))),0)}
+<p class="mu" id="fsrc"></p><div id="fb"></div>
+<div class="row c"><button class="btn sm" id="fm">أخفِ الجسيمات</button><button class="btn sm" id="ft">أخفِ الموازين</button><button class="btn sm" id="fr">↺ من جديد</button><button class="btn sm sun" id="fs">أظهر الحل</button></div>
+<div class="disc" id="fd" hidden></div><div class="card tint" id="fv" hidden><h3>🎬 شاهد التفاعل</h3><p class="mu m0">الروابط تتكسر، والذرات نفسها يُعاد ترتيبها لتكوّن النواتج. لا ذرة تُخلق ولا ذرة تفنى.</p><div id="fa"></div></div><div class="score">وزنتَ <span id="fn">0</span> من ${FREE.length} معادلة</div></div>`,
+ i:()=>{let k=0,api,tools=true,mols=true;const done=new Set();
+  const load=()=>{$('#fd').hidden=true;$('#fv').hidden=true;$('#fa').innerHTML='';put('#fsrc',FREE[k][1]?'من الكتاب: '+FREE[k][1]:'');
+   api=Balancer($('#fb'),FREE[k][0],{tools,mols,onOk:c=>{done.add(k);$('#fn').textContent=done.size;if(done.size>=4)award(2);$('#fd').hidden=false;
+    put('#fd',`<b class="t">المعادلة الموزونة:</b> <div class="eq">${eqH(withCoef(FREE[k][0],c))}</div>نسبة المعاملات ${bd(c.join(' : '))}${c.every(v=>v===1)?' — كانت موزونة من البداية! ليست كل معادلة تحتاج إلى تغيير.':''}<div class="row c" style="margin-top:8px"><button class="btn acc" id="fw">▶ شاهد التفاعل</button></div>`);
+    $('#fw').onclick=()=>{const eqs=withCoef(FREE[k][0],c);$('#fv').hidden=false;player($('#fa'),h=>animBuild(h,eqs),{auto:true});$('#fv').scrollIntoView({behavior:'smooth',block:'center'})}}})};
+  bindChips('fq',i=>{k=i;load()});
+  $('#fm').onclick=()=>{mols=!mols;api.opt('mols',mols);$('#fm').textContent=mols?'أخفِ الجسيمات':'أظهر الجسيمات'};
+  $('#ft').onclick=()=>{tools=!tools;api.opt('tools',tools);$('#ft').textContent=tools?'أخفِ الموازين':'أظهر الموازين'};
+  $('#fr').onclick=load;$('#fs').onclick=()=>api.set(solve(FREE[k][0]));load()}});
+
+/* ================================================================
+   4) تحدي الوزن: ورقة بخانات كتابة ومستويات
+   ================================================================ */
+const LV=[{n:'1 · البداية',all:0,q:[['H2 + O2 -> H2O','تكوين الماء'],['N2 + H2 -> NH3','صناعة الأمونيا'],['C + O2 -> CO2','احتراق الفحم'],['C + O2 -> CO','احتراق ناقص للفحم'],['H2 + Cl2 -> HCl','الجدول 4-7'],['Na + Cl2 -> NaCl','ملح الطعام'],['Mg + O2 -> MgO','وميض الماغنسيوم'],['Al + Br2 -> AlBr3','الشكل 4-7'],['HBr -> H2 + Br2','تدريب 1'],['CO + O2 -> CO2','تدريب 2'],['K + Cl2 -> KCl','كلوريد البوتاسيوم'],['C + S -> CS2','ثاني كبريتيد الكربون'],['Li + O2 -> Li2O','بطارية الليثيوم والهواء']]},
+ {n:'2 · احتراق الوقود',all:0,q:[['CH4 + O2 -> CO2 + H2O','الغاز الطبيعي (الميثان)'],['C2H6 + O2 -> CO2 + H2O','الإيثان'],['C3H8 + O2 -> CO2 + H2O','غاز الطبخ (البروبان)'],['C4H10 + O2 -> CO2 + H2O','غاز الولاعة (البيوتان)'],['C5H12 + O2 -> CO2 + H2O','البنتان'],['C2H4 + O2 -> CO2 + H2O','الإيثين'],['C2H2 + O2 -> CO2 + H2O','لهب اللحام (الأسيتيلين)'],['C2H6O + O2 -> CO2 + H2O','الكحول الإيثيلي'],['C6H12O6 + O2 -> CO2 + H2O','تنفس الخلايا (الجلوكوز)'],['H2 + O2 -> H2O','وقود الهيدروجين']]},
+ {n:'3 · تحدي العشرة',all:1,q:[['H2 + Cl2 -> HCl',''],['Fe + Cl2 -> FeCl3',''],['SnO + O2 -> SnO2',''],['Mg + CO2 -> CO + MgO',''],['Al + H2O -> Al2O3 + H2',''],['C2H6O + O2 -> CO2 + H2O',''],['C6H6O + O2 -> CO2 + H2O',''],['Zn + SO2 -> ZnO + S',''],['Fe2O3 + CO -> Fe3O4 + CO2',''],['N2H4 + H2O2 -> N2 + H2O','']]},
+ {n:'4 · كيمياء من حياتنا',all:0,q:[['Fe + O2 -> Fe2O3','صدأ الحديد'],['CO2 + H2O -> C6H12O6 + O2','البناء الضوئي في النبات'],['NaN3 -> Na + N2','الوسادة الهوائية في السيارة'],['N2H4 + N2O4 -> N2 + H2O','وقود الصواريخ'],['Al + Fe2O3 -> Al2O3 + Fe','لحام قضبان القطار (الثرميت)'],['Fe2O3 + CO -> Fe + CO2','استخلاص الحديد في الفرن العالي'],['Mg(OH)2 + HCl -> MgCl2 + H2O','دواء حموضة المعدة'],['KClO3 -> KCl + O2','الألعاب النارية'],['P4 + O2 -> P4O10','اشتعال عود الثقاب'],['NaHCO3 -> Na2CO3 + H2O + CO2','انتفاخ الكعك في الفرن'],['CaCO3 + HCl -> CaCl2 + H2O + CO2','الحمض والحجر الجيري'],['SO3 + H2O -> H2SO4','المطر الحمضي'],['NH3 + O2 -> NO + H2O','صناعة الأسمدة'],['H2O2 -> H2O + O2','مطهّر الجروح'],['Na + H2O -> NaOH + H2','صوديوم في الماء'],['SiO2 + C -> Si + CO','سيليكون رقائق الحاسوب']]},
+ {n:'5 · من الكتاب',all:0,q:[['NaOH + CaBr2 -> Ca(OH)2 + NaBr','مثال 4-1'],['FeCl3 + NaOH -> Fe(OH)3 + NaCl','تدريب 6'],['CS2 + O2 -> CO2 + SO2','تدريب 7'],['Zn + H2SO4 -> ZnSO4 + H2','تدريب 8'],['K2CrO4 + Pb(NO3)2 -> KNO3 + PbCrO4','سؤال 16'],['H3PO4 + Ca(OH)2 -> Ca3(PO4)2 + H2O','سؤال 17'],['Al + S -> Al2S3','تدريب 18'],['N2O5 + H2O -> HNO3','تدريب 19'],['H2SO4 + NaOH -> Na2SO4 + H2O','تدريب 21'],['Al2O3 -> Al + O2','تدريب 22'],['Mg + AlCl3 -> MgCl2 + Al','مثال 4-2'],['Al(NO3)3 + H2SO4 -> Al2(SO4)3 + HNO3','الجدول 4-8'],['Cu + AgNO3 -> Cu(NO3)2 + Ag','الشكل 4-14'],['Li + H2O -> LiOH + H2','الشكل 4-14']]}];
+SC.push({t:'تحدي الوزن',s:'اكتب المعاملات في الخانات ثم تحقق · الخانة الفارغة تعني 1',h:()=>`
+<div class="card"><h3>اختر المستوى</h3>${chipsHTML('gl',LV.map(l=>l.n),0)}
+<div class="row sb"><div class="row"><button class="btn sm" id="gv">👁 أظهر الجسيمات والموازين</button><button class="btn sm" id="gd">🎲 معادلات أخرى</button><button class="btn sm" id="gt">⏱ ابدأ المؤقت</button><b id="gtm" class="ltr"></b></div><b id="gp"></b></div>
+<div class="pbar"><i id="gbar"></i></div><div class="sheet" id="gs"></div><div class="score" id="gf" hidden></div></div>`,
+ i:()=>{let lv=0,rows=[],vis=false,pts=0,t0=0,tick=null;
+  const stat=()=>{const d=rows.filter(r=>r.done).length;put('#gp',`حُلّت ${d} من ${rows.length} · النقاط ${pts}`);$('#gbar').style.width=d/rows.length*100+'%';
+   if(d===rows.length){$('#gf').hidden=false;const ok=rows.filter(r=>r.done===1).length;put('#gf',`انتهى المستوى ${ok===rows.length?'🏆':''} · وزنتَ بنفسك ${ok} من ${rows.length} · النقاط ${pts}${t0?' · الزمن '+$('#gtm').textContent:''}`);if(ok>=Math.min(6,rows.length))award(3);t0=0}};
+  const start=()=>{const L=LV[lv],qs=L.all?L.q:shuf(L.q).slice(0,8);pts=0;$('#gf').hidden=true;$('#gd').hidden=!!L.all;
+   $('#gs').innerHTML=qs.map((q,i)=>`<div class="srow" data-r="${i}"><div class="tp"><span class="tg">${i+1}${q[1]?' · '+q[1]:''}</span><span class="row"><button class="btn sm pri" data-a="c">تحقق</button><button class="btn sm" data-a="h">تلميح</button><button class="btn sm" data-a="s">الحل</button></span></div><div class="bh"></div><div class="ft"></div></div>`).join('');isoLTR($('#gs'));
+   rows=qs.map((q,i)=>{const el=$(`#gs [data-r="${i}"]`);return{q:q[0],el,tries:0,done:0,api:Balancer(el.querySelector('.bh'),q[0],{compact:true,blank:true,live:false,mols:vis,tools:vis})}});stat()};
+  const act=(r,a)=>{if(r.done)return;const ft=r.el.querySelector('.ft'),st=r.api.state();
+   if(a==='c'){r.tries++;if(st===2){r.done=1;pts+=r.tries===1?2:1;r.api.mark(true);r.api.lock();r.el.classList.add('done');put(ft,'✓ موزونة'+(r.tries===1?' من أول محاولة (+2)':' (+1)'))}
+    else if(st===1){r.tries--;put(ft,'موزونة، لكن اختصر المعاملات إلى أبسط نسبة.')}else{r.api.mark(false);put(ft,'✗ ليست موزونة بعد. اضغط «تلميح» لتعرف أي عنصر لم يتزن.')}}
+   if(a==='h'){const bad=r.api.counts().filter(c=>c[1]!==c[2]);put(ft,bad.length?'عدد الذرات يسارًا ويمينًا: '+bad.map(c=>bd(`${c[0]}: ${c[1]} ≠ ${c[2]}`)).join(' ، '):'كل العناصر متزنة. تحقق من أبسط نسبة.')}
+   if(a==='s'){r.done=2;r.api.set(solve(r.q));r.api.lock();r.el.classList.add('done');put(ft,'الحل: '+eqH(withCoef(r.q,solve(r.q))))}stat()};
+  $('#gs').onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(rows[+b.closest('.srow').dataset.r],b.dataset.a)};
+  $('#gs').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('cfi'))act(rows[+e.target.closest('.srow').dataset.r],'c')};
+  $('#gv').onclick=()=>{vis=!vis;rows.forEach(r=>{r.api.opt('mols',vis);r.api.opt('tools',vis)});$('#gv').textContent=vis?'🙈 أخفِ الجسيمات والموازين':'👁 أظهر الجسيمات والموازين'};
+  $('#gd').onclick=start;
+  $('#gt').onclick=()=>{t0=performance.now();if(!tick){tick=()=>{if(!$('#gtm')){TICKS=TICKS.filter(x=>x!==tick);return}if(t0){const s=Math.floor((performance.now()-t0)/1000);$('#gtm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}};TICKS.push(tick)}};
+  bindChips('gl',i=>{lv=i;start()});start()}});
+
+/* ================================================================
+   5) ثلاثة أنماط: التكوين، الاحتراق، التفكك
+   ================================================================ */
+const TY=[{k:'syn',n:'التكوين',g:'A + B → AB',fx:'',cue:'مادتان أو أكثر تتحدان لتكوين <b>مادة واحدة</b>. انظر إلى يمين السهم: ناتج واحد فقط.',
+  ex:['2Na + Cl2 -> 2NaCl','CaO + H2O -> Ca(OH)2','2SO2 + O2 -> 2SO3'],q:['توقّع الناتج','يتفاعل الألومنيوم مع الكبريت تفاعل تكوين. ما الناتج؟',fb('Al2S3'),fb('Al + S2'),fb('AlO + S'),fb('Al2 + S3'),'في التكوين يتحد العنصران في مركب واحد: كبريتيد الألومنيوم Al₂S₃ (تدريب 18).']},
+ {k:'comb',n:'الاحتراق',g:'A + O₂ → AO',fx:'🔥',cue:'مادة تتحد مع <b>الأكسجين</b> وتنطلق طاقة على شكل حرارة وضوء. ابحث عن غاز الأكسجين بين المتفاعلات.',
+  ex:['C + O2 -> CO2','2H2 + O2 -> 2H2O','CH4 + 2O2 -> CO2 + 2H2O'],q:['توقّع الناتج','ما نواتج احتراق أي هيدروكربون (مثل الميثان) في الأكسجين؟','ثاني أكسيد الكربون والماء','كربون وهيدروجين','أكسجين وماء','هيدروكسيد الكربون','الهيدروكربونات تحترق في الأكسجين فتنتج CO₂ و H₂O وكمية كبيرة من الطاقة.']},
+ {k:'dec',n:'التفكك',g:'AB → A + B',fx:'⚡',cue:'<b>مركب واحد</b> يتفكك إلى مادتين أو أكثر، وهو عكس التكوين. يحتاج غالبًا إلى طاقة: حرارة أو ضوء أو كهرباء.',
+  ex:['NH4NO3 -> N2O + 2H2O','2NaN3 -> 2Na + 3N2','2H2O -> 2H2 + O2'],q:['توقّع الناتج','يتفكك أكسيد الألومنيوم بالكهرباء. ما الناتجان؟','ألومنيوم وأكسجين','ألومنيوم وماء','هيدروكسيد الألومنيوم','أكسيد الألومنيوم وأكسجين','المركب الثنائي يتفكك إلى عنصريه: 2Al₂O₃ → 4Al + 3O₂ (تدريب 22).']}];
+SC.push({t:'تكوين، احتراق، تفكك',s:'شاهد النمط بالمكعبات، ثم شاهده بذرات حقيقية تتحرك',h:()=>`
+<div class="card"><h3>اختر النوع</h3>${chipsHTML('yk',TY.map(t=>t.n),0)}
+<div class="g2"><div><div class="eq" id="yg"></div><div id="yp"></div></div><div><p class="mu c">كيف أعرفه؟</p><div class="say" id="yc"></div></div></div>
+<h3>أمثلة من الكتاب</h3><div class="chips" id="ye"></div><div class="eq" id="yq"></div><div id="ya"></div></div>
+<div id="ym"></div>
+<div class="card tint"><h3>فكّر</h3><p class="m0">التفاعل ${eqH('2H2 + O2 -> 2H2O')} ينتج مادة واحدة، وفيه أكسجين وتنطلق منه طاقة. إلى أي نوع ينتمي؟ <button class="btn sm" id="yth">اكشف</button></p><div class="disc" id="ytd" hidden>إلى النوعين معًا: <b>تكوين</b> و<b>احتراق</b>. قد يندرج التفاعل الواحد تحت أكثر من نوع. لكن ليس كل احتراق تكوينًا: احتراق الميثان ينتج مادتين.</div></div>`,
+ i:()=>{const seen=new Set();let T;
+  const ex=j=>{$$('#ye .chip').forEach((c,i)=>c.classList.toggle('on',i===j));put('#yq',eqH(T.ex[j]));player($('#ya'),h=>animBuild(h,T.ex[j],T.fx))};
+  const load=i=>{T=TY[i];put('#yg',T.g);player($('#yp'),patBuild(T.k),{auto:true,label:'▶ شاهد النمط',speed:.4});put('#yc',T.cue);
+   $('#ye').innerHTML=T.ex.map((e,j)=>`<button class="chip" data-j="${j}">${bd(F(e.split(' -> ')[0]))}</button>`).join('');ex(0);put('#ym',MCQ(T.q))};
+  $('#ye').onclick=e=>{const c=e.target.closest('.chip');if(c)ex(+c.dataset.j)};
+  $('#ym').addEventListener('answered',()=>{seen.add($('#yk .chip.on').dataset.i);if(seen.size>=3)award(4)});
+  bindChips('yk',load);$('#yth').onclick=()=>$('#ytd').hidden=false;load(0)}});
+
+/* ================================================================
+   6) الإحلال البسيط
+   ================================================================ */
+const MET=['Li','Rb','K','Ca','Na','Mg','Al','Mn','Zn','Fe','Ni','Sn','Pb','Cu','Ag','Pt','Au'],HAL=['F','Cl','Br','I'];
+const FREEM=['Mg','Al','Zn','Fe','Ni','Sn','Pb','Cu','Ag','Au'],SOL=[['Ag','NO3'],['Cu','NO3'],['Cu','SO4'],['Pb','NO3'],['Ni','Cl'],['Fe','SO4'],['Zn','NO3'],['Al','Cl'],['Mg','Cl']];
+const QF=[['Fe + CuSO4',1,'الحديد قبل النحاس في السلسلة فهو أنشط: Fe + CuSO₄ → FeSO₄ + Cu'],['Br2 + MgCl2',0,'البروم بعد الكلور في سلسلة الهالوجينات فلا يحل محله.'],['Mg + AlCl3',1,'الماغنسيوم قبل الألومنيوم: 3Mg + 2AlCl₃ → 3MgCl₂ + 2Al'],['Zn + NiCl2',1,'الخارصين قبل النيكل: Zn + NiCl₂ → ZnCl₂ + Ni'],['Cl2 + HF',0,'الكلور أقل نشاطًا من الفلور فلا يحل محله.'],['Fe + Na3PO4',0,'الحديد بعد الصوديوم في السلسلة فلا يحل محله.'],['Al + Pb(NO3)2',1,'الألومنيوم قبل الرصاص: 2Al + 3Pb(NO₃)₂ → 2Al(NO₃)₃ + 3Pb'],['Ag + Cu(NO3)2',0,'الفضة بعد النحاس في السلسلة فلا تحل محله.'],['Cu + AgNO3',1,'النحاس قبل الفضة: Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag'],['F2 + NaBr',1,'الفلور أنشط الهالوجينات: F₂ + 2NaBr → 2NaF + Br₂'],['Br2 + NaF',0,'البروم أقل نشاطًا من الفلور.'],['I2 + NaBr',0,'اليود أقل الهالوجينات نشاطًا فلا يحل محل البروم.'],['Ni + AuBr3',1,'النيكل قبل الذهب: 3Ni + 2AuBr₃ → 3NiBr₂ + 2Au'],['Au + AgNO3',0,'الذهب آخر السلسلة، فلا يحل محل أي فلز.'],['Zn + Pb(NO3)2',1,'الخارصين قبل الرصاص: Zn + Pb(NO₃)₂ → Zn(NO₃)₂ + Pb'],['Cl2 + NaI',1,'الكلور قبل اليود: Cl₂ + 2NaI → 2NaCl + I₂']];
+SC.push({t:'الإحلال البسيط',s:'ذرة عنصر حرّ تأخذ مكان ذرة عنصر آخر داخل المركب',h:()=>`
+<div class="card"><h3><span class="n">شاهد</span> ذرة تحل محل ذرة: فلز في الماء</h3>
+<p class="m0">راقب جزيء الماء جيدًا. ذرة هيدروجين واحدة ستنفصل عنه، وتجلس ذرة الفلز في <b>مكانها نفسه</b>. لهذا نسميه <b>إحلالًا</b>.</p>
+${chipsHTML('wm',['Li الليثيوم','Na الصوديوم','K البوتاسيوم'],0)}<div class="eq" id="we"></div><div id="wv"></div></div>
+<div class="card tint"><h3>النمط العام</h3><div class="g2"><div><div class="eq">${eqRole('A{A} + B{B}X{X} -> A{A}X{X} + B{B}')}</div><div id="sp0"></div></div><p class="m0">العنصر الحر <b>A</b> يحاول أن يأخذ مكان <b>B</b> في المركب <b>BX</b>. ينجح إذا كان <b>أنشط</b> منه، وإلا فلا يحدث تفاعل (NR).<br>من يحدد الأنشط؟ <b>سلسلة النشاط الكيميائي</b> (الشكل 4-15).</p></div></div>
+<div class="card"><h3><span class="n">مختبر</span> توقّع ثم شاهد</h3>${chipsHTML('sm',['فلز يحل محل فلز','هالوجين يحل محل هالوجين'],0)}
+<div class="labg"><div class="lad" id="sl"></div><div style="display:grid;gap:8px">
+<div><b>العنصر الحر (A):</b><div class="chips" id="sa"></div></div><div><b>المحلول (BX):</b><div class="chips" id="sb"></div></div>
+<div class="eq" id="se"></div><div class="row c" id="sq"><b>توقّع قبل أن ترى:</b><button class="btn pri" data-p="1">سيحدث تفاعل</button><button class="btn" data-p="0">لن يحدث (NR)</button></div>
+<div class="say" id="sf"></div><div id="sv"></div><div id="sbal"></div></div></div>
+<div class="score">تجارب صحيحة التوقع: <span id="sn">0</span></div></div>
+<div class="card"><h3><span class="n">لعبة</span> يحدث أم لا يحدث؟</h3><p class="mu">استعن بسلسلة النشاط في الأعلى. عشرة تفاعلات، وتصلح مسابقةً بين فريقين.</p>
+<div class="row sb"><b id="kq"></b><b id="kp"></b></div><div class="eq" id="ke"></div>
+<div class="row c" id="kb"><button class="btn pri" data-p="1">يحدث</button><button class="btn" data-p="0">لا يحدث (NR)</button><button class="btn sun" id="kn" hidden>التالي ←</button></div><div class="say" id="kf"></div></div>`,
+ i:()=>{player($('#sp0'),patBuild('single'),{auto:true,label:'▶ شاهد النمط',speed:.4});
+  const wm=['Li','Na','K'],wl=i=>{const m=wm[i];put('#we',eqH(`2${m}(s) + 2H2O(l) -> 2${m}OH(aq) + H2(g)`));player($('#wv'),h=>replScene(h,{A:m,B:'H',X:'OH',water:1}),{speed:.16})};bindChips('wm',wl);wl(0);
+  let mode=0,A,S,n=0,answered;
+  const lad=()=>{const a=A,b=mode?S:SOL[S][0];put('#sl',`<small>▲ الأكثر نشاطًا</small>${(mode?HAL:MET).map(m=>`<div class="${m===a?'a':m===b?'b':''}"><span>${EN[m]}</span><bdi dir="ltr">${m}</bdi></div>`).join('')}<small>▼ الأقل نشاطًا</small><small>البرتقالي: العنصر الحر · الأخضر: العنصر في المركب</small>`)};
+  const info=()=>{let str,cfg,ok,rs;
+   if(mode){const X=S;str=`${A}2 + Na${X} -> Na${A} + ${X}2`;ok=HAL.indexOf(A)<HAL.indexOf(X);cfg={A,B:X,X:'Na',hal:1,nr:!ok};rs=`${EN[A]} ${ok?'أعلى':'أدنى'} من ${EN[X]} في سلسلة الهالوجينات`}
+   else{const[B,X]=SOL[S];str=`${A} + ${comp(B,X)} -> ${comp(A,X)} + ${B}`;ok=MET.indexOf(A)<MET.indexOf(B);cfg={A,B,X,nr:!ok};rs=`${EN[A]} ${ok?'أعلى':'أدنى'} من ${EN[B]} في سلسلة النشاط`}
+   return{str,cfg,ok,rs,same:mode?A===S:A===SOL[S][0]}};
+  const draw=()=>{answered=false;const I=info();lad();put('#se',F(I.str.split(' -> ')[0])+' → <b style="color:#cf2f45">؟</b>');$('#sbal').innerHTML='';$('#sbal').className='';
+   if(I.same){$('#sv').innerHTML='';put('#sf','العنصر الحر هو نفسه الموجود في المركب. اختر عنصرين مختلفين.')}else{put('#sf','');player($('#sv'),h=>replScene(h,Object.assign({},I.cfg,{nr:1})),{label:'⏳ توقّع أولًا'});$('#sv .pp').disabled=true;$('#sv input').disabled=true;$('#sv .cap').style.display='none'}
+   $$('#sq button').forEach(b=>b.disabled=I.same)};
+  const setMode=m=>{mode=m;const fr=m?HAL:FREEM;A=fr[m?1:0];S=m?'Br':0;
+   $('#sa').innerHTML=fr.map(x=>`<button class="chip${x===A?' on':''}" data-v="${x}">${fb(m?x+'2':x)}</button>`).join('');
+   $('#sb').innerHTML=(m?HAL:SOL).map((x,i)=>`<button class="chip${(m?x===S:i===S)?' on':''}" data-v="${m?x:i}">${fb(m?'Na'+x:comp(x[0],x[1]))}</button>`).join('');draw()};
+  $('#sa').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;A=c.dataset.v;$$('#sa .chip').forEach(x=>x.classList.toggle('on',x===c));draw()};
+  $('#sb').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S=mode?c.dataset.v:+c.dataset.v;$$('#sb .chip').forEach(x=>x.classList.toggle('on',x===c));draw()};
+  $('#sq').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const I=info(),good=(+b.dataset.p===1)===I.ok;if(good){n++;$('#sn').textContent=n;if(n>=3)award(5)}
+   player($('#sv'),h=>replScene(h,I.cfg),{auto:true,speed:.16});
+   put('#se',I.ok?F(I.str).replace('->','→'):F(I.str.split(' -> ')[0])+' → <b style="color:#cf2f45">NR</b>');
+   put('#sf',(good?'✓ توقّع صحيح. ':'✗ توقّعك لم يصب. ')+I.rs+(I.ok?'، فيأخذ مكانه. شاهد الحركة ثم وازن المعادلة في الأسفل.':'، فلا يستطيع أن يأخذ مكانه. نكتب NR ولا نحتاج إلى وزن.'));
+   if(I.ok)Balancer($('#sbal'),I.str,{mols:false,onOk:c=>put('#sf',`😀 المعادلة الموزونة: ${eqH(withCoef(I.str,c))}`)})};
+  bindChips('sm',setMode);setMode(0);
+  let qs=shuf(QF).slice(0,10),qi=0,pts=0,lk=false;
+  const ask=()=>{lk=false;$('#kn').hidden=true;$('#kq').textContent=LI(`${qi+1} / 10`);$('#kp').textContent=`النقاط: ${pts}`;put('#ke',F(qs[qi][0])+' → ؟');$('#kf').textContent=''};
+  $('#kb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.id==='kn'){if(qi>=9){if(qi===9){put('#ke','انتهت الجولة');put('#kf',`نتيجتك ${pts} / 10 ${pts>=8?'⭐ ممتاز':'— أعد المحاولة وأنت تنظر إلى السلسلة'}`);if(pts>=8)award(5);qi=10;$('#kn').textContent='↺ جولة جديدة';return}qs=shuf(QF).slice(0,10);qi=0;pts=0;return ask()}qi++;return ask()}
+   if(lk||qi>9)return;lk=true;const ok=(+b.dataset.p)===qs[qi][1];pts+=ok;$('#kp').textContent=`النقاط: ${pts}`;put('#kf',(ok?'✓ ':'✗ ')+qs[qi][2]);$('#kn').hidden=false;$('#kn').textContent=qi<9?'التالي ←':'النتيجة'};
+  ask()}});
+
+/* ================================================================
+   7) الإحلال المزدوج
+   ================================================================ */
+const DR=[{A:'Na',X:'OH',B:'Cu',Y:'Cl',out:'BX',kind:0,note:'هيدروكسيد النحاس II لا يذوب في الماء، فيظهر راسبًا أزرق (الشكل 4-17).'},
+ {A:'Ca',X:'OH',B:'H',Y:'Cl',out:'BX',kind:1,note:'أيون الهيدروجين مع أيون الهيدروكسيد يكوّنان الماء.'},
+ {A:'K',X:'CN',B:'H',Y:'Br',out:'BX',kind:2,note:'سيانيد الهيدروجين HCN يخرج من المحلول غازًا.'},
+ {A:'Li',X:'I',B:'Ag',Y:'NO3',out:'BX',kind:0,note:'يوديد الفضة لا يذوب في الماء فيترسب (تدريب 29).'},
+ {A:'Ba',X:'Cl',B:'K',Y:'CO3',out:'AY',kind:0,note:'كربونات الباريوم لا تذوب في الماء فتترسب (تدريب 30).'},
+ {A:'Na',X:'SO4',B:'Pb',Y:'NO3',out:'BX',kind:0,note:'كبريتات الرصاص II لا تذوب في الماء فتترسب (تدريب 31).'},
+ {A:'Al',X:'NO3',B:'H',Y:'SO4',out:'AY',kind:0,note:'كبريتات الألومنيوم هي الناتج الصلب في مثال الجدول 4-8.'}];
+const KIND=['راسب (صلب)','ماء','غاز'],KST=['s','l','g'];
+const ion=(s,ch,neg)=>F(s)+(ch>1?SUPD[ch]:'')+(neg?'⁻':'⁺');
+SC.push({t:'الإحلال المزدوج',s:'مركّبان يتبادلان الشريكين · خمس حركات حتى المعادلة الموزونة',h:()=>`
+<div class="card tint"><h3>النمط العام</h3><div class="g2"><div><div class="eq">${eqRole('A{A}X{X} + B{B}Y{Y} -> A{A}Y{Y} + B{B}X{X}')}</div><div id="dp0"></div></div><p class="m0">كل مركب فيه أيون موجب (<b>A</b> و <b>B</b>) وأيون سالب (<b>X</b> و <b>Y</b>). في المحلول يتبادل الأيونان السالبان موقعيهما.<br>ولا يحدث التفاعل إلا إذا كان أحد الناتجين <b>راسبًا</b> أو <b>ماء</b> أو <b>غازًا</b>.</p></div></div>
+<div class="card"><h3>اختر التفاعل</h3><div class="chips" id="dq">${DR.map((d,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${bd(F(comp(d.A,d.X))+' + '+F(comp(d.B,d.Y)))}</button>`).join('')}</div>
+<div class="pbar"><i id="dbar"></i></div>
+<div id="d1c"><h3><span class="n">1</span> فكّك المركبين إلى أيوناتهما</h3><div class="eq" id="dr"></div><div class="row c"><button class="btn pri" id="dgo1">فكّك</button></div><div class="ions" id="di"></div></div>
+<div id="d2c" hidden><h3><span class="n">2</span> شاهد تبادل الشريكين</h3><div id="dsw"></div><div class="row c"><button class="btn pri" id="dgo2">فهمت التبادل، التالي ←</button></div></div>
+<div id="d3c" hidden><h3><span class="n">3</span> اكتب صيغة كل ناتج: عادِل الشحنات</h3><p class="mu">المركب متعادل: مجموع الشحنات الموجبة يساوي مجموع السالبة. غيّر عدد كل أيون حتى يتعادلا بأقل عدد ممكن.</p><div class="g2" id="dfb"></div></div>
+<div id="d4c" hidden><h3><span class="n">4</span> ما الذي يغادر المحلول؟</h3><p class="mu">أحد الناتجين يبقى ذائبًا، والآخر هو سبب حدوث التفاعل. أيهما؟ وما نوعه؟</p>
+<div class="row c"><b>الناتج:</b><div class="chips" id="dw"></div></div><div class="row c"><b>نوعه:</b>${chipsHTML('dk',KIND,-1)}</div><div class="row c"><button class="btn pri" id="dgo4">تحقق</button></div><div class="say" id="df4"></div></div>
+<div id="d5c" hidden><h3><span class="n">5</span> وازن المعادلة</h3><div id="dbal"></div><div class="disc" id="dd" hidden></div></div></div>`,
+ i:()=>{player($('#dp0'),patBuild('double'),{auto:true,label:'▶ شاهد النمط',speed:.4});let d,st,pk;
+  const names=()=>({AX:comp(d.A,d.X),BY:comp(d.B,d.Y),AY:comp(d.A,d.Y),BX:comp(d.B,d.X)});
+  const prog=n=>{$('#dbar').style.width=n*20+'%';['d2c','d3c','d4c','d5c'].forEach((id,i)=>$('#'+id).hidden=n<i+1)};
+  const builder=(c,a,key)=>{const x=CHG[c],y=AN[a];return `<div class="sim" data-b="${key}" data-c="${c}" data-a="${a}" style="display:grid;gap:6px;padding:10px"><div class="ions"><span class="stp"><button data-w="c" data-d="-1">−</button><b class="nc">1</b><button data-w="c" data-d="1">+</button></span><span class="ion p">${ion(c,x)}</span><span class="ion m">${ion(a,y,1)}</span><span class="stp"><button data-w="a" data-d="-1">−</button><b class="na">1</b><button data-w="a" data-d="1">+</button></span></div><div class="meter"></div><div class="c big res" dir="ltr"></div></div>`};
+  const upB=el=>{const c=el.dataset.c,a=el.dataset.a,x=CHG[c],y=AN[a],nc=+el.querySelector('.nc').textContent,na=+el.querySelector('.na').textContent,ok=nc*x===na*y&&gcd(nc,na)===1;
+   el.querySelector('.meter').innerHTML=`<span class="p">+${nc*x}</span><span>${nc*x===na*y?'=':'≠'}</span><span class="m">−${na*y}</span>`;
+   el.querySelector('.res').innerHTML=ok?'✓ '+F(comp(c,a))+(c==='H'&&a==='OH'?' <small>(ماء)</small>':''):nc*x===na*y?'متعادل، لكن اختصر العدد':'…';el.dataset.ok=ok?1:'';
+   if($$('#dfb [data-b]').every(b=>b.dataset.ok)&&st<3){st=3;prog(3)}};
+  const load=i=>{d=DR[i];st=0;pk=null;const N=names();prog(0);$('#di').innerHTML='';put('#dr',F(N.AX)+' + '+F(N.BY)+' → <b style="color:#cf2f45">؟</b>');$('#dd').hidden=true;$('#df4').textContent='';$('#dbal').innerHTML='';$('#dbal').className='';
+   $$('#dk .chip').forEach(c=>c.classList.remove('on','ok','no'));$('#dgo1').disabled=false};
+  $('#dgo1').onclick=()=>{$('#dgo1').disabled=true;$('#di').innerHTML=`<span class="ion p">${ion(d.A,CHG[d.A])}</span><span class="ion m">${ion(d.X,AN[d.X],1)}</span><b class="big">+</b><span class="ion p">${ion(d.B,CHG[d.B])}</span><span class="ion m">${ion(d.Y,AN[d.Y],1)}</span>`;
+   st=1;prog(1);const N=names(),s=`${N.AX} + ${N.BY} -> ${N.AY} + ${N.BX}`;player($('#dsw'),h=>dblScene(h,d,solve(s)),{auto:true,speed:.15,label:'▶ شاهد التبادل'})};
+  $('#dgo2').onclick=()=>{if(st>=2)return;st=2;prog(2);$('#dfb').innerHTML=builder(d.A,d.Y,'AY')+builder(d.B,d.X,'BX');$$('#dfb [data-b]').forEach(upB);
+   const N=names();$('#dw').innerHTML=[N.AY,N.BX].map((f,j)=>`<button class="chip" data-v="${j?'BX':'AY'}">${fb(f)}</button>`).join('')};
+  $('#dfb').onclick=e=>{const b=e.target.closest('.stp button');if(!b)return;const el=b.closest('[data-b]'),o=el.querySelector(b.dataset.w==='c'?'.nc':'.na');o.textContent=clamp(+o.textContent+ +b.dataset.d,1,6);upB(el)};
+  $('#dw').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;pk=c.dataset.v;$$('#dw .chip').forEach(x=>{x.classList.toggle('on',x===c);x.classList.remove('ok','no')})};
+  bindChips('dk',()=>{});
+  $('#dgo4').onclick=()=>{const kc=$('#dk .chip.on'),wc=$('#dw .chip.on');if(!pk||!kc){put('#df4','اختر الناتج ونوعه أولًا.');return}
+   const o1=pk===d.out,o2=+kc.dataset.i===d.kind;wc.classList.add(o1?'ok':'no');kc.classList.add(o2?'ok':'no');
+   if(!(o1&&o2)){put('#df4','✗ ليس تمامًا. تلميح: '+d.note);return}
+   put('#df4','✓ '+d.note);st=4;prog(4);const N=names(),s=`${N.AX} + ${N.BY} -> ${N.AY} + ${N.BX}`;
+   Balancer($('#dbal'),s,{mols:false,onOk:c=>{prog(5);award(6);$('#dd').hidden=false;const stt=k=>k===d.out?KST[d.kind]:'aq';
+    put('#dd',`<b class="t">المعادلة الكيميائية الموزونة:</b><div class="eq">${eqH(withCoef(`${N.AX}(aq) + ${N.BY}(aq) -> ${N.AY}(${stt('AY')}) + ${N.BX}(${stt('BX')})`,c))}</div>مررتَ بخطوات الجدول 4-8: الصيغ، ثم الأيونات، ثم تبادل الشريكين، ثم صيغ النواتج، ثم الوزن. جرّب تفاعلًا آخر من القائمة.`)}})};
+  $('#dq').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$$('#dq .chip').forEach(x=>x.classList.toggle('on',x===c));load(+c.dataset.i)};load(0)}});
+
+/* ================================================================
+   8) صنّف التفاعل
+   ================================================================ */
+const TN={syn:['التكوين','A{A} + B{B} -> AB{AB}'],comb:['الاحتراق','A{A} + O{O2} -> AO{AO}'],dec:['التفكك','AB{AB} -> A{A} + B{B}'],single:['الإحلال البسيط','A{A} + B{B}X{X} -> A{A}X{X} + B{B}'],double:['الإحلال المزدوج','A{A}X{X} + B{B}Y{Y} -> A{A}Y{Y} + B{B}X{X}']};
+const SQ=[['2A{Na} + B{Cl2} -> 2A{Na}B{Cl}',['syn'],'عنصران اتحدا في مركب واحد.'],['A{CaO} + B{H2O} -> AB{Ca(OH)2}',['syn'],'مركبان اتحدا في مركب واحد.'],['2A{SO2} + O{O2} -> 2AO{SO3}',['syn','comb'],'ناتج واحد (تكوين)، والمادة اتحدت مع الأكسجين (احتراق).'],['A{C} + O{O2} -> AO{CO2}',['comb','syn'],'اتحاد مع الأكسجين وانطلاق طاقة (احتراق)، وناتج واحد (تكوين).'],['2A{H2} + O{O2} -> 2AO{H2O}',['comb','syn'],'احتراق وتكوين معًا.'],['A{CH4} + 2O{O2} -> AO{CO2} + 2AO{H2O}',['comb'],'هيدروكربون يحترق في الأكسجين فينتج أكسيدين: CO₂ و H₂O.'],
+ ['AB{NH4NO3} -> A{N2O} + 2B{H2O}',['dec'],'مركب واحد تفكك إلى مادتين.'],['2AB{NaN3} -> 2A{Na} + 3B{N2}',['dec'],'تفكك أزيد الصوديوم في الوسادة الهوائية.'],['2AB{Al2O3} -> 4A{Al} + 3B{O2}',['dec'],'مركب واحد تفكك إلى عنصريه.'],['AB{Ni(OH)2} -> A{NiO} + B{H2O}',['dec'],'متفاعل واحد ونواتج متعددة.'],['2AB{KClO3} -> 2A{KCl} + 3B{O2}',['dec'],'متفاعل واحد تفكك بالتسخين.'],
+ ['2A{Li} + 2B{H}X{OH} -> 2A{Li}X{OH} + B{H2}',['single'],'الليثيوم أخذ مكان ذرة هيدروجين في الماء (H₂O كُتب هنا HOH لتظهر الذرة المستبدلة).'],['A{Cu} + 2B{Ag}X{NO3} -> A{Cu}X{(NO3)2} + 2B{Ag}',['single'],'النحاس حل محل الفضة: عنصر + مركب ← مركب + عنصر.'],['A{F2} + 2X{Na}B{Br} -> 2X{Na}A{F} + B{Br2}',['single'],'الفلور حل محل البروم.'],['3A{Mg} + 2B{Al}X{Cl3} -> 3A{Mg}X{Cl2} + 2B{Al}',['single'],'الماغنسيوم حل محل الألومنيوم.'],['A{Fe} + B{Cu}X{SO4} -> A{Fe}X{SO4} + B{Cu}',['single'],'الحديد حل محل النحاس.'],['A{Zn} + B{H2}X{SO4} -> A{Zn}X{SO4} + B{H2}',['single'],'الخارصين حل محل الهيدروجين في الحمض.'],
+ ['A{Ca}X{(OH)2} + 2B{H}Y{Cl} -> A{Ca}Y{Cl2} + 2BX{H2O}',['double'],'مركبان تبادلا الأيونات ونتج ماء.'],['2A{Na}X{OH} + B{Cu}Y{Cl2} -> 2A{Na}Y{Cl} + B{Cu}X{(OH)2}',['double'],'مركبان تبادلا الأيونات ونتج راسب.'],['A{K}X{CN} + B{H}Y{Br} -> A{K}Y{Br} + B{H}X{CN}',['double'],'مركبان تبادلا الأيونات ونتج غاز.'],['B{H2}Y{SO4} + 2A{Na}X{OH} -> A{Na2}Y{SO4} + 2BX{H2O}',['double'],'مركبان تبادلا الأيونات ونتج ماء.'],['A{Li}X{I} + B{Ag}Y{NO3} -> B{Ag}X{I} + A{Li}Y{NO3}',['double'],'مركبان تبادلا الأيونات ونتج راسب AgI.'],['A{Ba}X{Cl2} + B{K2}Y{CO3} -> A{Ba}Y{CO3} + 2B{K}X{Cl}',['double'],'مركبان تبادلا الأيونات ونتج راسب BaCO₃.'],
+ ['A{CaO} + B{CO2} -> AB{CaCO3}',['syn'],'مادتان كوّنتا مادة واحدة (مثال الجدول 4-9).'],['2A{Al} + 3B{S} -> AB{Al2S3}',['syn'],'عنصران اتحدا في مركب واحد.'],['A{N2O5} + B{H2O} -> 2AB{HNO3}',['syn'],'مركبان اتحدا في مركب واحد.']];
+const feat=s=>{const e=parseEq(eqPlain(s)),el=x=>parse(x.f).order.length===1;return{nR:e.r.length,nP:e.p.length,o2:e.r.some(x=>x.f==='O2'),ec:e.r.length===2&&e.r.filter(el).length===1}};
+SC.push({t:'صنّف التفاعل',s:'أربعة أسئلة تكفي لتعرف نوع أي تفاعل، ثم العب',h:()=>`
+<div class="card"><h3><span class="n">تعلّم</span> مفتاح التصنيف</h3><p class="mu">انظر إلى المعادلة وأجب عن الأسئلة بالترتيب. المفتاح يوصلك إلى النوع.</p>
+<div class="eq" id="ke2" style="font-size:1.6rem"></div><div class="key" id="kk"></div><div class="disc" id="kd" hidden></div><div class="row c"><button class="btn" id="kx">معادلة أخرى ←</button></div></div>
+<div class="card"><h3><span class="n">لعبة</span> صنّف عشر معادلات</h3><div class="row sb"><b id="cq"></b><b id="cp"></b></div><div class="pbar"><i id="cbar"></i></div>
+<div class="eq" id="ce" style="font-size:1.6rem"></div><div class="typ" id="ct">${Object.keys(TN).map(k=>`<button data-k="${k}">${TN[k][0]}<small>${eqPlain(TN[k][1]).replace('->','→').replace('O2','O₂')}</small></button>`).join('')}</div>
+<div class="say" id="cf"></div><div class="row c"><button class="btn sun" id="cn" hidden>التالي ←</button></div></div>
+<div class="card tint"><h3>بطاقة المساعدة: الجدول 4-9</h3><div class="xs"><table class="tb"><thead><tr><th>نوع التفاعل</th><th>المواد المتفاعلة</th><th>النواتج المتوقعة</th><th>المعادلة العامة</th></tr></thead><tbody>
+<tr><td>التكوين</td><td>مادتان أو أكثر</td><td>مركب واحد</td><td>${eqRole(TN.syn[1])}</td></tr><tr><td>الاحتراق</td><td>فلز أو لافلز أو مركب، مع الأكسجين</td><td>أكسيد أو أكثر</td><td>${eqRole(TN.comb[1])}</td></tr>
+<tr><td>التفكك</td><td>مركب واحد</td><td>عنصران أو أكثر، أو مركبات أخرى</td><td>${eqRole(TN.dec[1])}</td></tr><tr><td>الإحلال البسيط</td><td>فلز ومركب، أو لافلز ومركب</td><td>مركب جديد والعنصر المستعاض عنه</td><td>${eqRole(TN.single[1])}</td></tr>
+<tr><td>الإحلال المزدوج</td><td>مركبان</td><td>مركبان مختلفان، أحدهما راسب أو ماء أو غاز</td><td>${eqRole(TN.double[1])}</td></tr></tbody></table></div></div>`,
+ i:()=>{/* مفتاح التصنيف */
+  let pool=shuf(SQ),ki=0,item,steps,pos;
+  const kdraw=()=>{$('#kk').innerHTML=steps.slice(0,pos+1).map((q,i)=>i<pos?`<div class="kq done"><span>${q.t} <b class="r">✓ ${q.o[q.a]}</b></span></div>`:`<div class="kq"><b>${q.t}</b><div class="row">${q.o.map((x,j)=>`<button class="btn sm" data-j="${j}">${x}</button>`).join('')}<span class="mu fbk"></span></div></div>`).join('');isoLTR($('#kk'))};
+  const kload=()=>{item=pool[ki%pool.length];const f=feat(item[0]);pos=0;$('#kd').hidden=true;put('#ke2',eqH(eqPlain(item[0])));
+   steps=[{t:'كم مادة في المتفاعلات (يسار السهم)؟',o:['مادة واحدة','مادتان أو أكثر'],a:f.nR===1?0:1}];
+   if(f.nR>1){steps.push({t:'هل غاز الأكسجين O₂ أحد المتفاعلات؟',o:['نعم','لا'],a:f.o2?0:1},{t:'كم مادة في النواتج (يمين السهم)؟',o:['مادة واحدة','مادتان أو أكثر'],a:f.nP===1?0:1});
+    if(!f.o2&&f.nP>1)steps.push({t:'ما نوع المادتين المتفاعلتين؟',o:['عنصر ومركب','مركبان'],a:f.ec?0:1})}kdraw()};
+  $('#kk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=steps[pos];if(+b.dataset.j!==q.a){b.classList.add('no');b.style.borderColor='#cf2f45';b.parentNode.querySelector('.fbk').textContent='انظر إلى المعادلة مرة أخرى وعُدّ المواد.';return}
+   pos++;if(pos<steps.length)return kdraw();pos=steps.length;$('#kk').innerHTML=steps.map(q=>`<div class="kq done"><span>${q.t} <b class="r">✓ ${q.o[q.a]}</b></span></div>`).join('');isoLTR($('#kk'));
+   $('#kd').hidden=false;put('#kd',`<b class="t">النوع: ${item[1].map(k=>TN[k][0]).join(' و')}</b><div class="eq">${eqRole(item[0])}</div><div class="eq" style="font-size:1.1rem">${eqRole(TN[item[1][0]][1])}</div>${item[2]} الألوان تبيّن دور كل جزء.`);award(7)};
+  $('#kx').onclick=()=>{ki++;kload()};kload();
+  /* اللعبة */
+  let qs,qi,pts,lk;
+  const ask=()=>{lk=false;$('#cn').hidden=true;$('#cq').textContent=LI(`${qi+1} / 10`);$('#cp').textContent=`النقاط: ${pts}`;$('#cbar').style.width=qi*10+'%';put('#ce',eqH(eqPlain(qs[qi][0])));$('#cf').textContent='';$$('#ct button').forEach(b=>b.className='')};
+  const start=()=>{qs=shuf(SQ).slice(0,10);qi=0;pts=0;$('#ct').hidden=false;ask()};
+  $('#ct').onclick=e=>{const b=e.target.closest('button');if(!b||lk)return;lk=true;const ans=qs[qi][1],ok=ans.includes(b.dataset.k);pts+=ok;$('#cp').textContent=`النقاط: ${pts}`;
+   $$('#ct button').forEach(x=>{if(ans.includes(x.dataset.k))x.classList.add('ok')});if(!ok)b.classList.add('no');put('#ce',eqRole(qs[qi][0]));
+   put('#cf',(ok?'✓ ':'✗ ')+qs[qi][2]+(ans.length>1?' يُقبل النوعان.':''));$('#cn').hidden=false;$('#cn').textContent=qi<9?'التالي ←':'النتيجة'};
+  $('#cn').onclick=()=>{if(qi<0)return start();qi++;if(qi<10)return ask();$('#cbar').style.width='100%';put('#ce',`نتيجتك ${LI(pts+' / 10')} ${pts>=8?'⭐':''}`);put('#cf',pts>=8?'تصنيف ممتاز!':'راجع مفتاح التصنيف ثم العب جولة أخرى.');if(pts>=8)award(7);$('#ct').hidden=true;qi=-1;$('#cn').textContent='↺ جولة جديدة'};
+  start()}});
+
+/* ================================================================
+   9) الخلاصة والتقويم
+   ================================================================ */
+const QZ=[
+['الرموز','ماذا يعني الرمز '+bd('(aq)')+' بعد صيغة المادة؟','محلول مائي: المادة مذابة في الماء','المادة في الحالة السائلة','المادة في الحالة الغازية','المادة مادة فائضة','(aq) تعني محلولًا مائيًّا، أما السائل فرمزه (l).'],
+['المعادلة الرمزية','أي الآتي معادلة رمزية <b>غير موزونة</b> لتفاعل الألومنيوم مع البروم؟',eqH('Al + Br2 -> AlBr3'),eqH('2Al + 3Br2 -> 2AlBr3'),wordEq(['الألومنيوم','البروم'],['بروميد الألومنيوم']),eqH('Al + Br -> AlBr'),'الصيغ صحيحة لكن عدد ذرات البروم 2 في اليسار و3 في اليمين. والبروم يوجد جزيئات Br₂.'],
+['المعامل','لماذا لا نزن '+eqH('H2 + O2 -> H2O')+' بكتابة '+fb('H2O2')+' بدل '+fb('H2O')+'؟','لأن تغيير الرقم السفلي يغيّر المادة نفسها','لأن الأرقام السفلية تُكتب للغازات فقط','لأن المعامل أصغر من الرقم السفلي','يجوز ذلك وهو أسهل','H₂O₂ فوق أكسيد الهيدروجين وليس ماء. نزن بالمعاملات فقط.'],
+['وزن المعادلات','ما المعاملات التي تزن '+eqH('Al + Br2 -> AlBr3')+'؟',bd('2 , 3 , 2'),bd('1 , 3 , 1'),bd('2 , 2 , 3'),bd('3 , 2 , 3'),'2Al + 3Br₂ → 2AlBr₃: ذرتا ألومنيوم وست ذرات بروم في كل طرف.'],
+['وزن المعادلات','ما المعاملات التي تزن احتراق البروبان '+eqH('C3H8 + O2 -> CO2 + H2O')+'؟',bd('1 , 5 , 3 , 4'),bd('1 , 3 , 3 , 4'),bd('2 , 5 , 6 , 4'),bd('1 , 10 , 3 , 8'),'3 ذرات كربون ← 3CO₂، و8 ذرات هيدروجين ← 4H₂O، فيكون الأكسجين 6 + 4 = 10 ذرات ← 5O₂.'],
+['حفظ الكتلة','ما الذي يجب أن يتساوى في طرفي المعادلة الموزونة؟','عدد ذرات كل عنصر','عدد الجزيئات','مجموع المعاملات','عدد المواد','الذرات لا تفنى ولا تُستحدث، أما عدد الجزيئات فقد يتغير.'],
+['أبسط نسبة','كتب طالب '+eqH('4H2 + 2O2 -> 4H2O')+'. ما الصورة الصحيحة؟',eqH('2H2 + O2 -> 2H2O'),eqH('4H2 + 2O2 -> 4H2O'),eqH('H2 + O2 -> H2O'),eqH('8H2 + 4O2 -> 8H2O'),'تُكتب المعاملات في أبسط نسبة عددية صحيحة: 2 : 1 : 2.'],
+['التصنيف','ما نوع التفاعل '+eqH('2NaN3 -> 2Na + 3N2')+'؟','تفكك','تكوين','إحلال بسيط','احتراق','مادة متفاعلة واحدة تفككت إلى مادتين: AB → A + B.'],
+['التصنيف','ما نوع التفاعل '+eqH('CH4 + 2O2 -> CO2 + 2H2O')+'؟','احتراق','تكوين','إحلال مزدوج','تفكك','مادة تتحد مع الأكسجين وتنطلق طاقة. وليس تكوينًا لأن الناتج مادتان.'],
+['التصنيف','ما نوع التفاعل '+eqH('Zn + H2SO4 -> ZnSO4 + H2')+'؟','إحلال بسيط','إحلال مزدوج','تكوين','تفكك','عنصر ومركب ← مركب جديد وعنصر: الخارصين حل محل الهيدروجين.'],
+['الإحلال البسيط','أي التفاعلات الآتية <b>لا</b> يحدث؟',bd(F('Ag + Cu(NO3)2')),bd(F('Fe + CuSO4')),bd(F('Mg + AlCl3')),bd(F('F2 + NaBr')),'الفضة بعد النحاس في سلسلة النشاط فلا تحل محله: Ag + Cu(NO₃)₂ → NR.'],
+['الإحلال البسيط','ما المعادلة الموزونة لتفاعل الماغنسيوم مع محلول كلوريد الألومنيوم؟',eqH('3Mg + 2AlCl3 -> 3MgCl2 + 2Al'),eqH('Mg + AlCl3 -> MgCl2 + Al'),eqH('Mg + AlCl3 -> MgCl3 + Al'),eqH('2Mg + 3AlCl3 -> 2MgCl2 + 3Al'),'6 ذرات كلور في كل طرف، و3 Mg و2 Al.'],
+['الإحلال المزدوج','ما ناتجا تفاعل '+bd(F('NaOH + CuCl2'))+'؟',bd(F('NaCl + Cu(OH)2')),bd(F('NaCu + OHCl')),bd(F('Na2O + CuCl2 + H2')),bd(F('NaCl2 + CuOH')),'يتبادل الأيونان السالبان موقعيهما: Cl⁻ يرتبط بـ Na⁺، و OH⁻ يرتبط بـ Cu²⁺ مكوّنًا راسبًا.'],
+['الإحلال المزدوج','ما الذي تنتجه دائمًا تفاعلات الإحلال المزدوج؟','ماء أو راسب أو غاز','عنصر حر ومركب','أكسيد وطاقة','مركب واحد فقط','هذه ميزتها الأساسية: أحد الناتجين ماء أو راسب أو غاز.']];
+SC.push({t:'الخلاصة والتقويم',s:QZ.length+' سؤالًا: نصفها في وزن المعادلات ونصفها في التصنيف',h:()=>`
+<div class="card tint"><h3>ما وصلنا إليه</h3><p class="m0">• التفاعل الكيميائي يُمثَّل بمعادلة: لفظية، ثم رمزية، ثم <b>رمزية موزونة</b>.<br>• المعادلة الموزونة تحقق <b>قانون حفظ الكتلة</b>: عدد ذرات كل عنصر متساوٍ في الطرفين.<br>• نزن بتغيير <b>المعاملات</b> فقط، ونكتبها في أبسط نسبة.<br>• أنواع التفاعلات: <b>التكوين، الاحتراق، التفكك، الإحلال البسيط، الإحلال المزدوج</b>.<br>• <b>سلسلة النشاط الكيميائي</b> تحدد هل يحدث الإحلال البسيط. والإحلال المزدوج ينتج ماء أو راسبًا أو غازًا.</p></div>
+<div class="card"><div class="row sb"><b>اختبر فهمك</b><b id="zp">${LI('0 / '+QZ.length)}</b></div><div class="pbar"><i id="zbar"></i></div></div>
+<div id="zq" style="display:grid;gap:14px">${shuf(QZ).map((q,i)=>MCQ(q,i+1)).join('')}</div><div class="score" id="zr">أجب عن الأسئلة كلها لتظهر نتيجتك</div>`,
+ i:()=>{let n=0,s=0;$('#zq').addEventListener('answered',e=>{n++;s+=e.detail.ok;$('#zp').textContent=LI(`${s} / ${QZ.length}`);$('#zbar').style.width=n/QZ.length*100+'%';
+  if(n===QZ.length){put('#zr',`النتيجة: ${LI(s+' / '+QZ.length)} ${s===QZ.length?'🏆 إتقان كامل':s>=.8*QZ.length?'⭐ ممتاز':s>=.6*QZ.length?'👍 جيد':'📘 راجع المحطات وأعد المحاولة'}<div class="row c"><button class="btn" id="zre">↺ أعد الاختبار</button></div>`);if(s>=.8*QZ.length)award(8);$('#zre').onclick=()=>go(cur)}})}});
+
+/* ================= تشغيل ================= */
+initChrome();go(0);
+
+</script></body></html>

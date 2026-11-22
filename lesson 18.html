@@ -1,0 +1,665 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>التفاعلات في المحاليل المائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>/* layout: light header with lesson tabs + station stepper; stations are calm white cards; simulations sit in framed stages */
+:root{color-scheme:light;--bg:#f3f6f9;--paper:#fff;--ink:#1c2434;--mu:#5b6678;--line:#d3dbe6;--pri:#0d7a84;--pri2:#dff1f2;--acc:#d9480f;--acc2:#fff0e6;--ok:#17874f;--ok2:#e2f5ea;--bad:#cf2f45;--bad2:#fde9ec;--sun:#f2b100;--sun2:#fff5d1;--sim:#fbfdff;
+--ff:'Noto Naskh Arabic','Noto Serif','Traditional Arabic',Georgia,serif}
+:root[data-skin=green]{--bg:#edf4ee;--paper:#fcfffc;--ink:#16281f;--mu:#52655a;--line:#c5d8cb;--pri:#1d7a4e;--pri2:#dcefe2;--acc:#c42a1c;--acc2:#fde8e4;--sim:#f8fcf9}
+:root[data-skin=night]{color-scheme:dark;--bg:#0e1422;--paper:#171f33;--ink:#eef2fb;--mu:#a7b2c9;--line:#2d3a59;--pri:#4fd1c5;--pri2:#1b3440;--acc:#ffb454;--acc2:#3a2c18;--ok:#5ad79a;--ok2:#163526;--bad:#ff8090;--bad2:#3b1a22;--sun:#ffd166;--sun2:#39311a;--sim:#111a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.9 var(--ff)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+bdi[dir=ltr],.ltr{direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{margin:0;line-height:1.5;text-wrap:balance}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--line)}
+.top .in{max-width:1100px;margin:auto;padding:6px 16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:1.25rem;font-weight:700;flex:1 1 auto}.top h1 small{font-size:.8rem;font-weight:500;color:var(--mu);margin-inline-start:8px}
+.tb2{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:0 10px;font-size:.85rem;font-weight:600;line-height:1.9}
+.stars{background:var(--sun2);border:1.5px solid var(--sun);border-radius:99px;padding:0 12px;font-weight:700;font-size:.9rem}
+.steps{max-width:1100px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:6px 16px 8px;scrollbar-width:thin}
+.steps button{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:0 10px;font-size:.88rem;font-weight:600;white-space:nowrap;display:flex;gap:6px;align-items:center;line-height:2}
+.steps button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pri2);font-size:.78rem;line-height:1}
+.steps button.on{background:var(--pri);color:#fff;border-color:var(--pri)}.steps button.on b{background:#fff;color:var(--pri)}
+.steps button.star b{background:var(--sun);color:#1c2434}
+.steps button.grp{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.teams{max-width:1100px;margin:auto;padding:4px 16px 8px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.teams[hidden]{display:none}
+.team{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--sim)}
+.team input{width:6.5em;border:0;background:transparent;font-weight:700;text-align:center}.team b{font-size:1.5rem;min-width:1.6em;text-align:center;color:var(--acc)}
+.team button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-weight:700;line-height:1}
+main{max-width:1100px;margin:auto;padding:16px 16px 26px;display:grid;gap:14px}
+main>*,.card>*,.g2>*{min-width:0}
+.sth{display:flex;gap:12px;align-items:center}
+.sth .no{flex:none;width:54px;height:54px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:1.6rem;font-weight:700}
+.sth h2{font-size:1.6rem}.sth p{margin:0;color:var(--mu);font-size:1rem;line-height:1.6}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(20,35,70,.06);display:grid;gap:10px}
+.card>h3{font-size:1.2rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card>h3 .n,.n{background:var(--pri);color:#fff;border-radius:8px;padding:0 10px;font-size:.9rem;font-weight:700;line-height:1.8}
+.card.tint{background:var(--pri2)}.card.sun{background:var(--sun2)}
+.mu{color:var(--mu);font-size:.95rem;margin:0}.c{text-align:center}.m0{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.c{justify-content:center}.row.sb{justify-content:space-between}
+.btn{border:1.5px solid var(--ink);background:var(--paper);border-radius:10px;padding:0 16px;font-weight:700;line-height:2.1}
+.btn:hover{filter:brightness(.97)}.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}.btn.sun{background:var(--sun);border-color:var(--sun);color:#1c2434}
+.btn.sm{padding:0 10px;font-size:.88rem;line-height:1.9}.btn:disabled{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:0 14px;font-weight:600;font-size:.95rem;line-height:2}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}.chip.ok{background:var(--ok2);border-color:var(--ok);color:var(--ink)}.chip.no{background:var(--bad2);border-color:var(--bad);color:var(--ink)}
+.disc{border:2px dashed var(--ok);background:var(--ok2);border-radius:12px;padding:8px 14px}.disc[hidden],.warn[hidden],.card[hidden],div[hidden]{display:none}
+.disc b.t{color:var(--ok)}
+.warn{border:2px dashed var(--bad);background:var(--bad2);border-radius:12px;padding:8px 14px}
+.say{background:var(--pri2);border-radius:10px;padding:6px 14px}.say:empty{display:none}
+.cap{min-height:2.2em;text-align:center;font-weight:700;background:var(--sun2);border-radius:10px;padding:2px 12px}
+.big{font-size:1.4rem;font-weight:700}
+.eq{direction:ltr;unicode-bidi:isolate;font-size:1.45rem;font-weight:700;text-align:center;background:var(--bg);border-radius:10px;padding:4px 10px;overflow-x:auto;white-space:nowrap}
+sub.st{font-size:.55em;color:var(--mu);font-weight:600}.eq .cf{color:var(--acc)}
+.rl{border-radius:6px;padding:0 3px}
+.svgx{display:block;width:100%;height:auto;margin:auto;direction:ltr}.svgx text{font-family:var(--ff);fill:var(--ink)}
+.sim{border:1.5px solid var(--line);border-radius:14px;background:var(--sim);padding:6px;overflow:hidden}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px;align-items:start}
+/* molecules alive */
+.mv{transform-box:fill-box;transform-origin:center;animation:rock 4s ease-in-out infinite alternate}
+@keyframes rock{from{transform:translate(-2px,2px) rotate(-14deg)}to{transform:translate(2px,-2px) rotate(14deg)}}
+.nomo .mv{animation:none}
+/* balancer */
+.beq{direction:ltr;display:flex;gap:6px;align-items:flex-start;justify-content:safe center;overflow-x:auto;padding:4px 2px}
+.beq .op{align-self:flex-start;font-size:1.5rem;font-weight:700;padding-top:38px;flex:none}
+.term{flex:1 1 0;min-width:96px;max-width:200px;display:grid;gap:4px;justify-items:center}
+.hd{display:grid;gap:2px;justify-items:center}
+.cfr{display:flex;align-items:center;gap:2px}
+.sb1{width:30px;height:34px;border:1.5px solid var(--line);background:var(--pri2);border-radius:8px;font-weight:700;line-height:1}
+.cfi{width:46px;height:38px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);text-align:center;font-size:1.35rem;font-weight:700;color:var(--acc);padding:0}
+.cfi.ok{border-color:var(--ok);background:var(--ok2)}.cfi.no{border-color:var(--bad);background:var(--bad2)}
+.fm{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.term .mols{width:100%;border:1.5px dashed var(--line);border-radius:12px;background:var(--sim)}
+.cmp .beq{align-items:center;gap:8px;justify-content:flex-start}.cmp .beq .op{padding-top:0;align-self:center}
+.cmp .term{flex:0 0 auto;min-width:0;max-width:none}.cmp .hd{display:flex;gap:4px;align-items:center}
+.cmp .term .mols{width:128px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.tool{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:0 6px;width:168px;text-align:center}
+.tool.eqv{border-color:var(--ok);background:var(--ok2)}.tool .nm{font-size:.82rem;font-weight:700;direction:rtl;unicode-bidi:isolate;line-height:1.7}
+.verd{text-align:center;font-weight:700;border-radius:10px;padding:2px 10px}.verd:empty{display:none}
+.verd.ok{background:var(--ok2);color:var(--ok)}.verd.half{background:var(--sun2)}.verd.no{background:var(--bg);color:var(--mu)}
+/* sheet rows */
+.sheet{display:grid;gap:8px}
+.srow{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;display:grid;gap:4px;background:var(--paper)}
+.srow.done{border-color:var(--ok);background:var(--ok2)}
+.srow .tp{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.srow .tg{font-size:.85rem;font-weight:700;color:var(--pri)}.srow .ft{font-size:.9rem;font-weight:600}
+/* chambers / slots */
+.chm{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;direction:ltr}
+.chm>.box{border:2px solid var(--line);border-radius:14px;background:var(--sim);padding:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chm>.box>small{flex:1 1 100%;text-align:center;color:var(--mu);font-weight:700;direction:rtl;font-size:.82rem;line-height:1.4}
+.chm>.arw{align-self:center;font-size:1.8rem;font-weight:700;color:var(--acc)}
+.slot{display:grid;gap:3px;justify-items:center;width:132px}
+.slot .nm{font-size:.82rem;font-weight:700;direction:rtl;text-align:center;line-height:1.4;min-height:2.6em;display:grid;align-items:center}
+.slot .bx{min-width:96px;height:44px;border:2px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font-size:1.2rem;font-weight:700;background:var(--paper);padding:0 8px}
+.slot .bx.act{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}.slot .bx.full{border-style:solid}
+.slot .bx.ok{background:var(--ok2);border-color:var(--ok)}.slot .bx.no{background:var(--bad2);border-color:var(--bad)}.slot .bx.half{background:var(--sun2);border-color:var(--sun)}
+.sts{display:flex;gap:2px}.sts button{border:1.5px solid var(--line);background:var(--paper);border-radius:6px;font-size:.75rem;font-weight:700;padding:0 5px;line-height:1.6;font-family:Georgia,serif}
+.sts button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.bank{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{border:2px solid var(--ink);border-radius:10px;background:var(--paper);font-size:1.2rem;font-weight:700;padding:0 14px;line-height:1.9}.tile:disabled{opacity:.3}
+@media (max-width:640px){.chm{grid-template-columns:1fr}.chm>.arw{transform:rotate(90deg);justify-self:center}}
+/* activity ladder */
+.lad{display:grid;gap:2px;direction:rtl;font-size:.88rem}
+.lad div{display:flex;justify-content:space-between;gap:8px;border:1.5px solid var(--line);border-radius:7px;padding:0 10px;font-weight:600;background:var(--paper);line-height:1.6}
+.lad div.a{background:#ff8a66;color:#1c2434;border-color:#1c2434}.lad div.b{background:#35c6c0;color:#1c2434;border-color:#1c2434}
+.lad small{font-size:.78rem;font-weight:700;text-align:center;color:var(--mu);display:block;line-height:1.5}
+/* ions */
+.ions{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.ion{border:1.5px solid #1c2434;border-radius:10px;padding:0 12px;font-size:1.15rem;font-weight:700;min-width:58px;text-align:center;color:#1c2434}
+.ion.p{background:#ffd2c4}.ion.m{background:#cfe2ff}
+.stp{display:inline-flex;align-items:center;gap:6px;direction:ltr}
+.stp button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-weight:700;line-height:1}
+.meter{direction:ltr;display:flex;gap:10px;justify-content:center;font-weight:700;font-size:1.1rem}.meter .p{color:var(--acc)}.meter .m{color:#2563eb}
+/* key (decision) */
+.key{display:grid;gap:8px}.kq{border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;display:grid;gap:6px;background:var(--sim)}
+.kq.done{border-color:var(--ok)}.kq b.r{color:var(--ok)}
+.typ{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.typ[hidden]{display:none}
+.typ button{border:1.5px solid var(--ink);border-radius:12px;padding:4px;font-weight:700;background:var(--paper);line-height:1.6}
+.typ button small{display:block;font-size:.8rem;direction:ltr;color:var(--mu);font-family:Georgia,serif}
+.typ button.ok{background:var(--ok2);border-color:var(--ok)}.typ button.no{background:var(--bad2);border-color:var(--bad)}
+/* mcq */
+.q .qt{font-weight:700}.q .tg{display:inline-block;background:var(--ink);color:var(--paper);border-radius:7px;padding:0 8px;font-size:.78rem;margin-inline-end:6px;line-height:1.8}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:2px 12px;text-align:start;display:flex;gap:8px;align-items:center;font-weight:600}
+.opt i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--pri2);display:grid;place-items:center;font-size:.85rem;font-weight:700;line-height:1}
+.opt.ok{background:var(--ok2);border-color:var(--ok)}.opt.no{background:var(--bad2);border-color:var(--bad)}
+.exp{font-size:.95rem}.exp:empty{display:none}
+.score{font-size:1.2rem;font-weight:700;text-align:center;background:var(--sun2);border:1.5px solid var(--sun);border-radius:12px;padding:4px}
+.pbar{height:10px;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:var(--paper)}.pbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.xs{overflow-x:auto}table.tb{border-collapse:collapse;width:100%;font-size:.95rem}
+.tb th{background:var(--ink);color:var(--paper);padding:2px 8px}.tb td{border:1.5px solid var(--line);padding:2px 8px;text-align:center}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto 30px;padding:0 16px}
+.sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.sym button{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:2px 6px;display:grid;justify-items:center;min-height:78px;align-content:center;line-height:1.5}
+.sym button b{font-size:1.4rem;direction:ltr;font-family:Georgia,serif}.sym button span{font-size:.85rem;color:var(--mu)}
+@media (max-width:560px){body{font-size:17px}.sth .no{width:44px;height:44px;font-size:1.3rem}.sth h2{font-size:1.3rem}.eq{font-size:1.1rem}.card{padding:10px}
+ .beq{flex-wrap:wrap;overflow:visible;row-gap:10px}.bal:not(.cmp) .term{flex:0 0 40%;max-width:40%}.cfi{width:40px}.cmp .term .mols{width:96px}.tool{width:150px}}
+@media (prefers-reduced-motion:reduce){.mv{animation:none}*{transition:none!important}}
+.labg{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:12px;align-items:start}.labg>*{min-width:0}
+@media (max-width:640px){.labg{grid-template-columns:1fr}.lad{grid-template-columns:1fr 1fr}.lad small{grid-column:1/-1}.top{position:static}}
+
+/* ionic equations */
+.eqc{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:700;font-size:1.18rem;background:var(--bg);border-radius:10px;padding:8px}
+.eqc .o{font-size:1.3rem;padding:0 2px}
+.ic{border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);padding:0 10px;line-height:1.95;font-weight:700;font-size:1.1rem;white-space:nowrap}
+button.ic:hover{filter:brightness(.95)}
+.ic.p{background:#ffd9cc;color:#1c2434;border-color:#1c2434}.ic.m{background:#cfe2ff;color:#1c2434;border-color:#1c2434}
+.ic.fix{border-style:dashed;background:var(--sun2);color:var(--ink)}
+.ic.x{opacity:.45;background-image:linear-gradient(to top right,transparent 46%,#cf2f45 46%,#cf2f45 54%,transparent 54%)}
+.ic.no{animation:shake .35s;border-color:var(--bad);background:var(--bad2)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+sup{font-size:.62em;line-height:0}.ic .cf,.eqc .cf{color:var(--acc)}
+.stepb{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:8px;background:var(--paper)}.stepb[hidden]{display:none}
+.stepb>h4{margin:0;font-size:1.08rem;display:flex;gap:8px;align-items:center}
+.leg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.88rem;color:var(--mu)}
+.leg i{display:inline-block;width:16px;height:16px;border:1.5px solid #1c2434;vertical-align:-3px;margin-inline-end:4px;background:#ffd9cc;border-radius:50%}.leg i.m{background:#cfe2ff;border-radius:8px;width:26px}
+.sol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:.92rem}
+.sol div{border:1.5px dashed var(--line);border-radius:10px;padding:2px 10px;text-align:center}
+#gi{direction:ltr}
+</style></head><body>
+<header class="top"><div class="in"><h1>التفاعلات في المحاليل المائية<small>الصف الأول الثانوي · الدرس 4-3</small></h1><button class="tb2" id="tmb">🏆 الفرق</button><button class="tb2" id="mot">⏸ أوقف حركة الجسيمات</button><button class="tb2" id="skin"></button><span class="stars" id="stars"></span></div>
+<div class="teams" id="teams" hidden><div class="team"><input id="tn1" value="الفريق الأول" aria-label="اسم الفريق الأول"><button data-d="-1" aria-label="أنقص">−</button><b>0</b><button data-d="1" aria-label="زد">+</button></div><div class="team"><input id="tn2" value="الفريق الثاني" aria-label="اسم الفريق الثاني"><button data-d="-1" aria-label="أنقص">−</button><b>0</b><button data-d="1" aria-label="زد">+</button></div><button class="tb2" data-r="1">تصفير</button></div>
+<nav class="steps" id="steps" aria-label="محطات الدرس"></nav></header>
+<main id="app"></main>
+<div class="nav"><button class="btn" id="pv">→ السابقة</button><span class="mu" id="pg"></span><button class="btn pri" id="nx">المحطة التالية ←</button></div>
+<script>
+/* ================= أدوات عامة ================= */
+let TICKS=[],_lt=0,MOTION=true;
+function _loop(t){const dt=Math.min(.05,Math.max(0,(t-(_lt||t))/1000));_lt=t;for(const f of TICKS.slice()){try{f(dt,t/1000)}catch(e){console.error(e);TICKS=TICKS.filter(x=>x!==f)}}requestAnimationFrame(_loop)}
+requestAnimationFrame(_loop);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const win=(t,a,b)=>ease(clamp((t-a)/(b-a),0,1));
+const FS=n=>(window.innerWidth<=560?n*1.4:n).toFixed(1);
+const SUBD='₀₁₂₃₄₅₆₇₈₉',SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const LI=s=>'⁦'+s+'⁩';
+const bd=s=>`<bdi dir="ltr">${s}</bdi>`;
+const subd=d=>d.split('').map(x=>SUBD[x]).join('');
+const F=f=>f.replace(/\((s|l|g|aq)\)/g,'<sub class="st">($1)</sub>').replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+subd(d));
+const FT=f=>f.replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+subd(d));
+const fb=f=>bd(F(f));
+const eqH=s=>`<bdi dir="ltr">${s.split(' ').map(w=>w==='->'?'→':/^\d+[A-Z(]/.test(w)?w.replace(/^(\d+)(.*)$/,(m,c,r)=>`<span class="cf">${c}</span>`+F(r)):F(w)).join(' ')}</bdi>`;
+/* معادلة ملوّنة بالأدوار: 2A{Na} + B{Cl2} -> 2A{Na}B{Cl} */
+const PCOL={A:'#ff8a66',B:'#35c6c0',X:'#ffc531',Y:'#b79bff',O:'#f0627a'};
+const roleBg=k=>k.length>1?`linear-gradient(90deg,${PCOL[k[0]]} 50%,${PCOL[k[1]]} 50%)`:PCOL[k];
+const eqRole=s=>`<bdi dir="ltr">${s.split(' ').map(w=>{if(w==='->')return'→';if(w==='+')return'+';const m=/^(\d*)(.*)$/.exec(w);return(m[1]?`<span class="cf">${m[1]}</span>`:'')+m[2].replace(/([ABXYO]{1,2})\{([^}]*)\}/g,(q,k,f)=>`<span class="rl" style="background:${roleBg(k)};color:#1c2434">${F(f)}</span>`).replace(/(^|>)([^<]+)(?=<|$)/g,(q,a,t)=>a+(a?t:F(t)))}).join(' ')}</bdi>`;
+const eqPlain=s=>s.replace(/[ABXYO]{1,2}\{([^}]*)\}/g,'$1').replace(/HOH/g,'H2O');
+/* عزل الرموز اللاتينية داخل النص العربي */
+const LA='[A-Za-z0-9][A-Za-z0-9\\u2070-\\u209f\\u00b2\\u00b3\\u00b9%]*(?:\\.\\d+)?';
+const LCH='(?:(?:\\s*[+=/\\u00d7\\u2192\\u2212:-]\\s*|\\s+)'+LA+')*';
+const LX=new RegExp(LA+LCH,'g');
+function isoLTR(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;
+ while(n=w.nextNode()){const p=n.parentNode;if(!p||!/[A-Za-z0-9]/.test(n.nodeValue))continue;if(p.closest&&p.closest('svg,input,script,style,template,bdi[dir=ltr],.ltr,.eq,.beq,.bank,.ions,.tools,.meter,.stp,.chm,.eqc'))continue;a.push(n)}
+ a.forEach(t=>{const v=t.nodeValue;LX.lastIndex=0;let m,i=0,any=0;const f=document.createDocumentFragment();
+  while(m=LX.exec(v)){if(m.index>i)f.appendChild(document.createTextNode(v.slice(i,m.index)));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];f.appendChild(b);i=m.index+m[0].length;any=1}
+  if(any){if(i<v.length)f.appendChild(document.createTextNode(v.slice(i)));t.parentNode.replaceChild(f,t)}})}
+const put=(sel,html)=>{const el=typeof sel==='string'?$(sel):sel;if(!el)return;el.innerHTML=html;isoLTR(el)};
+const dig=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
+
+/* ================= العناصر والصيغ ================= */
+const COL={H:'#eef2f8',Li:'#d17ad6',C:'#3a4258',N:'#3b6fd6',O:'#e2493a',F:'#9be15d',Na:'#9a6bd8',Mg:'#3fae6a',Al:'#aeb9c4',Si:'#c9a56b',P:'#f08a24',S:'#f2c81e',Cl:'#37b24d',K:'#b05ad0',Ca:'#8fc7b3',Cr:'#6f8fb0',Mn:'#b58bb8',Fe:'#c9773a',Ni:'#6fae8f',Cu:'#d0803c',Zn:'#8fa3b8',Br:'#9a4a2a',Rb:'#a04fa8',Ag:'#cfd6dd',Sn:'#9fb0a8',I:'#6a3d9a',Ba:'#58c08c',Pt:'#d9dde2',Au:'#f0b90b',Pb:'#7b8494'};
+const EN={H:'الهيدروجين',Li:'الليثيوم',C:'الكربون',N:'النيتروجين',O:'الأكسجين',F:'الفلور',Na:'الصوديوم',Mg:'الماغنسيوم',Al:'الألومنيوم',Si:'السيليكون',P:'الفوسفور',S:'الكبريت',Cl:'الكلور',K:'البوتاسيوم',Ca:'الكالسيوم',Cr:'الكروم',Mn:'المنجنيز',Fe:'الحديد',Ni:'النيكل',Cu:'النحاس',Zn:'الخارصين',Br:'البروم',Rb:'الروبيديوم',Ag:'الفضة',Sn:'القصدير',I:'اليود',Ba:'الباريوم',Pt:'البلاتين',Au:'الذهب',Pb:'الرصاص'};
+const RAD={H:.62,C:.86,N:.82,O:.82,F:.8};const rad=e=>RAD[e]||1;
+const LIGHT=new Set(['H','S','Al','Ag','Pt','Ca','Zn','F','Au','Sn']);
+const INK='#1c2434';
+const _pc={};
+function parse(f){if(_pc[f])return _pc[f];let i=0;const n1=()=>{const m=/^\d+/.exec(f.slice(i));if(!m)return 1;i+=m[0].length;return +m[0]};
+ const grp=()=>{const o=[];while(i<f.length&&f[i]!==')'){if(f[i]==='('){i++;const g=grp();i++;const k=n1();for(let j=0;j<k;j++)o.push(...g)}else{const m=/^[A-Z][a-z]?/.exec(f.slice(i));if(!m||!(m[0] in COL))throw new Error('formula '+f);i+=m[0].length;const k=n1();for(let j=0;j<k;j++)o.push(m[0])}}return o};
+ const seq=grp(),cnt={},order=[];seq.forEach(e=>{if(!(e in cnt)){cnt[e]=0;order.push(e)}cnt[e]++});return _pc[f]={seq,cnt,order}}
+function parseEq(s){const side=t=>t.split(' + ').map(w=>{const m=/^(\d*)(.+?)(?:\((s|l|g|aq)\))?$/.exec(w.trim());return{c:+m[1]||1,f:m[2],st:m[3]||''}});const[a,b]=s.split(' -> ');return{r:side(a),p:side(b)}}
+const _sv={};
+function solve(s){if(_sv[s])return _sv[s];const eq=parseEq(s),sp=[...eq.r,...eq.p],R=eq.r.length,els=[...new Set(sp.flatMap(x=>parse(x.f).order))];
+ const M=els.map(e=>sp.map((x,i)=>(parse(x.f).cnt[e]||0)*(i<R?1:-1)));
+ for(let mx=1;mx<=16;mx++){const c=sp.map(()=>1);const rec=i=>{if(i===sp.length)return c.includes(mx)&&M.every(r=>r.reduce((t,v,j)=>t+v*c[j],0)===0);for(let v=1;v<=mx;v++){c[i]=v;if(rec(i+1))return true}return false};if(rec(0))return _sv[s]=c.slice()}return null}
+const withCoef=(s,c)=>{const eq=parseEq(s),sp=[...eq.r,...eq.p],R=eq.r.length;return sp.map((x,i)=>(i===R?'-> ':i?'+ ':'')+(c[i]>1?c[i]:'')+x.f+(x.st?'('+x.st+')':'')).join(' ')};
+
+/* أشكال الجسيمات */
+const row=(els,k=.9)=>{let x=0;const xs=els.map((e,i)=>{if(i)x+=(rad(els[i-1])+rad(e))*k;return x});return els.map((e,i)=>[e,xs[i]-x/2,0])};
+const ring=(els,R,a0=-Math.PI/2)=>els.map((e,i)=>{const a=i/els.length*2*Math.PI+a0;return[e,R*Math.cos(a),R*Math.sin(a)]});
+const rep=(e,n)=>Array(n).fill(e);
+const SH={H2O:[['O',0,-.25],['H',-1.05,.7],['H',1.05,.7]],H2O2:row(['H','O','O','H']),NH3:[['N',0,-.35],['H',-1.2,.55],['H',0,1.05],['H',1.2,.55]],
+ SO2:[['S',0,-.3],['O',-1.45,.6],['O',1.45,.6]],N2O:row(['N','N','O']),HCN:row(['H','C','N']),KCN:row(['K','C','N']),CO:row(['C','O']),
+ NaOH:row(['Na','O','H']),KOH:row(['K','O','H']),LiOH:row(['Li','O','H']),NaN3:row(['Na','N','N','N']),
+ NH4NO3:[['N',-1.9,0],['H',-1.9,-1.3],['H',-1.9,1.3],['H',-3.2,0],['H',-.75,-.1],['N',1.2,0],['O',1.2,-1.5],['O',1.2,1.5],['O',2.75,0]],
+ N2O5:[['O',0,0],['N',-1.5,0],['N',1.5,0],['O',-2.3,-1.3],['O',-2.3,1.3],['O',2.3,-1.3],['O',2.3,1.3]],
+ N2O4:[['N',-.8,0],['N',.8,0],['O',-1.7,-1.3],['O',-1.7,1.3],['O',1.7,-1.3],['O',1.7,1.3]],N2H4:[['N',-.8,0],['N',.8,0],['H',-1.5,-1.2],['H',-1.5,1.2],['H',1.5,-1.2],['H',1.5,1.2]],
+ HNO3:[['N',0,0],['O',0,-1.5],['O',1.3,.8],['O',-1.3,.8],['H',-2.3,1.5]],
+ H2SO4:[['S',0,0],...ring(rep('O',4),1.7,-Math.PI/4),['H',-2.2,-2.1],['H',2.2,2.1]],
+ CaCO3:[['Ca',-2.6,0],['C',0,0],...ring(rep('O',3),1.55,0)],KClO3:[['K',-2.7,0],['Cl',0,0],...ring(rep('O',3),1.7,0)],
+ AgNO3:[['Ag',-2.6,0],['N',0,0],...ring(rep('O',3),1.5,0)],P4:[['P',-.9,-.9],['P',.9,-.9],['P',-.9,.9],['P',.9,.9]],
+ P4O10:[['P',-.9,-.9],['P',.9,-.9],['P',-.9,.9],['P',.9,.9],...ring(rep('O',10),2.85)],
+ C2H6O:[['C',-1.6,0],['C',0,0],['O',1.55,0],['H',-1.7,-1.4],['H',-1.7,1.4],['H',-2.95,0],['H',0,-1.4],['H',0,1.4],['H',2.6,.5]]};
+function shape(f){if(SH[f])return SH[f];const p=parse(f),s=p.seq,o=p.order;let m;
+ if(s.length<=2)return SH[f]=row(s);
+ if(m=/^C(\d*)H(\d+)$/.exec(f)){const n=+m[1]||1,h=+m[2],a=[];for(let i=0;i<n;i++)a.push(['C',(i-(n-1)/2)*1.6,0]);let k=0;for(let i=0;i<n&&k<h;i++){a.push(['H',(i-(n-1)/2)*1.6,-1.4]);k++;if(k<h){a.push(['H',(i-(n-1)/2)*1.6,1.4]);k++}}if(k<h){a.push(['H',-(n-1)/2*1.6-1.4,0]);k++}if(k<h){a.push(['H',(n-1)/2*1.6+1.4,0]);k++}return SH[f]=a}
+ if(m=/^([A-Z][a-z]?)\(OH\)(\d)$/.exec(f)){const n=+m[2];return SH[f]=[[m[1],0,0],...ring(rep('O',n),1.75),...ring(rep('H',n),3)]}
+ if(o.length===2&&p.cnt[o[0]]===1&&!f.includes('(')){const n=p.cnt[o[1]];return SH[f]=n<=2?row([o[1],o[0],o[1]].slice(n===1?1:0)):[[o[0],0,0],...ring(rep(o[1],n),rad(o[0])+rad(o[1])-.15)]}
+ if(o.length===2&&p.cnt[o[1]]===1&&p.cnt[o[0]]===2&&!f.includes('('))return SH[f]=row([o[0],o[1],o[0]]);
+ if(o.length===2&&p.cnt[o[0]]===2&&p.cnt[o[1]]===3&&!f.includes('('))return SH[f]=row([o[1],o[0],o[1],o[0],o[1]]);
+ const c=Math.ceil(Math.sqrt(s.length*1.5));return SH[f]=s.map((e,i)=>[e,(i%c-(c-1)/2)*1.6,(Math.floor(i/c)-(Math.ceil(s.length/c)-1)/2)*1.6])}
+function bbox(sh){let a=1e9,b=-1e9,c=1e9,d=-1e9;sh.forEach(p=>{const r=rad(p[0]);a=Math.min(a,p[1]-r);b=Math.max(b,p[1]+r);c=Math.min(c,p[2]-r);d=Math.max(d,p[2]+r)});return{w:b-a,h:d-c,cx:(a+b)/2,cy:(c+d)/2}}
+const atomC=(e,x,y,u,lab)=>{const r=rad(e)*u,t=lab||e;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="${COL[e]}" stroke="${INK}" stroke-width="${u>9?2:1.2}"/>${r>=7.5?`<text y="${(r*.34).toFixed(1)}" font-size="${(r*(t.length>2?.7:t.length>1?.85:1.05)).toFixed(1)}" font-weight="700" text-anchor="middle" style="fill:${LIGHT.has(e)?INK:'#fff'}">${t}</text>`:''}</g>`};
+const sortR=a=>a.slice().sort((p,q)=>rad(q[0])-rad(p[0]));
+/* n جسيمات حيّة داخل صندوق */
+function molsSVG(f,n,W=150,H=104){const sh=shape(f),b=bbox(sh);let g='';
+ if(n>0){let u,cols,rows;for(u=15;u>=2.5;u-=.5){cols=Math.max(1,Math.floor(W/((b.w+.7)*u)));rows=Math.ceil(n/cols);if((b.w+.7)*u<=W&&rows*(b.h+.7)*u<=H)break}
+  cols=Math.ceil(n/rows);for(let m=0;m<n;m++){const cx=W/2+(m%cols-(cols-1)/2)*(b.w+.7)*u,cy=H/2+(Math.floor(m/cols)-(rows-1)/2)*(b.h+.7)*u;
+   g+=`<g class="mv" style="animation-delay:-${((m*1.7+f.length*.9)%4).toFixed(1)}s;animation-duration:${3+(m+f.length)%3}s">${sortR(sh).map(p=>atomC(p[0],cx+(p[1]-b.cx)*u,cy+(p[2]-b.cy)*u,u)).join('')}</g>`}}
+ return `<svg class="svgx" viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} من ${f}">${g}</svg>`}
+
+/* ================= أداة وزن المعادلة ================= */
+function seesaw(L,Rr){const a=clamp((Rr-L)*5,-15,15),ok=L===Rr,c=ok?'#17874f':'#cf2f45';
+ return `<svg viewBox="0 0 160 62" width="160" height="62" style="display:block;margin:auto"><path d="M80,58 l-10,0 l10,-22 l10,22 z" fill="#7b8494"/><g transform="rotate(${a} 80 34)"><line x1="18" y1="34" x2="142" y2="34" stroke="#7b8494" stroke-width="4" stroke-linecap="round"/>
+<circle cx="24" cy="20" r="14" fill="#fff" stroke="${c}" stroke-width="3"/><text x="24" y="26" font-size="16" font-weight="700" text-anchor="middle" style="font-family:Georgia,serif;fill:${INK}">${L}</text>
+<circle cx="136" cy="20" r="14" fill="#fff" stroke="${c}" stroke-width="3"/><text x="136" y="26" font-size="16" font-weight="700" text-anchor="middle" style="font-family:Georgia,serif;fill:${INK}">${Rr}</text></g>
+<text x="80" y="16" font-size="15" font-weight="700" text-anchor="middle" style="fill:${c}">${ok?'=':'≠'}</text></svg>`}
+/* o: compact صف واحد بخانات كتابة · mols الجسيمات · tools الموازين · live الحكم الفوري · blank خانات فارغة */
+function Balancer(host,str,o={}){const eq=parseEq(str),sp=[...eq.r,...eq.p],R=eq.r.length,els=[...new Set(sp.flatMap(x=>parse(x.f).order))],max=o.max||20;
+ let c=sp.map(()=>1),done=false,tools=o.tools!==false,mols=o.mols!==false;
+ host.className='bal'+(o.compact?' cmp':'');
+ host.innerHTML=`<div class="beq">${sp.map((s,i)=>`${i===R?'<div class="op">→</div>':i?'<div class="op">+</div>':''}<div class="term"><div class="hd"><span class="cfr">${o.compact?'':`<button class="sb1" data-d="-1" data-i="${i}" aria-label="أنقص">−</button>`}<input class="cfi" inputmode="numeric" maxlength="2" data-i="${i}" value="${o.blank?'':1}" aria-label="معامل ${s.f}">${o.compact?'':`<button class="sb1" data-d="1" data-i="${i}" aria-label="زد">+</button>`}</span><span class="fm">${F(s.f+(s.st?'('+s.st+')':''))}</span></div><div class="mols"></div></div>`).join('')}</div><div class="tools"></div><div class="verd"></div>`;
+ const ins=[...host.querySelectorAll('.cfi')],ms=[...host.querySelectorAll('.mols')],tl=host.querySelector('.tools'),vd=host.querySelector('.verd');
+ const counts=()=>els.map(e=>[e,sp.reduce((t,s,i)=>t+(i<R?c[i]*(parse(s.f).cnt[e]||0):0),0),sp.reduce((t,s,i)=>t+(i>=R?c[i]*(parse(s.f).cnt[e]||0):0),0)]);
+ const state=()=>{const bal=counts().every(x=>x[1]===x[2]),g=c.reduce(gcd);return bal?(g===1?2:1):0};
+ const draw=()=>{ms.forEach((m,i)=>{m.style.display=mols?'':'none';if(mols)m.innerHTML=molsSVG(sp[i].f,Math.min(c[i],24),o.compact?128:150,o.compact?84:104)});
+  tl.style.display=tools?'':'none';if(tools)tl.innerHTML=counts().map(k=>`<div class="tool${k[1]===k[2]?' eqv':''}"><div class="nm"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${COL[k[0]]};border:1.5px solid ${INK}"></span> ${k[0]} ${EN[k[0]]||''}</div>${seesaw(k[1],k[2])}</div>`).join('');
+  const st=state();if(o.live!==false){vd.className='verd '+(st===2?'ok':st===1?'half':'no');vd.textContent=st===2?'😀 موزونة! عدد ذرات كل عنصر متساوٍ في الطرفين':st===1?'موزونة… لكن اختصر المعاملات إلى أبسط نسبة':'🤔 ليست موزونة بعد'}
+  if(o.onChange)o.onChange(c,st);if(st===2&&!done&&o.live!==false){done=true;o.onOk&&o.onOk(c)}};
+ host.onclick=e=>{const b=e.target.closest('.sb1');if(!b)return;const i=+b.dataset.i;c[i]=clamp(c[i]+ +b.dataset.d,1,max);ins[i].value=c[i];draw()};
+ host.oninput=e=>{const x=e.target.closest('.cfi');if(!x)return;const v=dig(x.value);x.value=v;x.classList.remove('ok','no');c[+x.dataset.i]=clamp(+v||1,1,max);draw()};
+ draw();return{get:()=>c.slice(),state,counts,set:v=>{c=v.slice();ins.forEach((x,i)=>x.value=c[i]);draw()},opt:(k,v)=>{if(k==='mols')mols=v;else tools=v;draw()},
+  mark:ok=>ins.forEach(x=>{x.classList.toggle('ok',ok);x.classList.toggle('no',!ok)}),lock:()=>ins.forEach(x=>x.readOnly=true)}}
+
+/* ================= مشغّل الحركة ================= */
+function player(host,build,o={}){host.innerHTML=`<div class="sim pv"></div><div class="cap"></div><div class="row c"><button class="btn acc pp"></button><input type="range" min="0" max="100" value="0" aria-label="مرحلة التفاعل" style="flex:1 1 160px;max-width:340px;accent-color:#d9480f"></div>`;
+ const pv=host.querySelector('.pv'),pp=host.querySelector('.pp'),sl=host.querySelector('input'),cp=host.querySelector('.cap');let t=0,on=!!o.auto,tau=0,lastCap='';const upd=build(pv);if(!upd.cap)cp.style.display='none';
+ const fr=()=>{upd(t,MOTION?tau:0);sl.value=Math.round(t*100);if(upd.cap){const s=upd.cap(t);if(s!==lastCap){lastCap=s;put(cp,s)}}};
+ const set=p=>{on=p;pp.textContent=p?'⏸ أوقف':t>=1?'↺ أعد العرض':(o.label||'▶ شغّل التفاعل')};
+ pp.onclick=()=>{if(t>=1)t=0;set(!on)};sl.oninput=()=>{t=+sl.value/100;set(false);fr()};
+ const tick=(dt,T)=>{if(!pv.isConnected){TICKS=TICKS.filter(x=>x!==tick);return}tau=T;if(on){t+=dt*(o.speed||.26);if(t>=1){t=1;set(false)}}if(on||MOTION)fr()};TICKS.push(tick);set(on);fr();return{play:()=>{t=0;set(true)}}}
+
+/* حركة عامة: كل الذرات تعيد ترتيبها (للتكوين والاحتراق والتفكك) والجزيئات تتأرجح وهي ساكنة */
+function fitZone(Z,gs,u,force){const act=gs.map((g,i)=>({g,i})).filter(o=>o.g.k>0);if(!act.length)return{mols:[],labs:[]};
+ const wt=act.map(o=>Math.sqrt(o.g.k)*(o.g.b.w+1)),tot=wt.reduce((a,b)=>a+b,0);let x=Z.x;const mols=[],labs=[];
+ for(let a=0;a<act.length;a++){const g=act[a].g,W=Z.w*wt[a]/tot,cw=(g.b.w+1)*u,ch=(g.b.h+1)*u;let cols=Math.max(1,Math.floor(W/cw));const rows=Math.ceil(g.k/cols);
+  if(!force&&(cw>W+1||rows*ch>Z.h+1))return null;cols=Math.ceil(g.k/rows);
+  for(let m=0;m<g.k;m++)mols.push({gi:act[a].i,cx:x+W/2+(m%cols-(cols-1)/2)*cw,cy:Z.y+Z.h/2+(Math.floor(m/cols)-(rows-1)/2)*ch});labs.push({gi:act[a].i,x:x+W/2});x+=W}
+ return{mols,labs}}
+function animBuild(host,str,fx){const eq=parseEq(str),R=eq.r,P=eq.p;
+ const ZL={x:8,y:40,w:300,h:200},ZP={x:412,y:40,w:300,h:200};
+ const G=l=>l.map(s=>{const sh=shape(s.f);return{f:s.f,k:s.c,sh,b:bbox(sh)}});const gL=G(R),gP=G(P);let u,pL,pP;
+ for(u=22;u>=3;u-=.5){pL=fitZone(ZL,gL,u);pP=fitZone(ZP,gP,u);if(pL&&pP)break}if(!(pL&&pP)){u=3;pL=fitZone(ZL,gL,u,1);pP=fitZone(ZP,gP,u,1)}
+ const atoms=[],pool={};let mi=0;
+ gL.forEach((g,gi)=>pL.mols.filter(m=>m.gi===gi).forEach(m=>{mi++;g.sh.forEach(a=>(pool[a[0]]=pool[a[0]]||[]).push({c:[m.cx,m.cy],o:[(a[1]-g.b.cx)*u,(a[2]-g.b.cy)*u],ph:mi*1.9}))}));
+ gP.forEach((g,gi)=>pP.mols.filter(m=>m.gi===gi).forEach(m=>{mi++;g.sh.forEach(a=>{const s=pool[a[0]].shift();atoms.push({el:a[0],s,e:{c:[m.cx,m.cy],o:[(a[1]-g.b.cx)*u,(a[2]-g.b.cy)*u],ph:mi*1.9}})})}));
+ atoms.forEach((a,i)=>{a.bx=(i*37)%50-25;a.by=(i*53)%110-55;a.d=((i*29)%10)/10*.34});atoms.sort((p,q)=>rad(q.el)-rad(p.el));
+ const lab=(x,t,c)=>`<text class="${c}" x="${x.toFixed(0)}" y="266" font-size="${FS(16)}" font-weight="700" text-anchor="middle">${t}</text>`;
+ host.innerHTML=`<svg class="svgx" style="max-width:820px" viewBox="0 0 720 280" role="img" aria-label="حركة الذرات في التفاعل"><text x="158" y="24" font-size="${FS(15)}" font-weight="700" text-anchor="middle">قبل التفاعل</text><text x="562" y="24" font-size="${FS(15)}" font-weight="700" text-anchor="middle">بعد التفاعل</text>
+<path d="M332,140 h50 m-12,-11 l12,11 l-12,11" stroke="#d9480f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text class="fx" x="358" y="118" font-size="30" text-anchor="middle">${fx||''}</text>
+${pL.labs.map(l=>lab(l.x,(R[l.gi].c>1?R[l.gi].c+' ':'')+FT(R[l.gi].f),'l0')).join('')}${pP.labs.map(l=>lab(l.x,(P[l.gi].c>1?P[l.gi].c+' ':'')+FT(P[l.gi].f),'l1')).join('')}<g class="ats">${atoms.map(a=>atomC(a.el,0,0,u)).join('')}</g></svg>`;
+ const AG=[...host.querySelectorAll('.ats>g')],L0=[...host.querySelectorAll('.l0')],L1=[...host.querySelectorAll('.l1')],FX=host.querySelector('.fx');
+ const pos=(m,tau,w)=>{const th=.24*Math.sin(tau*1.1+m.ph)*w,c=Math.cos(th),s=Math.sin(th);return[m.c[0]+m.o[0]*c-m.o[1]*s+2.5*Math.sin(tau*.8+m.ph)*w,m.c[1]+m.o[0]*s+m.o[1]*c+2.5*Math.cos(tau*.9+m.ph)*w]};
+ return(t,tau)=>{AG.forEach((g,i)=>{const a=atoms[i],tl=clamp((t-a.d)/.66,0,1),e=ease(tl),bw=Math.sin(Math.PI*tl),p=pos(a.s,tau,1),q=pos(a.e,tau,1);
+   g.setAttribute('transform',`translate(${(p[0]+(q[0]-p[0])*e+a.bx*bw).toFixed(1)} ${(p[1]+(q[1]-p[1])*e+a.by*bw).toFixed(1)})`)});
+  L0.forEach(l=>l.setAttribute('opacity',clamp(1-t*3,0,1).toFixed(2)));L1.forEach(l=>l.setAttribute('opacity',clamp(t*4-3,0,1).toFixed(2)));FX.setAttribute('opacity',(Math.sin(Math.PI*clamp(t,0,1))).toFixed(2))}}
+
+/* ================= الإحلال: أيونات تتبادل في أماكنها ================= */
+const CHG={Li:1,Na:1,K:1,Rb:1,Ag:1,H:1,Ca:2,Ba:2,Mg:2,Zn:2,Fe:2,Ni:2,Sn:2,Pb:2,Cu:2,Mn:2,Pt:2,Al:3,Au:3};
+const AN={F:1,Cl:1,Br:1,I:1,NO3:1,OH:1,CN:1,SO4:2,CO3:2,PO4:3},POLY=new Set(['NO3','OH','CN','SO4','CO3','PO4']);
+const ANC={Cl:'#8fdc9b',Br:'#d39a7c',I:'#bda6e6',F:'#cdf094',NO3:'#9cc0ff',SO4:'#ffe07a',OH:'#ffaa9f',CO3:'#cfd6e0',CN:'#a6e4dc',PO4:'#f6c095'};
+function comp(c,a){if(c==='H'&&a==='OH')return'H2O';const x=CHG[c],y=AN[a],l=x*y/gcd(x,y),nc=l/x,na=l/y;return c+(nc>1?nc:'')+(POLY.has(a)&&na>1?'('+a+')'+na:a+(na>1?na:''))}
+const unitN=(c,a)=>{const x=CHG[c],y=AN[a],l=x*y/gcd(x,y);return[l/x,l/y]};
+/* هندسة الوحدة: v أيونات موجبة، k أيونات سالبة (بوحدة u) */
+function geo(v,k){const s=2.05;
+ if(v===1&&k===1)return{V:[[-s/2,0]],K:[[s/2,0]],w:4.3,h:2.2};
+ if(v===1&&k===2)return{V:[[0,0]],K:[[-s,0],[s,0]],w:6.4,h:2.2};
+ if(v===2&&k===1)return{V:[[-s,0],[s,0]],K:[[0,0]],w:6.4,h:2.2};
+ if(v===1&&k===3)return{V:[[0,.2]],K:[[0,-1.75],[1.85,1.2],[-1.85,1.2]],w:6,h:4.9};
+ if(v===3&&k===1)return{V:[[0,-1.75],[1.85,1.2],[-1.85,1.2]],K:[[0,.2]],w:6,h:4.9};
+ if(v===2&&k===3)return{V:[[-s,0],[s,0]],K:[[-2*s,0],[0,0],[2*s,0]],w:10.5,h:2.2};
+ if(v===3&&k===2)return{V:[[-2*s,0],[0,0],[2*s,0]],K:[[-s,0],[s,0]],w:10.5,h:2.2};
+ const n=v+k,V=[],K=[];for(let i=0;i<n;i++)(i%2?V.length<v?V:K:K.length<k?K:V).push([(i-(n-1)/2)*s,0]);return{V,K,w:n*s+.3,h:2.2}}
+function layU(cx,cy,n,g,u){const V=[],K=[];for(let i=0;i<n;i++){const y=cy+(i-(n-1)/2)*(g.h+.7)*u;g.V.forEach(p=>V.push([cx+p[0]*u,y+p[1]*u]));g.K.forEach(p=>K.push([cx+p[0]*u,y+p[1]*u]))}return{V,K}}
+const byY=a=>a.slice().sort((p,q)=>p[1]-q[1]||p[0]-q[0]);
+const pairs=(n,x,cy,u,di,r=1)=>{const o=[];if(di){for(let i=0;i<n;i++){const j=Math.floor(i/2),m=Math.ceil(n/2);o.push([x+(i%2?.9:-.9)*r*u,cy+(j-(m-1)/2)*2.6*u])}}else{const cols=n>4?2:1,rows=Math.ceil(n/cols);for(let i=0;i<n;i++)o.push([x+((i%cols)-(cols-1)/2)*2.1*u,cy+(Math.floor(i/cols)-(rows-1)/2)*2.2*u])}return o};
+function ionG(o,x,y,u){if(o.k==='an'){const w=(o.lab.length>2?2.5:2.05)*u,h=1.75*u;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h/2).toFixed(1)}" fill="${o.col}" stroke="${INK}" stroke-width="2"/><text y="${(u*.33).toFixed(1)}" font-size="${(u*(o.lab.length>3?.78:.92)).toFixed(1)}" font-weight="700" text-anchor="middle" style="fill:${INK}">${o.lab}</text></g>`}
+ return atomC(o.el,x,y,u*(o.sc||1),o.lab)}
+/* مشهد عام من أجسام لها موضع بداية ونهاية ونافذة زمنية */
+function sceneRun(host,objs,o){const W=720,H=o.H||300,u=o.u;
+ return Object.assign((t,tau)=>{let g='';
+  (o.labels||[]).forEach(l=>{const op=l.w?win(t,l.w[0],l.w[1])*(l.out?-1:1)+(l.out?1:0):1;g+=`<text x="${l.x}" y="${l.y}" font-size="${FS(l.s||14)}" font-weight="700" text-anchor="middle" opacity="${op.toFixed(2)}"${l.c?` style="fill:${l.c}"`:''}>${l.t}</text>`});
+  if(o.flash){const k=clamp((t-o.flash.a)/.22,0,1);if(k>0&&k<1)o.flash.at.forEach(p=>g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(u*(1+2.2*k)).toFixed(1)}" fill="none" stroke="#d9480f" stroke-width="3" opacity="${(1-k).toFixed(2)}"/>`)}
+  objs.forEach((b,i)=>{let x,y;if(b.nr){const m=Math.sin(Math.PI*clamp(t,0,1));x=b.p0[0]+(b.pm[0]-b.p0[0])*m;y=b.p0[1]+(b.pm[1]-b.p0[1])*m}
+   else{const e=win(t,b.a,b.b),bw=Math.sin(Math.PI*clamp((t-b.a)/(b.b-b.a),0,1));x=b.p0[0]+(b.p1[0]-b.p0[0])*e;y=b.p0[1]+(b.p1[1]-b.p0[1])*e+(b.bow||0)*bw;if(b.dy2)y+=b.dy2*win(t,.8,1)}
+   const ph=(b.grp||i)*1.7;x+=1.8*Math.sin(tau*1.1+ph);y+=1.8*Math.cos(tau*.9+ph);g+=ionG(b,x,y,u)});
+  host.innerHTML=`<svg class="svgx" style="max-width:860px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'حركة التفاعل'}">${g}</svg>`},{cap:o.cap})}
+/* إحلال بسيط: A حرّ يأخذ مكان B داخل المركب
+   c:{A,B,X, water, hal, nr}  — فلز: A,B فلزان و X أيون سالب · هالوجين: A,B هالوجينان و X=Na · ماء: A فلز قلوي، B=H، X=OH */
+function replScene(host,c){let vb,kb,va,ka,n0,n1,diA=false,diB=false;
+ if(c.hal){vb=kb=va=ka=1;n0=n1=2;diA=diB=true}
+ else if(c.water){vb=kb=va=ka=1;n0=n1=2;diB=true}
+ else{[vb,kb]=unitN(c.B,c.X);[va,ka]=unitN(c.A,c.X);const l=kb*ka/gcd(kb,ka);n0=l/kb;n1=l/ka}
+ const g0=geo(vb,kb),g1=geo(va,ka),rows=Math.max(n0,n1),u=Math.min(24,220/(rows*(Math.max(g0.h,g1.h)+.7)),300/Math.max(g0.w,g1.w));
+ const L0=layU(360,160,n0,g0,u),L1=layU(360,160,n1,g1,u),nA=n1*va,nB=n0*vb,objs=[];
+ const mk=(sym,isAn)=>isAn&&!c.hal?{k:'an',lab:FT(sym),col:ANC[sym]||'#ddd'}:{k:'cat',el:sym,lab:sym};
+ /* الماء: OH تُرسم ذرتين O و H، والمتغيّر يلتصق بالأكسجين */
+ const K0=byY(L0.K),K1=byY(L1.K),V0=byY(L0.V),V1=byY(L1.V);
+ const slotW=(Kp,el)=>{const d=(rad(el)+.82)*.9*u;return[Kp[0]-.2*u-.83*d,Kp[1]-.15*u+.56*d]};
+ K0.forEach((p,i)=>{if(c.water){const O=[p[0]-.2*u,p[1]-.15*u];objs.push({k:'cat',el:'O',lab:'O',p0:O,p1:O,a:0,b:1,grp:i+1});objs.push({k:'cat',el:'H',lab:'H',p0:[O[0]+1.0*u,O[1]+.72*u],p1:[O[0]+1.0*u,O[1]+.72*u],a:0,b:1,grp:i+1})}
+  else objs.push(Object.assign(mk(c.X,!c.hal),{p0:p,p1:c.nr?p:K1[i],a:.35,b:.62,grp:i+1}))});
+ const v0=c.water?K0.map(p=>slotW(p,'H')):V0,v1=c.water?K0.map(p=>slotW(p,c.A)):V1;
+ const endB=pairs(nB,628,160,u,diB,rad(c.B)),stA=pairs(nA,92,160,u,diA,rad(c.A));
+ v0.forEach((p,i)=>objs.push(Object.assign(mk(c.B,c.hal),{p0:p,p1:c.nr?p:endB[i],a:.42,b:.92,bow:(i%2?26:-26),grp:c.nr||c.water?i+1:20+i})));
+ stA.forEach((p,i)=>objs.push(Object.assign(mk(c.A,c.hal),c.nr?{p0:p,pm:[p[0]+150,p[1]],nr:1}:{p0:p,p1:v1[i],a:.02,b:.52,grp:40+(diA?Math.floor(i/2):i)})));
+ const nm=s=>c.hal?FT(s+'2'):s,cmp0=c.water?'H₂O':c.hal?'Na'+c.B:FT(comp(c.B,c.X)),cmp1=c.water?c.A+'OH':c.hal?'Na'+c.A:FT(comp(c.A,c.X)),outN=c.water?'H₂':nm(c.B);
+ return sceneRun(host,objs,{u,aria:'إحلال بسيط',flash:c.nr?null:{a:.42,at:v0},
+  labels:c.nr?[{x:92,y:26,t:'العنصر الحر '+nm(c.A)},{x:360,y:26,t:'المركب '+cmp0},{x:360,y:288,t:'NR  لا يحدث تفاعل',w:[.55,.8],c:'#cf2f45',s:18}]:
+   [{x:92,y:26,t:'العنصر الحر '+nm(c.A)},{x:360,y:26,t:'المركب '+cmp0,w:[.5,.7],out:1},{x:360,y:26,t:'المركب الجديد '+cmp1,w:[.6,.8]},{x:628,y:26,t:'خرج حرًّا: '+outN,w:[.75,.95]}],
+  cap:t=>c.nr?(t<.4?`${nm(c.A)} يقترب من المركب ويحاول…`:t<.9?`…لكنه أقل نشاطًا من ${c.B}، فلا يستطيع أن يطرده.`:`لم يتغير شيء: نكتب NR.`):
+   t<.05?`اضغط «شغّل» وراقب: من سيأخذ مكان من؟`:t<.42?`${c.hal?'ذرات '+c.A:'ذرة '+c.A} تقترب من المركب ${bd(cmp0)}`:t<.7?`${c.A} أنشط من ${c.B}: يطرده ويأخذ <b>مكانه نفسه</b> في المركب`:`${c.A} حلّ محل ${c.B} ← المركب الجديد ${bd(cmp1)}، و ${c.B} خرج ${diB?'وكوّن جزيئات '+bd(outN):'عنصرًا حرًّا'}`})}
+/* إحلال مزدوج: الأيونان السالبان يتبادلان موقعيهما. d:{A,X,B,Y,out,kind} و c المعاملات */
+function dblScene(host,d,c){const[va,ka]=unitN(d.A,d.X),[vb,kb]=unitN(d.B,d.Y),[va2,ka2]=unitN(d.A,d.Y),[vb2,kb2]=unitN(d.B,d.X);
+ const gs=[geo(va,ka),geo(vb,kb),geo(va2,ka2),geo(vb2,kb2)],rows=Math.max(...c),u=Math.min(19,220/(rows*2.9),290/Math.max(...gs.map(g=>g.w)),220/Math.max(...gs.map((g,i)=>c[i]*(g.h+.7))));
+ const L=[layU(190,150,c[0],gs[0],u),layU(530,150,c[1],gs[1],u),layU(190,150,c[2],gs[2],u),layU(530,150,c[3],gs[3],u)],objs=[];
+ const dyL=d.out==='AY'?[30,0,-34][d.kind]:0,dyR=d.out==='BX'?[30,0,-34][d.kind]:0;
+ const add=(sym,an,P0,P1,a,b,bow,dy,gb)=>{const p0=byY(P0),p1=byY(P1);p0.forEach((p,i)=>objs.push({k:an?'an':'cat',el:sym,lab:FT(sym)+(an?(AN[sym]>1?SUPD[AN[sym]]:'')+'⁻':(CHG[sym]>1?SUPD[CHG[sym]]:'')+'⁺'),col:ANC[sym],sc:sym==='H'?1.25:1,p0:p,p1:p1[i],a,b,bow,dy2:dy,grp:gb+i}))};
+ add(d.A,0,L[0].V,L[2].V,.3,.62,0,dyL,1);add(d.B,0,L[1].V,L[3].V,.3,.62,0,dyR,20);
+ add(d.X,1,L[0].K,L[3].K,.12,.72,-70,dyR,40);add(d.Y,1,L[1].K,L[2].K,.12,.72,70,dyL,60);
+ const stt=k=>k===d.out?['s','l','g'][d.kind]:'aq',full=withCoef(`${comp(d.A,d.X)}(aq) + ${comp(d.B,d.Y)}(aq) -> ${comp(d.A,d.Y)}(${stt('AY')}) + ${comp(d.B,d.X)}(${stt('BX')})`,c);
+ const N={AX:FT(comp(d.A,d.X)),BY:FT(comp(d.B,d.Y)),AY:FT(comp(d.A,d.Y)),BX:FT(comp(d.B,d.X))},tag=['↓ راسب','ماء','↑ غاز'][d.kind],ox=d.out==='AY'?190:530;
+ return sceneRun(host,objs,{u,H:310,aria:'إحلال مزدوج',labels:[{x:190,y:24,t:N.AX,w:[.3,.55],out:1},{x:530,y:24,t:N.BY,w:[.3,.55],out:1},{x:190,y:24,t:N.AY,w:[.65,.8]},{x:530,y:24,t:N.BX,w:[.65,.8]},
+   {x:360,y:156,t:'+',s:22},{x:ox,y:d.kind===2?44:292,t:tag,w:[.85,1],c:'#d9480f',s:17}],
+  cap:t=>t<.05?'مركّبان في المحلول، كلٌّ منهما أيون موجب مع أيون سالب.':t<.3?'الأيونان السالبان يتركان شريكيهما…':t<.75?`${bd(FT(d.X)+'⁻')} يذهب إلى ${bd(d.B)}، و ${bd(FT(d.Y)+'⁻')} يذهب إلى ${bd(d.A)}: <b>تبادلا الموقعين</b>`:`الناتجان ${bd(N.AY)} و ${bd(N.BX)}. ${bd(d.out==='AY'?N.AY:N.BX)}: ${['راسب يغادر المحلول','ماء','غاز يتصاعد'][d.kind]}`+(t>=.97?`<div class="eq" style="margin-top:4px">${eqH(full)}</div>`:'')})}
+
+/* ================= نمط التفاعل بالمكعبات ================= */
+const PAT={syn:{b:[['A',120,430,-30],['B',220,474,30]],pl:[170],pr:[]},dec:{b:[['A',148,410,-30],['B',192,520,30]],pl:[],pr:[465]},
+ comb:{b:[['A',110,420,-30],['O',215,464,30]],pl:[165],pr:[],fire:1},single:{b:[['A',80,410,-46],['B',185,540,40],['X',229,454,0]],pl:[132],pr:[497]},
+ double:{b:[['A',60,390,0],['X',104,544,-52],['B',190,500,0],['Y',234,434,52]],pl:[147],pr:[467]}};
+function patSVG(type,t,tau){const P=PAT[type],e=ease(clamp(t,0,1)),bw=Math.sin(Math.PI*clamp(t,0,1));let g='';
+ P.b.forEach((b,i)=>{const x=b[1]+(b[2]-b[1])*e,y=70+b[3]*bw+2*Math.sin(tau*1.2+i),tx=b[0]==='O'?'O₂':b[0];g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-22" y="-22" width="44" height="44" rx="10" fill="${PCOL[b[0]]}" stroke="${INK}" stroke-width="2"/><text y="7" font-size="${tx.length>1?17:21}" font-weight="700" text-anchor="middle" style="fill:${INK};font-family:Georgia,serif">${tx}</text></g>`});
+ P.pl.forEach(x=>g+=`<text x="${x}" y="78" font-size="24" font-weight="700" text-anchor="middle">+</text>`);P.pr.forEach(x=>g+=`<text x="${x}" y="78" font-size="24" font-weight="700" text-anchor="middle" opacity="${clamp(t*4-3,0,1).toFixed(2)}">+</text>`);
+ if(P.fire)g+=`<text x="530" y="82" font-size="34" text-anchor="middle" opacity="${clamp(t*4-3,0,1).toFixed(2)}">🔥</text>`;
+ return `<svg class="svgx" style="max-width:600px" viewBox="0 0 600 140" role="img" aria-label="نمط التفاعل"><path d="M290,70 h44 m-11,-10 l11,10 l-11,10" stroke="#d9480f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${g}</svg>`}
+const patBuild=type=>h=>(t,tau)=>h.innerHTML=patSVG(type,t,tau);
+
+/* ================= أسئلة الاختيار ================= */
+const LET=['أ','ب','ج','د'];
+function MCQ(q,i){const o=shuf(q.slice(2,6));return `<div class="card q" data-c="${o.indexOf(q[2])}"><div class="qt"><span class="tg">${q[0]}</span>${i?i+'. ':''}${q[1]}</div><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}"><i>${LET[j]}</i><span>${x}</span></button>`).join('')}</div><div class="exp"></div><template>${q[6]}</template></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q');if(!q||q.dataset.d)return;q.dataset.d=1;const ok=+b.dataset.j===+q.dataset.c;
+ q.querySelectorAll('.opt')[q.dataset.c].classList.add('ok');if(!ok)b.classList.add('no');put(q.querySelector('.exp'),(ok?'✓ أحسنت! ':'✗ ')+q.querySelector('template').innerHTML);
+ q.dispatchEvent(new CustomEvent('answered',{bubbles:true,detail:{ok}}))});
+const chipsHTML=(id,labels,on)=>`<div class="chips" id="${id}">${labels.map((l,i)=>`<button class="chip${i===on?' on':''}" data-i="${i}">${l}</button>`).join('')}</div>`;
+const bindChips=(id,fn)=>{const el=$('#'+id);if(!el)return;el.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;el.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));fn(+c.dataset.i,c)}};
+
+/* ================= المحطات، النجوم، المظهر، الفرق ================= */
+let SC=[],cur=0,STAR={};const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}};
+STAR=store('aq-stars')||{};
+function award(i){if(STAR[i])return;STAR[i]=1;store('aq-stars',STAR);rail()}
+const GR=[['المحاليل المائية',[0,1]],['المعادلات الأيونية',[2,3,4]],['الختام',[5,6]]];
+function rail(){$('#steps').innerHTML=GR.map(g=>`<button class="grp" data-i="${g[1][0]}">${g[0]}</button>`+g[1].map(i=>`<button data-i="${i}" class="${i===cur?'on':''}${STAR[i]?' star':''}"><b>${STAR[i]?'★':i+1}</b>${SC[i].t}</button>`).join('')).join('');
+ $('#stars').textContent=LI('★ '+Object.keys(STAR).length+' / '+SC.length)}
+function go(i){TICKS=[];cur=i;const s=SC[i];$('#app').innerHTML=`<div class="sth"><div class="no">${i+1}</div><div><h2>${s.t}</h2><p>${s.s}</p></div></div>`+s.h();isoLTR($('#app'));s.i&&s.i();rail();
+ const ob=$('#steps button.on');ob&&ob.scrollIntoView({inline:'center',block:'nearest'});$('#pv').disabled=i===0;$('#nx').disabled=i===SC.length-1;$('#pg').textContent=LI(`${i+1} / ${SC.length}`);window.scrollTo({top:0})}
+const SKINS=[['','فاتح'],['green','أخضر'],['night','ليلي']];
+function initChrome(){let sk=store('rx2-skin')||0;const ap=()=>{document.documentElement.dataset.skin=SKINS[sk][0];$('#skin').textContent='🎨 المظهر: '+SKINS[sk][1]};ap();
+ $('#skin').onclick=()=>{sk=(sk+1)%SKINS.length;store('rx2-skin',sk);ap()};
+ $('#mot').onclick=()=>{MOTION=!MOTION;document.body.classList.toggle('nomo',!MOTION);$('#mot').textContent=MOTION?'⏸ أوقف حركة الجسيمات':'▶ حرّك الجسيمات'};
+ $('#tmb').onclick=()=>{$('#teams').hidden=!$('#teams').hidden};
+ $('#teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){$$('#teams b').forEach(x=>x.textContent=0);return}const o=b.parentNode.querySelector('b');o.textContent=Math.max(0,+o.textContent+ +b.dataset.d)};
+ $('#steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1)}
+
+/* ================================================================
+   محرك المحاليل المائية: الأيونات، الذائبية، المعادلات الأيونية
+   ================================================================ */
+Object.assign(CHG,{NH4:1});Object.assign(AN,{S:2,HCO3:1,ClO4:1});['HCO3','ClO4'].forEach(x=>POLY.add(x));
+Object.assign(ANC,{S:'#f2d24a',HCO3:'#dfe5ec',ClO4:'#bfe6bb'});
+const POLYC=new Set(['NH4']);
+const CATN={Na:'الصوديوم',K:'البوتاسيوم',Li:'الليثيوم',Ag:'الفضة',NH4:'الأمونيوم',Cu:'النحاس II',Ba:'الباريوم',Ca:'الكالسيوم',Mg:'الماغنسيوم',Pb:'الرصاص II',Al:'الألومنيوم',H:'الهيدروجين'};
+const ANN={OH:'هيدروكسيد',Cl:'كلوريد',Br:'بروميد',I:'يوديد',NO3:'نترات',SO4:'كبريتات',CO3:'كربونات',PO4:'فوسفات',S:'كبريتيد',HCO3:'كربونات هيدروجينية',CN:'سيانيد',ClO4:'فوق كلورات'};
+const ACID={Cl:'حمض الهيدروكلوريك',Br:'حمض الهيدروبروميك',I:'حمض الهيدرويوديك',NO3:'حمض النيتريك',SO4:'حمض الكبريتيك',ClO4:'حمض فوق الكلوريك'};
+const cname=(c,a)=>c==='H'?(a==='OH'?'الماء':ACID[a]||(ANN[a]+' الهيدروجين')):a==='HCO3'?'كربونات '+CATN[c]+' الهيدروجينية':ANN[a]+' '+CATN[c];
+function comp2(c,a){if(c==='H'){if(a==='OH')return'H2O';if(a==='HCO3'||a==='CO3')return'H2CO3'}const[nc,na]=unitN(c,a);return(POLYC.has(c)&&nc>1?'('+c+')'+nc:c+(nc>1?nc:''))+(POLY.has(a)&&na>1?'('+a+')'+na:a+(na>1?na:''))}
+const G1=new Set(['Na','K','Li','NH4']);
+function insol(c,a){if(G1.has(c)||a==='NO3'||a==='ClO4'||a==='HCO3')return false;if(a==='Cl'||a==='Br'||a==='I')return c==='Ag'||c==='Pb';if(a==='SO4')return c==='Ba'||c==='Pb'||c==='Ca';if(a==='OH')return c!=='Ba'&&c!=='Ca';return true}
+const chOf=(s,neg)=>neg?AN[s]:CHG[s];
+const ionH=(s,neg,n,st)=>(n>1?`<span class="cf">${n}</span>`:'')+F(s)+`<sup>${chOf(s,neg)>1?chOf(s,neg):''}${neg?'−':'+'}</sup>`+(st===false?'':'<sub class="st">(aq)</sub>');
+const ionT=(s,neg)=>FT(s)+(chOf(s,neg)>1?SUPD[chOf(s,neg)]:'')+(neg?'⁻':'⁺');
+const molH=(f,st,n)=>(n>1?`<span class="cf">${n}</span>`:'')+F(f)+`<sub class="st">(${st})</sub>`;
+/* تحليل تفاعل إحلال مزدوج بين محلولين AX و BY */
+const _rx={};
+function rxn(e){const key=e.A+e.X+e.B+e.Y;if(_rx[key])return _rx[key];const{A,X,B,Y}=e;
+ const sto=(c,a)=>c==='H'?(a==='OH'?'l':a==='S'||a==='CN'?'g':a==='CO3'||a==='HCO3'?'x':'aq'):insol(c,a)?'s':'aq';
+ const terms=[{f:comp2(A,X),st:'aq',c:A,a:X},{f:comp2(B,Y),st:'aq',c:B,a:Y}];let kind=3;
+ [[A,Y],[B,X]].forEach(([c,a])=>{const s=sto(c,a);if(s==='x'){terms.push({f:'H2O',st:'l'},{f:'CO2',st:'g'});kind=2}else{terms.push({f:comp2(c,a),st:s,c,a});if(s==='s')kind=0;else if(s==='l'&&kind===3)kind=1;else if(s==='g')kind=2}});
+ const eqs=terms.slice(0,2).map(t=>t.f).join(' + ')+' -> '+terms.slice(2).map(t=>t.f).join(' + '),coefs=solve(eqs);terms.forEach((t,i)=>t.n=coefs[i]);
+ const ions=t=>{const[nc,na]=unitN(t.c,t.a);return[[t.c,0,nc*t.n],[t.a,1,na*t.n]]};
+ const L=[...ions(terms[0]),...ions(terms[1])],Rs=[];terms.slice(2).forEach(t=>{if(t.st==='aq')ions(t).forEach(x=>Rs.push({ion:x}));else Rs.push({mol:t})});
+ const cnt=l=>{const m={};l.forEach(x=>m[x[0]]=(m[x[0]]||0)+x[2]);return m},cl=cnt(L),cr=cnt(Rs.filter(x=>x.ion).map(x=>x.ion));
+ const spect=new Set(Object.keys(cl).filter(s=>cl[s]===cr[s]));
+ let nL=L.filter(x=>!spect.has(x[0])).map(x=>x.slice()),nR=Rs.filter(x=>x.mol||!spect.has(x.ion[0])).map(x=>x.mol?{mol:x.mol,n:x.mol.n}:{ion:x.ion.slice()});
+ const all=[...nL.map(x=>x[2]),...nR.map(x=>x.mol?x.n:x.ion[2])],g=all.length?all.reduce(gcd):1;nL.forEach(x=>x[2]/=g);nR.forEach(x=>{if(x.mol)x.n/=g;else x.ion[2]/=g});
+ const full=terms.map((t,i)=>(i===2?'-> ':i?'+ ':'')+(t.n>1?t.n:'')+t.f+'('+t.st+')').join(' ');
+ const solid=terms.slice(2).find(t=>t.st==='s'),gas=terms.slice(2).find(t=>t.st==='g');
+ return _rx[key]={e,terms,coefs,eqs,full,kind,L,Rs,spect,nL,nR,solid,gas,n1:cname(A,X),n2:cname(B,Y)}}
+const netH=r=>r.nL.length?`<bdi dir="ltr">${r.nL.map(x=>ionH(x[0],x[1],x[2])).join(' + ')} → ${r.nR.map(x=>x.mol?molH(x.mol.f,x.mol.st,x.n):ionH(x.ion[0],x.ion[1],x.ion[2])).join(' + ')}</bdi>`:'<bdi dir="ltr">NR</bdi>';
+const fullIonH=r=>`<bdi dir="ltr">${r.L.map(x=>ionH(x[0],x[1],x[2])).join(' + ')} → ${r.Rs.map(x=>x.mol?molH(x.mol.f,x.mol.st,x.mol.n):ionH(x.ion[0],x.ion[1],x.ion[2])).join(' + ')}</bdi>`;
+const KINDN=['راسب','ماء','غاز','لا يحدث تفاعل'];
+
+/* ================= مشاهد الكأس ================= */
+const seeded=s=>{let x=(s*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}};
+const kf=(a,t)=>{if(t<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(t<=a[i][0]){const p=a[i-1],q=a[i];return p[1]+(q[1]-p[1])*ease((t-p[0])/(q[0]-p[0]))}return a[a.length-1][1]};
+function glyph(g,x,y,u,op){if(op<=.02)return'';let s;
+ if(g.t==='ion'){const lab=ionT(g.s,g.neg),fs=u*(lab.length>4?.68:lab.length>3?.76:.86);
+  if(g.neg){const w=(lab.length>3?2.9:2.3)*u,h=1.75*u;s=`<rect x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h/2).toFixed(1)}" fill="${ANC[g.s]||'#cfe2ff'}" stroke="${INK}" stroke-width="1.8"/>`}
+  else{const r=(g.s==='H'?.82:g.s==='NH4'?1.3:1.05)*u,c=g.s==='NH4'?'#ffcfb8':COL[g.s];s=`<circle r="${r.toFixed(1)}" fill="${c}" stroke="${INK}" stroke-width="1.8"/>`;if(!LIGHT.has(g.s)&&g.s!=='NH4')return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${op.toFixed(2)}">${s}<text y="${(fs*.34).toFixed(1)}" font-size="${(fs*.9).toFixed(1)}" font-weight="700" text-anchor="middle" style="fill:#fff">${lab}</text></g>`}
+  s+=`<text y="${(fs*.34).toFixed(1)}" font-size="${(g.neg?fs:fs*.9).toFixed(1)}" font-weight="700" text-anchor="middle" style="fill:${INK}">${lab}</text>`}
+ else if(g.t==='mol'){const sh=shape(g.f),b=bbox(sh),k=u*.85;s=sortR(sh).map(p=>atomC(p[0],(p[1]-b.cx)*k,(p[2]-b.cy)*k,k)).join('')}
+ else{const w=g.lab.length*u*.62+u*1.2,h=1.9*u;s=`<rect x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(u*.6).toFixed(1)}" fill="${g.col}" stroke="${INK}" stroke-width="1.8"/><text y="${(u*.32).toFixed(1)}" font-size="${(u*.9).toFixed(1)}" font-weight="700" text-anchor="middle" style="fill:${INK}">${g.lab}</text>`}
+ return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${op.toFixed(2)}">${s}</g>`}
+const BK=`<rect x="163" y="66" width="394" height="222" rx="10" fill="#6fbdf0" opacity=".2"/><path d="M160,36 v240 a14,14 0 0 0 14,14 h372 a14,14 0 0 0 14,-14 v-240" fill="none" style="stroke:var(--ink)" stroke-width="3" stroke-linecap="round"/><line x1="163" y1="66" x2="557" y2="66" stroke="#4aa3de" stroke-width="2" opacity=".6"/>`;
+const stxt=(x,y,t,op,c,s)=>op<=.02?'':`<text x="${x}" y="${y}" font-size="${FS(s||15)}" font-weight="700" text-anchor="middle" opacity="${op.toFixed(2)}"${c?` style="fill:${c}"`:''}>${t}</text>`;
+function runObjs(host,objs,deco,cap){return Object.assign((t,tau)=>{let g=deco(t);objs.forEach(o=>{const a=kf(o.amp,t);g+=glyph(o.g,kf(o.px,t)+a*Math.sin(tau*o.w1+o.ph),kf(o.py,t)+a*Math.cos(tau*o.w2+o.ph*1.7),o.u,o.op?kf(o.op,t):1)});
+  host.innerHTML=`<svg class="svgx" style="max-width:760px" viewBox="128 0 464 322" role="img" aria-label="كأس فيها جسيمات المحلول">${g}</svg>`},{cap})}
+function cells(x0,x1,y0,y1,n,rnd){const W=x1-x0,H=y1-y0,cols=Math.max(1,Math.round(Math.sqrt(n*W/H))),rows=Math.ceil(n/cols),o=[];for(let i=0;i<cols*rows;i++)o.push([x0+W*((i%cols)+.5)/cols+(rnd()-.5)*W/cols*.4,y0+H*(Math.floor(i/cols)+.5)/rows+(rnd()-.5)*H/rows*.4]);
+ for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o.slice(0,n)}
+const wob=(o,i,rnd)=>Object.assign(o,{w1:.7+rnd()*.7,w2:.6+rnd()*.7,ph:i*2.3+rnd()*6});
+/* خلط محلولين */
+function mixScene(host,r){const rnd=seeded(r.eqs.length*31+r.coefs.reduce((a,b)=>a*3+b,7)),tot=r.L.reduce((t,x)=>t+x[2],0),m=tot<=12?2:1,u=tot*m>18?11:tot*m>12?12.5:14;
+ const inst=[];r.L.forEach((x,k)=>{for(let i=0;i<x[2]*m;i++)inst.push({s:x[0],neg:x[1],side:k<2?0:1,sp:r.spect.has(x[0])})});
+ const n0=inst.filter(i=>!i.side).length,n1=inst.length-n0,c0=cells(178,348,84,268,n0,rnd),c1=cells(372,542,84,268,n1,rnd),mx=cells(184,536,84,r.kind===0?206:264,inst.length,rnd);
+ let a=0,b=0;inst.forEach((it,i)=>{it.b=it.side?c1[b++]:c0[a++];it.m=mx[i]});
+ const objs=[],extra=[],by=s=>inst.filter(i=>i.s===s&&!i.sp);
+ if(r.kind===0){const p=r.solid,[v,k]=unitN(p.c,p.a),g=geo(v,k),nu=p.n*m,per=Math.max(1,Math.min(nu,Math.floor(372/((g.w+.5)*u)))),V=[],K=[];
+  for(let i=0;i<nu;i++){const row=Math.floor(i/per),inRow=Math.min(per,nu-row*per),cx=360+((i%per)-(inRow-1)/2)*(g.w+.5)*u,cy=268-row*(g.h+.4)*u;g.V.forEach(q=>V.push([cx+q[0]*u,cy+q[1]*u]));g.K.forEach(q=>K.push([cx+q[0]*u,cy+q[1]*u]))}
+  by(p.c).forEach((it,i)=>it.tg=V[i]);by(p.a).forEach((it,i)=>it.tg=K[i])}
+ else if(r.kind<3){const ctr=r.kind===1?'OH':r.gas?(r.gas.f==='H2S'?'S':r.gas.f==='HCN'?'CN':r.e.Y==='CO3'||r.e.X==='CO3'?'CO3':'HCO3'):null,C=by(ctr),H=by('H'),per=H.length/C.length;
+  C.forEach((c,i)=>{c.tg=c.m;c.fade=1;for(let j=0;j<per;j++){const h=H[i*per+j];h.tg=[c.m[0]+(j?1.5:-1.5)*u,c.m[1]+.5*u];h.fade=1}
+   if(r.kind===1)extra.push({f:'H2O',at:c.m});else if(ctr==='S'||ctr==='CN')extra.push({f:r.gas.f,at:c.m,rise:1});else{extra.push({f:'H2O',at:[c.m[0]-1.6*u,c.m[1]]});extra.push({f:'CO2',at:[c.m[0]+1.8*u,c.m[1]],rise:1})}})}
+ {const rs=extra.filter(x=>x.rise).sort((p,q)=>p.at[0]-q.at[0]);rs.forEach((x,j)=>x.tx=360+(j-(rs.length-1)/2)*Math.min(110,330/rs.length))}
+ inst.forEach((it,i)=>objs.push(wob({g:{t:'ion',s:it.s,neg:it.neg},u,px:it.tg?[[.08,it.b[0]],[.36,it.m[0]],[.72,it.tg[0]]]:[[.08,it.b[0]],[.36,it.m[0]]],py:it.tg?[[.08,it.b[1]],[.36,it.m[1]],[.72,it.tg[1]]]:[[.08,it.b[1]],[.36,it.m[1]]],
+  amp:it.tg?[[.4,8],[.72,r.kind===0?0:2]]:[[0,6],[.4,9]],op:it.fade?[[.72,1],[.8,0]]:null},i,rnd)));
+ extra.forEach((x,i)=>objs.push(wob({g:{t:'mol',f:x.f},u,px:x.rise?[[.84,x.at[0]],[1,x.tx]]:[[0,x.at[0]]],py:x.rise?[[.84,x.at[1]],[1,46]]:[[0,x.at[1]]],amp:[[.8,2],[.9,x.rise?4:8]],op:[[.72,0],[.8,1]]},100+i,rnd)));
+ const f1=FT(r.terms[0].f),f2=FT(r.terms[1].f),tag=r.kind===0?'↓ راسب '+FT(r.solid.f):r.kind===1?'تكوّن الماء H₂O':r.kind===2?'↑ غاز '+FT(r.gas.f):'لا تفاعل: كل الأيونات بقيت حرة';
+ return runObjs(host,objs,t=>BK+`<line x1="360" y1="60" x2="360" y2="288" style="stroke:var(--ink)" stroke-width="3" stroke-dasharray="8 6" opacity="${(1-win(t,.04,.16)).toFixed(2)}"/>`+stxt(262,26,'محلول '+f1,1-win(t,.1,.3))+stxt(458,26,'محلول '+f2,1-win(t,.1,.3))+stxt(360,26,'بعد الخلط',win(t,.3,.4)*(1-win(t,.82,.9)))+stxt(360,r.kind===2?26:314,tag,win(t,.86,.96),r.kind===3?'#5b6678':'#d9480f',17),
+  t=>t<.06?`قبل الخلط: محلول ${bd(f1)} ومحلول ${bd(f2)}، وكل مركب متفكك إلى أيوناته.`:t<.38?'نخلط المحلولين: الأيونات تنتشر وتلتقي.':r.kind===3?'كل أيون بقي حرًّا في المحلول. لم يتكوّن راسب ولا ماء ولا غاز: <b>لا يحدث تفاعل (NR)</b>.':
+   t<.74?`أيونات ${[...new Set(r.nL.map(x=>bd(ionT(x[0],x[1]))))].join(' و ')} تتجاذب وتتحد. والبقية؟ تتفرج!`:
+   `${r.kind===0?'تكوّن <b>راسب</b> '+bd(FT(r.solid.f))+' واستقر في القاع':r.kind===1?'تكوّنت جزيئات <b>ماء</b> وانضمت إلى المذيب':'تكوّن <b>غاز</b> '+bd(FT(r.gas.f))+' وتصاعد من المحلول'}. الأيونات المتفرجة: ${[...r.spect].map(s=>bd(ionT(s,s in AN&&!(s in CHG)))).join(' و ')}`)}
+/* ذوبان مادة في الماء. s:{k:'ion',c,a} | {k:'acid',c:'H',a} | {k:'mol',lab,col} */
+function dissScene(host,s){const rnd=seeded((s.lab||s.c+s.a).length*17+3),u=12.5,n=s.k==='mol'?6:4,objs=[];
+ if(s.k==='mol'){const hm=cells(190,530,96,262,n,rnd);for(let i=0;i<n;i++){const sx=360+((i%3)-1)*u*(s.lab.length*.62+1.6),sy=18+Math.floor(i/3)*u*2.1;
+   objs.push(wob({g:{t:'blob',lab:s.lab,col:s.col},u,px:[[.06,sx],[.34,sx],[.8,hm[i][0]]],py:[[.06,sy],[.34,sy+120],[.8,hm[i][1]]],amp:[[.34,0],[.8,8]]},i,rnd))}}
+ else{const[v,k]=unitN(s.c,s.a),g=geo(v,k),cols=2,hm=cells(184,536,90,264,n*(v+k),rnd);let q=0;
+  for(let i=0;i<n;i++){const cx=360+((i%cols)-(cols-1)/2)*(g.w-.1)*u,cy=16+Math.floor(i/cols)*(g.h-.1)*u;
+   const add=(sym,neg,p)=>{const h=hm[q++],x=cx+p[0]*u,y=cy+p[1]*u;objs.push(wob({g:{t:'ion',s:sym,neg},u,px:[[.06,x],[.34,x],[.85,h[0]]],py:[[.06,y],[.34,y+128],[.85,h[1]]],amp:[[.4,0],[.85,9]],op:s.k==='acid'?[[.38,0],[.46,1]]:null},q,rnd))};
+   g.V.forEach(p=>add(s.c,0,p));g.K.forEach(p=>add(s.a,1,p));
+   if(s.k==='acid')objs.push(wob({g:{t:'mol',f:comp2(s.c,s.a)},u:u*1.15,px:[[0,cx]],py:[[.06,cy],[.34,cy+128]],amp:[[0,0]],op:[[.38,1],[.46,0]]},50+i,rnd))}}
+ const ionic=s.k!=='mol';
+ return runObjs(host,objs,t=>BK+stxt(360,314,ionic?'أيونات حرة في المحلول':'جزيئات كاملة منتشرة في المحلول',win(t,.86,.96),'#d9480f',16),
+  t=>t<.06?'المادة فوق الماء. اضغط «شغّل» وراقب ما يحدث لجسيماتها.':t<.36?'المادة تدخل الماء (المذيب)…':ionic?(t<.86?(s.k==='acid'?'جزيئات المركب <b>تتأين</b>: كل جزيء ينقسم إلى أيونين.':'جزيئات الماء تفصل الأيونات بعضها عن بعض: <b>تفكك</b>.'):'المحلول يحتوي الآن على أيونات موجبة وسالبة حرة الحركة.'):(t<.86?'الجزيئات تبتعد بعضها عن بعض لكن كل جزيء يبقى <b>كاملًا</b>.':'المحلول يحتوي على جزيئات ذائبة، ولا أيونات فيه.'))}
+
+/* ================= باني المعادلة الأيونية ================= */
+function IonicBuilder(host,r,o={}){let split=new Set(),struck=new Set();const need=r.terms.map((t,i)=>t.st==='aq'?i:-1).filter(i=>i>=0),R=2;
+ host.innerHTML=`<div class="stepb" data-s="1"><h4><span class="n">1</span> وازن المعادلة الكيميائية الرمزية</h4><div class="b1"></div><div class="row c"><button class="btn sm" data-a="skip">أظهر الوزن وتابع</button></div></div>
+<div class="stepb" data-s="2" hidden><h4><span class="n">2</span> المعادلة الأيونية الكاملة: اضغط كل مادة ذائبة (aq) لتفكّها إلى أيوناتها</h4><div class="eqc e2"></div><div class="say s2"></div></div>
+<div class="stepb" data-s="3" hidden><h4><span class="n">3</span> اشطب الأيونات المتفرجة: التي بقيت كما هي في الطرفين</h4><div class="eqc e3"></div><div class="say s3"></div></div>
+<div class="stepb" data-s="4" hidden><h4><span class="n">4</span> المعادلة الأيونية النهائية</h4><div class="eq e4"></div><div class="disc d4"></div></div>`;
+ const q=s=>host.querySelector(s),show=n=>q(`[data-s="${n}"]`).hidden=false;
+ const ionC=(x,btn)=>`<${btn?'button':'span'} class="ic ${x[1]?'m':'p'}${struck.has(x[0])?' x':''}" data-y="${x[0]}">${ionH(x[0],x[1],x[2])}</${btn?'button':'span'}>`;
+ const d2=()=>{q('.e2').innerHTML=r.terms.map((t,i)=>(i===R?'<span class="o">→</span>':i?'<span class="o">+</span>':'')+(split.has(i)?(()=>{const[nc,na]=unitN(t.c,t.a);return ionC([t.c,0,nc*t.n])+'<span class="o">+</span>'+ionC([t.a,1,na*t.n])})():`<button class="ic" data-i="${i}">${molH(t.f,t.st,t.n)}</button>`)).join('')};
+ const d3=()=>{q('.e3').innerHTML=r.L.map((x,i)=>(i?'<span class="o">+</span>':'')+ionC(x,1)).join('')+'<span class="o">→</span>'+r.Rs.map((x,i)=>(i?'<span class="o">+</span>':'')+(x.ion?ionC(x.ion,1):`<span class="ic fix">${molH(x.mol.f,x.mol.st,x.mol.n)}</span>`)).join('')};
+ const fin=()=>{show(4);q('.e4').innerHTML=netH(r);put(q('.d4'),r.kind===3?'<b class="t">لم يبق شيء!</b> كل الأيونات متفرجة، فلا يحدث تفاعل: نكتب NR.':`<b class="t">هذه هي المعادلة الأيونية النهائية.</b> فيها الجسيمات التي شاركت فعلًا في التفاعل فقط${r.kind===0?'، وهي التي كوّنت الراسب':r.kind===1?'، وهي التي كوّنت الماء':'، وهي التي كوّنت الغاز'}.`);o.onDone&&o.onDone(r)};
+ const go2=()=>{show(2);d2();put(q('.s2'),'تذكّر: الراسب (s) والماء (l) والغاز (g) لا تُكتب أيونات.')};
+ const api=Balancer(q('.b1'),r.terms.map((t,i)=>(i===R?'-> ':i?'+ ':'')+t.f+'('+t.st+')').join(' '),{compact:true,mols:false,tools:false,onOk:()=>{q('[data-a=skip]').hidden=true;go2()}});
+ host.onclick=e=>{const b=e.target.closest('[data-a=skip]'),m=e.target.closest('.e2 button[data-i]'),y=e.target.closest('.e3 button[data-y]');
+  if(b){api.set(r.coefs)}
+  if(m){const i=+m.dataset.i,t=r.terms[i];if(t.st!=='aq'){m.classList.remove('no');void m.offsetWidth;m.classList.add('no');put(q('.s2'),`✗ ${fb(t.f)} ${t.st==='s'?'راسب صلب لا يذوب':t.st==='l'?'سائل جزيئي (ماء)':'غاز'}: يُكتب كما هو ولا يُفكّ إلى أيونات.`);return}
+   split.add(i);d2();if(split.size===need.length){put(q('.s2'),'✓ هذه هي <b>المعادلة الأيونية الكاملة</b>: تبيّن كل الجسيمات الموجودة في المحلول.');show(3);d3();put(q('.s3'),'قارن الطرفين: الأيون الذي يظهر في اليسار واليمين بالعدد نفسه لم يشارك في التفاعل. اضغطه لتشطبه.')}else put(q('.s2'),'✓ أحسنت، تابع مع بقية المواد الذائبة.')}
+  if(y){const s=y.dataset.y;if(struck.has(s))return;if(!r.spect.has(s)){y.classList.remove('no');void y.offsetWidth;y.classList.add('no');put(q('.s3'),`✗ ${bd(ionT(s,y.classList.contains('m')))} ليس متفرجًا: لا تجده حرًّا في الطرف الآخر، فقد دخل في تكوين ناتج جديد.`);return}
+   struck.add(s);d3();if(struck.size===r.spect.size){put(q('.s3'),'✓ شطبتَ كل <b>الأيونات المتفرجة</b>. ما بقي هو التفاعل الحقيقي.');fin()}else put(q('.s3'),`✓ ${bd(ionT(s,y.classList.contains('m')))} متفرج. هل بقي غيره؟`)}}}
+/* ================= بنك التجارب (من الكتاب) ================= */
+const EXP=[
+ {A:'Na',X:'OH',B:'Cu',Y:'Cl',src:'الشكل 4-19'},{A:'Ba',X:'NO3',B:'Na',Y:'CO3',src:'مثال 4-3'},{A:'K',X:'I',B:'Ag',Y:'NO3',src:'تدريب 39'},{A:'NH4',X:'PO4',B:'Na',Y:'SO4',src:'تدريب 40'},
+ {A:'Al',X:'Cl',B:'Na',Y:'OH',src:'تدريب 41'},{A:'Li',X:'SO4',B:'Ca',Y:'NO3',src:'تدريب 42'},{A:'Na',X:'OH',B:'Mg',Y:'SO4',src:'تجربة الدرس'},{A:'K',X:'I',B:'Pb',Y:'NO3',src:'تدريب 53'},
+ {A:'H',X:'Br',B:'Na',Y:'OH',src:'الشكل 4-20'},{A:'H',X:'Cl',B:'Li',Y:'OH',src:'مثال 4-4'},{A:'H',X:'SO4',B:'K',Y:'OH',src:'تدريب 44'},{A:'H',X:'Cl',B:'Ca',Y:'OH',src:'تدريب 45'},{A:'H',X:'NO3',B:'NH4',Y:'OH',src:'تدريب 46'},
+ {A:'H',X:'I',B:'Li',Y:'S',src:'ص 139'},{A:'H',X:'Cl',B:'Na',Y:'S',src:'مثال 4-5'},{A:'H',X:'Cl',B:'Na',Y:'HCO3',src:'الشكل 4-21'},{A:'H',X:'ClO4',B:'Na',Y:'CO3',src:'تدريب 49'},{A:'H',X:'SO4',B:'Na',Y:'CN',src:'تدريب 50'},{A:'H',X:'Br',B:'NH4',Y:'CO3',src:'تدريب 51'},{A:'H',X:'NO3',B:'K',Y:'S',src:'تدريب 52'},
+ {A:'Na',X:'Cl',B:'K',Y:'NO3',src:'للمقارنة'}];
+const pairL=e=>bd(F(comp2(e.A,e.X))+' + '+F(comp2(e.B,e.Y)));
+const LEG=`<div class="leg"><span><i></i>أيون موجب</span><span><i class="m"></i>أيون سالب</span></div>`;
+const SOLCARD=`<div class="sol"><div><b>لا تذوب في الماء (رواسب):</b><br>${['Cu(OH)2','Al(OH)3','Mg(OH)2','BaCO3','AgI','PbI2','CaSO4'].map(fb).join(' · ')}</div><div><b>غازات:</b><br>${['H2S','HCN','CO2'].map(fb).join(' · ')}</div><div><b>تذوب دائمًا:</b><br>مركبات ${bd('Na⁺')} و ${bd('K⁺')} و ${bd('Li⁺')} و ${bd('NH₄⁺')} والنترات</div></div>`;
+
+/* ================================================================
+   1) الذوبان في الماء
+   ================================================================ */
+const DIS=[{n:'سكر المائدة',f:'C12H22O11',k:'mol',lab:'C₁₂H₂₂O₁₁',col:'#fde7b0',eq:'C12H22O11(s) -> C12H22O11(aq)',why:'السكروز مركب جزيئي: يذوب في صورة جزيئات كاملة.'},
+ {n:'ملح الطعام',f:'NaCl',k:'ion',c:'Na',a:'Cl',why:'مركب أيوني: تنفصل أيوناته بعضها عن بعض في الماء. تسمى هذه العملية <b>التفكك</b>.'},
+ {n:'الإيثانول',f:'C2H5OH',k:'mol',lab:'C₂H₅OH',col:'#d7f0c8',eq:'C2H5OH(l) -> C2H5OH(aq)',why:'الإيثانول مركب جزيئي: يذوب في صورة جزيئات كاملة.'},
+ {n:'كلوريد الهيدروجين',f:'HCl',k:'acid',c:'H',a:'Cl',why:'مركب جزيئي لكنه <b>يتأين</b> في الماء فينتج أيونات الهيدروجين. المركبات التي تنتج ${H} في الماء تسمى <b>أحماضًا</b>، ومحلوله هو حمض الهيدروكلوريك.'},
+ {n:'كلوريد النحاس II',f:'CuCl2',k:'ion',c:'Cu',a:'Cl',why:'مركب أيوني: كل وحدة صيغة تعطي أيون نحاس واحدًا وأيونَي كلوريد.'},
+ {n:'هيدروكسيد الصوديوم',f:'NaOH',k:'ion',c:'Na',a:'OH',why:'مركب أيوني: يتفكك إلى أيون الصوديوم وأيون الهيدروكسيد.'}];
+const DG=[['Na','Cl'],['Cu','Cl'],['Na','OH'],['Na','CO3'],['Ba','NO3'],['Al','Cl'],['NH4','PO4'],['H','SO4'],['Li','S'],['Mg','SO4'],['Ag','NO3'],['Ca','OH'],['K','I'],['Al','NO3']];
+SC.push({t:'الذوبان في الماء',s:'ماذا يحدث لجسيمات المادة عندما تذوب؟ جزيئات تبقى أم أيونات تتفرق؟',h:()=>`
+<div class="card tint"><h3>شراب الليمون</h3><p class="m0">أضفتَ مسحوق نكهة الليمون إلى كأس ماء وحرّكته حتى ذاب، فتكوّن <b>محلول مائي</b>. حدّد دور كل مادة:</p>
+<div class="row"><b>الماء:</b><div class="chips" data-ok="0" id="v1"><button class="chip">مذيب</button><button class="chip">مذاب</button></div><b>مسحوق الليمون:</b><div class="chips" data-ok="1" id="v2"><button class="chip">مذيب</button><button class="chip">مذاب</button></div></div><div class="say" id="vf"></div></div>
+<div class="card"><h3><span class="n">مختبر</span> أذِب وراقب</h3>${chipsHTML('dq',DIS.map(d=>d.n+' '+fb(d.f)),0)}
+<div class="row c" id="dp"><b>توقّع: كيف ستوجد جسيماتها في المحلول؟</b><button class="btn pri" data-p="0">جزيئات كاملة</button><button class="btn" data-p="1">أيونات متفرقة</button></div>
+<div class="say" id="df"></div><div id="dv"></div>${LEG}<div class="eq" id="de" hidden></div>
+<div class="disc" id="dd" hidden><b class="t">ماذا اكتشفت؟</b><br>• الماء هو <b>المذيب</b> دائمًا في المحاليل المائية، والمواد الذائبة فيه كثيرة ومتنوعة.<br>• بعض المركبات الجزيئية (السكر، الإيثانول) تذوب <b>جزيئات كاملة</b>.<br>• المركبات الأيونية <b>تتفكك</b> إلى أيوناتها، وبعض المركبات الجزيئية مثل ${fb('HCl')} <b>تتأين</b> فتنتج ${bd('H⁺')} وتسمى أحماضًا.</div></div>
+<div class="card"><h3><span class="n">لعبة</span> فكّك المركب إلى أيوناته</h3><p class="mu">كم أيونًا موجبًا وكم أيونًا سالبًا تعطي وحدة صيغة واحدة عند ذوبانها؟</p>
+<div class="eq" id="ge"></div><div class="ions" id="gi"></div><div class="row c"><button class="btn pri" id="gc">تحقق</button><button class="btn" id="gn">مركب آخر ←</button></div><div class="say c" id="gf"></div><div class="score">الصحيح: <span id="gs">0</span></div></div>`,
+ i:()=>{let vd=0;['v1','v2'].forEach(id=>$('#'+id).onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const el=$('#'+id),ok=[...el.children].indexOf(c)===+el.dataset.ok;[...el.children].forEach(x=>x.classList.remove('ok','no'));c.classList.add(ok?'ok':'no');
+   if(ok)el.dataset.done=1;if($('#v1').dataset.done&&$('#v2').dataset.done)put('#vf','✓ <b>المذيب</b> هو المادة الأكبر كمية في المحلول (الماء هنا)، و<b>المذاب</b> هو ما ذاب فيه.')});
+  let k=0,answered,seen=new Set();
+  const load=()=>{answered=false;const d=DIS[k];$('#de').hidden=true;put('#df','');player($('#dv'),h=>dissScene(h,d),{label:'⏳ توقّع أولًا'});$('#dv .pp').disabled=true;$('#dv input').disabled=true};
+  $('#dp').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const d=DIS[k],ion=d.k!=='mol',good=(+b.dataset.p===1)===ion;seen.add(k);
+   player($('#dv'),h=>dissScene(h,d),{auto:true,speed:.2});put('#df',(good?'✓ توقّع صحيح. ':'✗ ليس كذلك. ')+d.why.replace('${H}',bd('H⁺')));
+   $('#de').hidden=false;$('#de').innerHTML=ion?`<bdi dir="ltr">${molH(d.f,d.k==='acid'?'aq':'s',1)} → ${ionH(d.c,0,unitN(d.c,d.a)[0])} + ${ionH(d.a,1,unitN(d.c,d.a)[1])}</bdi>`:eqH(d.eq);
+   if(seen.size>=3){$('#dd').hidden=false;award(0)}};
+  bindChips('dq',i=>{k=i;load()});load();
+  let pool=shuf(DG),gi=0,nc,na,sc=0,lk;
+  const gdraw=()=>{const[c,a]=pool[gi%pool.length];$('#ge').innerHTML=`<bdi dir="ltr">${molH(comp2(c,a),c==='H'?'aq':'s',1)} → ؟</bdi>`;
+   $('#gi').innerHTML=`<span class="stp"><button data-w="c" data-d="-1">−</button><b>${nc}</b><button data-w="c" data-d="1">+</button></span><span class="ion p">${ionH(c,0,1,false)}</span><b class="big">+</b><span class="stp"><button data-w="a" data-d="-1">−</button><b>${na}</b><button data-w="a" data-d="1">+</button></span><span class="ion m">${ionH(a,1,1,false)}</span>`};
+  const gload=()=>{nc=na=1;lk=false;$('#gf').textContent='';gdraw()};
+  $('#gi').onclick=e=>{const b=e.target.closest('button');if(!b||lk)return;if(b.dataset.w==='c')nc=clamp(nc+ +b.dataset.d,1,4);else na=clamp(na+ +b.dataset.d,1,4);gdraw()};
+  $('#gc').onclick=()=>{if(lk)return;const[c,a]=pool[gi%pool.length],[x,y]=unitN(c,a);if(nc===x&&na===y){lk=true;sc++;$('#gs').textContent=sc;put('#gf',`✓ <bdi dir="ltr">${molH(comp2(c,a),c==='H'?'aq':'s',1)} → ${ionH(c,0,x)} + ${ionH(a,1,y)}</bdi>`)}
+   else put('#gf','✗ انظر إلى الأرقام السفلية في الصيغة، وتأكد أن مجموع الشحنات الموجبة يساوي مجموع السالبة.')};
+  $('#gn').onclick=()=>{gi++;gload()};gload()}});
+
+/* ================================================================
+   2) اخلط محلولين وتوقّع
+   ================================================================ */
+const MIXI=[0,8,14,2,20,1,15,3,6,9,5,13];
+SC.push({t:'اخلط محلولين وتوقّع',s:'راسب، ماء، غاز… أم لا شيء؟ توقّع ثم شاهد الأيونات في الكأس',h:()=>`
+<div class="card tint"><h3>بطاقة الذائبية</h3><p class="mu">استعن بها في توقّعك. الأيونات التي تكوّن مادة لا تذوب أو ماء أو غازًا تغادر المحلول.</p>${SOLCARD}</div>
+<div class="card"><h3><span class="n">مختبر</span> اختر محلولين</h3><div class="chips" id="mq">${MIXI.map((x,i)=>`<button class="chip${i?'':' on'}" data-i="${x}">${pairL(EXP[x])}</button>`).join('')}</div>
+<p class="m0 c" id="mn"></p><div class="typ" id="mp">${KINDN.map((k,i)=>`<button data-k="${i}">${k}</button>`).join('')}</div><div class="say" id="mf"></div><div id="mv"></div>${LEG}<div class="eq" id="me" hidden></div>
+<div class="score">توقّعات صحيحة: <span id="ms">0</span></div></div>
+<div class="card tint"><h3>القاعدة</h3><p class="m0">عند مزج محلولين مائيين قد تتفاعل أيوناتهما تفاعل <b>إحلال مزدوج</b>. يحدث التفاعل إذا نتج <b>راسب</b> أو <b>ماء</b> أو <b>غاز</b>. أما جزيئات المذيب (الماء) فلا تتفاعل عادة.</p></div>`,
+ i:()=>{let k=MIXI[0],answered,sc=0;
+  const load=()=>{answered=false;const r=rxn(EXP[k]);put('#mn',`محلول <b>${r.n1}</b> مع محلول <b>${r.n2}</b>`);put('#mf','');$('#me').hidden=true;$$('#mp button').forEach(b=>b.className='');
+   player($('#mv'),h=>mixScene(h,r),{label:'⏳ توقّع أولًا'});$('#mv .pp').disabled=true;$('#mv input').disabled=true};
+  $('#mp').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const r=rxn(EXP[k]),good=+b.dataset.k===r.kind;$$('#mp button')[r.kind].classList.add('ok');if(!good)b.classList.add('no');else{sc++;$('#ms').textContent=sc;if(sc>=4)award(1)}
+   put('#mf',(good?'✓ توقّع صحيح: ':'✗ الصحيح: ')+KINDN[r.kind]+'. شاهد ما يحدث للأيونات.');player($('#mv'),h=>mixScene(h,r),{auto:true,speed:.14});
+   $('#me').hidden=false;$('#me').innerHTML=r.kind===3?`<bdi dir="ltr">${F(r.terms[0].f+'(aq)')} + ${F(r.terms[1].f+'(aq)')} → NR</bdi>`:eqH(r.full)};
+  $('#mq').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$$('#mq .chip').forEach(x=>x.classList.toggle('on',x===c));k=+c.dataset.i;load()};load()}});
+
+/* ================================================================
+   3-5) المعادلات الأيونية: راسب، ماء، غاز
+   ================================================================ */
+function ionicStation(o){return{t:o.t,s:o.s,h:()=>`${o.top||''}
+<div class="card"><h3>اختر التفاعل</h3><div class="chips" id="iq">${o.ids.map((x,i)=>`<button class="chip${i?'':' on'}" data-i="${x}">${pairL(EXP[x])}</button>`).join('')}</div>
+<p class="m0 c" id="in"></p><div id="iv"></div>${LEG}</div>
+<div class="card"><h3><span class="n">ابنِ</span> من المعادلة الرمزية إلى المعادلة الأيونية النهائية</h3><div id="ib" style="display:grid;gap:10px"></div></div>
+<div class="disc" id="id" hidden>${o.disc}</div>${o.bottom||''}`,
+ i:()=>{const done=new Set();
+  const load=k=>{const r=rxn(EXP[k]);put('#in',`محلول <b>${r.n1}</b> مع محلول <b>${r.n2}</b> <span class="mu">(${EXP[k].src})</span>`);player($('#iv'),h=>mixScene(h,r),{speed:.14,label:'▶ شاهد ما يحدث في الكأس'});
+   IonicBuilder($('#ib'),r,{onDone:()=>{done.add(k);award(o.idx);if(done.size>=(o.need||2))$('#id').hidden=false}})};
+  $('#iq').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$$('#iq .chip').forEach(x=>x.classList.toggle('on',x===c));load(+c.dataset.i)};load(o.ids[0]);o.init&&o.init()}}}
+SC.push(ionicStation({idx:2,t:'راسب: من اللاعب ومن المتفرج؟',s:'ابنِ المعادلة الأيونية الكاملة، ثم اشطب المتفرجين لتصل إلى المعادلة النهائية',ids:[0,1,2,4,5,6,7,3],
+ top:`<div class="card tint"><h3>فكرة المحطة</h3><p class="m0">المعادلة الرمزية ${eqH('2NaOH(aq) + CuCl2(aq) -> 2NaCl(aq) + Cu(OH)2(s)')} لا تبيّن ما يحدث فعلًا في المحلول؛ فالمواد الذائبة موجودة <b>أيونات</b>. في مباراة التفاعل بعض الأيونات <b>لاعبون</b> يكوّنون الناتج، وبعضها <b>متفرجون</b> لا يتغيرون. مهمتك أن تكشفهم.</p></div>`,
+ disc:`<b class="t">ماذا اكتشفت؟</b><br>• <b>المعادلة الأيونية الكاملة</b> تبيّن كل الجسيمات في المحلول: المواد الذائبة تُكتب أيونات، والراسب يُكتب كما هو.<br>• <b>الأيونات المتفرجة</b> توجد في الطرفين ولا تشارك في التفاعل.<br>• بشطبها نحصل على <b>المعادلة الأيونية النهائية</b>، وفيها الأيونات التي كوّنت الراسب فقط.`}));
+SC.push(ionicStation({idx:3,t:'تفاعلات تكوّن ماء',s:'حمض مع هيدروكسيد: لا لون ولا راسب… فما الذي يحدث؟',ids:[8,9,10,11,12],
+ top:`<div class="card tint"><h3>فكرة المحطة</h3><p class="m0">عند خلط محلول حمض مع محلول هيدروكسيد لا نرى دليلًا على التفاعل، لأن الماء الناتج عديم اللون والرائحة وهو المذيب نفسه. المعادلة الأيونية تكشف ما لا تراه العين. ابنِ معادلتين على الأقل وقارن بينهما.</p></div>`,
+ disc:`<b class="t">ماذا اكتشفت؟</b> مهما اختلف الحمض والهيدروكسيد، المعادلة الأيونية النهائية <b>واحدة</b>:<div class="eq"><bdi dir="ltr">${ionH('H',0,1)} + ${ionH('OH',1,1)} → ${molH('H2O','l',1)}</bdi></div>أيونات الهيدروجين وأيونات الهيدروكسيد هي المتفاعلة، وكل ما عداها أيونات متفرجة.`}));
+SC.push(ionicStation({idx:4,t:'تفاعلات تكوّن غازًا',s:'فقاعات تتصاعد من المحلول: من أين جاء الغاز؟',ids:[14,13,19,17,15,16,18],
+ top:`<div class="card tint"><h3>فكرة المحطة</h3><p class="m0">بعض تفاعلات الإحلال المزدوج تنتج غازات مثل ${fb('H2S')} و ${fb('HCN')} و ${fb('CO2')}. الغاز يغادر المحلول فقاعاتٍ، ويُكتب في المعادلة الأيونية كما هو.</p></div>`,
+ disc:`<b class="t">ماذا اكتشفت؟</b><br>• الغاز الناتج (g) لا يُفكّ إلى أيونات، مثل الراسب والماء.<br>• في تفاعلات الكربونات مع الأحماض ينتج ماء وغاز ${fb('CO2')} معًا، والمعادلة الأيونية النهائية: <bdi dir="ltr">${ionH('H',0,1)} + ${ionH('HCO3',1,1)} → ${molH('H2O','l',1)} + ${molH('CO2','g',1)}</bdi>`,
+ bottom:`<div class="card"><h3><span class="n">خاص</span> لماذا ينتج الخل مع صودا الخبز غازًا؟ تفاعلان في آنٍ واحد</h3>
+<p class="m0">عند إذابة ${fb('NaHCO3')} في حمض يحدث إحلال مزدوج ينتج حمض الكربونيك ${fb('H2CO3')}، وهذا يتفكك فور تكوّنه إلى ماء وغاز. اضغط المادة التي تظهر في الطرفين لتشطبها وتحصل على <b>المعادلة الكلية</b>:</p>
+<p class="m0"><b>التفاعل الأول</b> (إحلال مزدوج):</p><div class="eq" style="font-size:1.15rem">${eqH('HCl(aq) + NaHCO3(aq) -> H2CO3(aq) + NaCl(aq)')}</div><p class="m0"><b>التفاعل الثاني</b> (تفكك):</p><div class="eq" style="font-size:1.15rem">${eqH('H2CO3(aq) -> H2O(l) + CO2(g)')}</div><p class="m0"><b>اجمع المعادلتين:</b></p>
+<div class="eqc" id="hc"><span class="ic fix">${molH('HCl','aq',1)}</span><span class="o">+</span><span class="ic fix">${molH('NaHCO3','aq',1)}</span><span class="o">+</span><button class="ic" data-h="1">${molH('H2CO3','aq',1)}</button><span class="o">→</span><button class="ic" data-h="1">${molH('H2CO3','aq',1)}</button><span class="o">+</span><span class="ic fix">${molH('NaCl','aq',1)}</span><span class="o">+</span><span class="ic fix">${molH('H2O','l',1)}</span><span class="o">+</span><span class="ic fix">${molH('CO2','g',1)}</span></div>
+<div class="disc" id="hd" hidden><b class="t">المعادلة الكلية:</b><div class="eq">${eqH('HCl(aq) + NaHCO3(aq) -> H2O(l) + CO2(g) + NaCl(aq)')}</div>التفاعل نفسه يحدث في دمك: أيون البيكربونات ${bd('HCO₃⁻')} يتحد مع ${bd('H⁺')} في الرئتين فيتكوّن ${fb('CO2')} الذي يخرج مع الزفير (الشكل 4-22). وهو ما يجعل الكعك ينتفخ، ويُستعمل في مضادات الحموضة وطفايات الحريق.</div></div>`,
+ init:()=>{$('#hc').onclick=e=>{if(!e.target.closest('[data-h]'))return;$$('#hc [data-h]').forEach(b=>b.classList.add('x'));$('#hd').hidden=false}}}));
+
+/* ================================================================
+   6) تحدي المحاليل (أسئلة تتولد من بنك التجارب)
+   ================================================================ */
+function genQ(){const pick=a=>a[Math.random()*a.length|0],e=pick(EXP),r=rxn(e),ty=r.kind===3?0:Math.random()*3|0,ttl=`محلول ${r.n1} ${fb(r.terms[0].f)} مع محلول ${r.n2} ${fb(r.terms[1].f)}`;
+ const sp=s=>bd(ionT(s,s in AN));
+ if(ty===0){const o=KINDN.slice();return['نوع الناتج',`عند خلط ${ttl}، ما الذي يحدث؟`,o[r.kind],...o.filter((x,i)=>i!==r.kind),r.kind===3?'كل النواتج المحتملة تذوب في الماء، فتبقى الأيونات كلها حرة ولا يحدث تفاعل.':'المعادلة الأيونية النهائية: '+netH(r)]}
+ if(ty===1){const S=[...r.spect],Rk=r.nL.map(x=>x[0]),cat=[e.A,e.B],an=[e.X,e.Y],opt=a=>a.map(sp).join(' و ');
+  return['الأيونات المتفرجة',`ما الأيونات المتفرجة في تفاعل ${ttl}؟`,opt(S),opt(Rk),opt([S[0],Rk[0]]),opt([S[1]||S[0],Rk[Rk.length-1]]),'الأيونات المتفرجة تبقى ذائبة كما هي في الطرفين. المعادلة الأيونية النهائية: '+netH(r)]}
+ const others=EXP.map(rxn).filter(x=>x.kind!==3&&netH(x)!==netH(r)),alt=netH(pick(others)),S=[...r.spect],cs=S.find(s=>s in CHG),as=S.find(s=>s in AN);
+ return['المعادلة النهائية',`ما المعادلة الأيونية النهائية لتفاعل ${ttl}؟`,netH(r),eqH(r.full),`<bdi dir="ltr">${ionH(cs,0,unitN(cs,as)[0])} + ${ionH(as,1,unitN(cs,as)[1])} → ${molH(comp2(cs,as),'s',1)}</bdi>`,alt,'المعادلة الأيونية النهائية تحوي الأيونات المشاركة في التفاعل فقط، بعد حذف المتفرجة: '+S.map(sp).join(' و ')+'.']}
+SC.push({t:'تحدي المحاليل',s:'عشرة أسئلة تتغير في كل جولة · تصلح مسابقةً بين فريقين',h:()=>`
+<div class="card"><div class="row sb"><b id="cq"></b><b id="cp"></b></div><div class="pbar"><i id="cbar"></i></div></div>
+<div id="cg"></div><div class="row c"><button class="btn sun" id="cn" hidden>التالي ←</button></div>
+<div class="card tint"><h3>بطاقة الذائبية</h3>${SOLCARD}</div>`,
+ i:()=>{let qi,pts;
+  const ask=()=>{$('#cn').hidden=true;$('#cq').textContent=LI(`${qi+1} / 10`);$('#cp').textContent=`النقاط: ${pts}`;$('#cbar').style.width=qi*10+'%';put('#cg',MCQ(genQ()))};
+  const start=()=>{qi=0;pts=0;ask()};
+  $('#cg').addEventListener('answered',e=>{pts+=e.detail.ok;$('#cp').textContent=`النقاط: ${pts}`;$('#cn').hidden=false;$('#cn').textContent=qi<9?'التالي ←':'النتيجة'});
+  $('#cn').onclick=()=>{if(qi<0)return start();qi++;if(qi<10)return ask();$('#cbar').style.width='100%';put('#cg',`<div class="score">نتيجتك ${LI(pts+' / 10')} ${pts>=8?'⭐ ممتاز':pts>=6?'👍 جيد':'📘 راجع المحطات ثم العب جولة أخرى'}</div>`);if(pts>=8)award(5);qi=-1;$('#cn').textContent='↺ جولة جديدة'};
+  start()}});
+
+/* ================================================================
+   7) الخلاصة والتقويم
+   ================================================================ */
+const io=(s,neg,n)=>bd(ionH(s,neg,n||1,false));
+const QZ=[
+['المحلول المائي','في محلول كلوريد الصوديوم في الماء، ما المذيب وما المذاب؟','الماء مذيب، وكلوريد الصوديوم مذاب','الماء مذاب، وكلوريد الصوديوم مذيب','كلاهما مذيب','كلاهما مذاب','الماء هو المذيب دائمًا في المحاليل المائية، وهو أكبر مكونات المحلول.'],
+['الذوبان','أي المواد الآتية تذوب في الماء في صورة <b>جزيئات كاملة</b> لا أيونات؟','السكروز (سكر المائدة)',fb('NaCl'),fb('HCl'),fb('CuCl2'),'السكروز والإيثانول مركبان جزيئيان يذوبان جزيئات. أما HCl فيتأين، والمركبات الأيونية تتفكك.'],
+['التأين','ماذا ينتج عند ذوبان كلوريد الهيدروجين '+fb('HCl')+' في الماء؟',io('H',0)+' و '+io('Cl',1),'جزيئات '+fb('HCl')+' فقط',io('H',0)+' و '+io('OH',1),fb('H2')+' و '+fb('Cl2'),'HCl يتأين في الماء منتجًا أيونات الهيدروجين، لذلك يسمى محلوله حمض الهيدروكلوريك.'],
+['التفكك','ما الأيونات التي ينتجها ذوبان وحدة صيغة واحدة من '+fb('CuCl2')+'؟',io('Cu',0)+' واحد و '+io('Cl',1,2),io('Cu',0)+' واحد و '+io('Cl',1)+' واحد',io('Cu',0,2)+' و '+io('Cl',1),fb('Cu')+' و '+fb('Cl2'),'الرقم السفلي 2 يعني أيونَي كلوريد لكل أيون نحاس.'],
+['أنواع النواتج','ما النواتج الثلاثة التي تدل على حدوث تفاعل بين محلولين مائيين؟','راسب أو ماء أو غاز','ملح أو حمض أو قاعدة','عنصر أو مركب أو مخلوط','صلب أو سائل أو محلول','تفاعلات الإحلال المزدوج في المحاليل المائية تنتج راسبًا أو ماء أو غازًا.'],
+['الأيونات المتفرجة','ما الأيونات المتفرجة؟','أيونات توجد في طرفي المعادلة ولا تشارك في التفاعل','أيونات تكوّن الراسب','أيونات لا تذوب في الماء','أيونات شحنتها صفر','تبقى ذائبة كما هي، فتُحذف من طرفي المعادلة الأيونية الكاملة.'],
+['المعادلة الأيونية','ما المعادلة الأيونية النهائية لتفاعل '+bd(F('NaOH + CuCl2'))+'؟',netH(rxn(EXP[0])),netH(rxn(EXP[8])),`<bdi dir="ltr">${ionH('Na',0,1)} + ${ionH('Cl',1,1)} → ${molH('NaCl','s',1)}</bdi>`,eqH(rxn(EXP[0]).full),'أيونات النحاس والهيدروكسيد كوّنت الراسب، وأيونات الصوديوم والكلوريد متفرجة.'],
+['المعادلة الأيونية','ما المعادلة الأيونية النهائية لتفاعل نترات الباريوم مع كربونات الصوديوم؟',netH(rxn(EXP[1])),netH(rxn(EXP[0])),`<bdi dir="ltr">${ionH('Na',0,1)} + ${ionH('NO3',1,1)} → ${molH('NaNO3','s',1)}</bdi>`,eqH(rxn(EXP[1]).full),'مثال 4-3: الراسب كربونات الباريوم، والمتفرجان أيونا الصوديوم والنترات.'],
+['تكوّن الماء','ما المعادلة الأيونية النهائية لتفاعل أي حمض قوي مع هيدروكسيد فلز ذائب؟',netH(rxn(EXP[8])),netH(rxn(EXP[14])),`<bdi dir="ltr">${ionH('Na',0,1)} + ${ionH('Br',1,1)} → ${molH('NaBr','aq',1)}</bdi>`,netH(rxn(EXP[15])),'أيونات الهيدروجين مع أيونات الهيدروكسيد تكوّن الماء، وكل ما عداها متفرج.'],
+['تكوّن الغاز','ما المعادلة الأيونية النهائية لتفاعل حمض الهيدروكلوريك مع كبريتيد الصوديوم؟',netH(rxn(EXP[14])),netH(rxn(EXP[8])),`<bdi dir="ltr">${ionH('H',0,1)} + ${ionH('S',1,1)} → ${molH('HS','g',1)}</bdi>`,eqH(rxn(EXP[14]).full),'مثال 4-5: أيونا هيدروجين مع أيون كبريتيد واحد يكوّنان غاز كبريتيد الهيدروجين.'],
+['تكوّن الغاز','ما الغاز الذي يتصاعد عند خلط الخل مع صودا الخبز '+fb('NaHCO3')+'؟','ثاني أكسيد الكربون '+fb('CO2'),'الهيدروجين '+fb('H2'),'الأكسجين '+fb('O2'),'كبريتيد الهيدروجين '+fb('H2S'),'يتكوّن حمض الكربونيك ثم يتفكك فورًا إلى ماء وغاز CO₂.'],
+['التوقع','عند خلط محلولي فوسفات الأمونيوم وكبريتات الصوديوم لا يتكوّن راسب ولا غاز. ماذا نكتب؟','NR: لا يحدث تفاعل، فكل الأيونات متفرجة','معادلة أيونية نهائية فيها كل الأيونات','راسب من كبريتات الأمونيوم','ماء وغاز','تدريب 40: النواتج المحتملة كلها ذائبة، فتبقى الأيونات حرة.']];
+SC.push({t:'الخلاصة والتقويم',s:QZ.length+' سؤالًا من محطات الدرس كلها',h:()=>`
+<div class="card tint"><h3>ما وصلنا إليه</h3><p class="m0">• الماء هو المذيب في المحاليل المائية، والمواد التي تذوب فيه كثيرة.<br>• بعض المركبات الجزيئية تكوّن أيونات عندما تذوب (تتأين)، والمركبات الأيونية تتفكك أيوناتها.<br>• عند مزج محلولين قد تتفاعل أيوناتهما تفاعل إحلال مزدوج ينتج <b>راسبًا</b> أو <b>ماء</b> أو <b>غازًا</b>.<br>• <b>المعادلة الأيونية الكاملة</b> تبيّن كل الجسيمات في المحلول، و<b>المعادلة الأيونية النهائية</b> تبيّن المشاركة منها فقط بعد حذف <b>الأيونات المتفرجة</b>.</p></div>
+<div class="card"><div class="row sb"><b>اختبر فهمك</b><b id="zp">${LI('0 / '+QZ.length)}</b></div><div class="pbar"><i id="zbar"></i></div></div>
+<div id="zq" style="display:grid;gap:14px">${shuf(QZ).map((q,i)=>MCQ(q,i+1)).join('')}</div><div class="score" id="zr">أجب عن الأسئلة كلها لتظهر نتيجتك</div>`,
+ i:()=>{let n=0,s=0;$('#zq').addEventListener('answered',e=>{n++;s+=e.detail.ok;$('#zp').textContent=LI(`${s} / ${QZ.length}`);$('#zbar').style.width=n/QZ.length*100+'%';
+  if(n===QZ.length){put('#zr',`النتيجة: ${LI(s+' / '+QZ.length)} ${s===QZ.length?'🏆 إتقان كامل':s>=.8*QZ.length?'⭐ ممتاز':s>=.6*QZ.length?'👍 جيد':'📘 راجع المحطات وأعد المحاولة'}<div class="row c"><button class="btn" id="zre">↺ أعد الاختبار</button></div>`);if(s>=.8*QZ.length)award(6);$('#zre').onclick=()=>go(cur)}})}});
+
+/* ================= تشغيل ================= */
+initChrome();go(0);
+
+</script></body></html>

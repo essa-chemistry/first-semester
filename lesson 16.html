@@ -1,0 +1,429 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مختبر الرابطة الأيونية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap">
+<style>
+/* Layout: slim navy header band → ion pickers → bench (canvas stage + readout panel) → 8×8 formula grid */
+:root{
+  --bg:#eef2f7; --surface:#ffffff; --stage:#f7f9fc; --ink:#15213b; --muted:#5a6780; --line:#d5ddea; --soft:#e8eef7;
+  --band:#14213d; --band-ink:#eef3ff; --band-muted:#a9b6d3;
+  --cation:#c43f3a; --anion:#18798d; --electron:#dc8f0e; --core:#3456a3; --on-accent:#ffffff;
+  --display:"Cairo","Tajawal",system-ui,sans-serif;
+  --body:"Tajawal","Cairo",system-ui,sans-serif;
+  --chem:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1322; --surface:#141e33; --stage:#101a2d; --ink:#e3e9f5; --muted:#98a6c0; --line:#26324c; --soft:#1b2741;
+  --band:#090f1d; --band-ink:#e3e9f5; --band-muted:#8b9ab8;
+  --cation:#ff7d72; --anion:#4cc5d6; --electron:#ffbd4a; --core:#8eaeff; --on-accent:#0c1322; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1322; --surface:#141e33; --stage:#101a2d; --ink:#e3e9f5; --muted:#98a6c0; --line:#26324c; --soft:#1b2741;
+  --band:#090f1d; --band-ink:#e3e9f5; --band-muted:#8b9ab8;
+  --cation:#ff7d72; --anion:#4cc5d6; --electron:#ffbd4a; --core:#8eaeff; --on-accent:#0c1322; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.chem{font-family:var(--chem);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.chem sub,.chem sup{font-size:.62em;line-height:0}
+
+header.band{background:var(--band);color:var(--band-ink)}
+header.band .wrap{padding-block:22px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0;line-height:1.3}
+header.band p{margin:0;color:var(--band-muted);font-size:1rem}
+
+main.wrap{padding-block:22px 40px;display:grid;gap:22px}
+h2{font-family:var(--display);font-weight:700;font-size:1.15rem;margin:0;text-wrap:balance}
+.lbl{font-size:.82rem;color:var(--muted);font-weight:500}
+
+/* pickers */
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;min-width:0}
+.group header{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 4px 6px;cursor:pointer;display:grid;justify-items:center;gap:0;font:inherit;transition:border-color .15s,background .15s,transform .1s}
+.chip:hover{border-color:var(--muted)}
+.chip:active{transform:scale(.97)}
+.chip:focus-visible,.btn:focus-visible,.cell:focus-visible,input:focus-visible{outline:2.5px solid var(--electron);outline-offset:2px}
+.chip .chem{font-size:1.25rem;font-weight:600}
+.chip .nm{font-size:.78rem;color:var(--muted)}
+.g-c .chip[aria-pressed="true"]{border-color:var(--cation);background:color-mix(in srgb,var(--cation) 12%,var(--surface))}
+.g-a .chip[aria-pressed="true"]{border-color:var(--anion);background:color-mix(in srgb,var(--anion) 12%,var(--surface))}
+.g-c .chip[aria-pressed="true"] .chem{color:var(--cation)}
+.g-a .chip[aria-pressed="true"] .chem{color:var(--anion)}
+
+/* bench */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.cvwrap{position:relative;background:var(--stage)}
+canvas{display:block;width:100%}
+.steps{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0;list-style:none;margin:0}
+.steps li{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted);transition:background .2s,color .2s}
+.steps li.on{background:var(--ink);color:var(--surface)}
+.steps li b{font-family:var(--chem);font-weight:600;margin-inline-end:4px}
+.narr{margin:0;padding:10px 14px 0;min-height:3.4em;font-size:.98rem}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px 14px}
+.btn{appearance:none;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--ink);color:var(--surface)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn svg{width:16px;height:16px;fill:currentColor}
+input[type=range]{flex:1 1 180px;min-width:140px;accent-color:var(--electron)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-size:.9rem;color:var(--muted)}
+.toggles label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+
+/* readout */
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.formula{font-family:var(--chem);font-weight:700;font-size:2.6rem;line-height:1.1;text-align:center;direction:ltr}
+.formula sub{font-size:.55em}
+.cname{text-align:center;font-family:var(--display);font-weight:700;font-size:1.15rem;margin-top:-6px}
+.cross{background:var(--stage);border:1px dashed var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;justify-items:center}
+.cross .row{display:flex;align-items:center;gap:10px;direction:ltr;font-family:var(--chem);font-size:1.25rem;font-weight:600}
+.cross .ic{color:var(--cation)} .cross .ia{color:var(--anion)}
+.cross .sum{font-family:var(--chem);font-size:.95rem;color:var(--muted);direction:ltr}
+.facts{display:grid;gap:4px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-block:5px}
+.facts dt{color:var(--muted);font-size:.9rem}
+.facts dd{margin:0;font-weight:700;text-align:left}
+table.cfg{width:100%;border-collapse:collapse;font-size:.9rem}
+table.cfg th{font-weight:500;color:var(--muted);font-size:.78rem;text-align:right;padding:4px 4px}
+table.cfg td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+table.cfg td.sp{font-weight:700}
+.note{background:color-mix(in srgb,var(--electron) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--electron) 45%,var(--line));border-radius:10px;padding:10px 12px;font-size:.9rem}
+
+/* grid */
+.gridsec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.gridsec header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.gridsec header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.tscroll{overflow-x:auto}
+table.fg{border-collapse:separate;border-spacing:4px;min-width:640px;width:100%}
+table.fg th{font-weight:500;font-size:.8rem;color:var(--muted);padding:4px;text-align:center}
+table.fg th .chem{font-size:1.05rem;font-weight:600;display:block}
+table.fg thead th .chem{color:var(--anion)}
+table.fg tbody th .chem{color:var(--cation)}
+.cell{appearance:none;width:100%;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;padding:9px 2px;cursor:pointer;font-family:var(--chem);font-weight:600;font-size:1rem;position:relative}
+.cell:hover{border-color:var(--muted)}
+.cell.cur{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.cell.cov{border-style:dashed}
+.quiz .cell:not(.shown):not(.cur) .f{visibility:hidden}
+.quiz .cell:not(.shown):not(.cur)::after{content:"؟";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-family:var(--body)}
+.legend{font-size:.82rem;color:var(--muted)}
+
+@media (max-width:900px){.bench{grid-template-columns:1fr}}
+@media (max-width:680px){.pickers{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>مختبر الرابطة الأيونية</h1>
+  <p>اختر أيونًا موجبًا وأيونًا سالبًا، ثم شاهد انتقال الإلكترونات وتكوّن المركب.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="pickers">
+    <div class="group g-c"><header><span class="dot" style="background:var(--cation)"></span><h2>الأيونات الموجبة</h2></header><div class="chips" id="pc"></div></div>
+    <div class="group g-a"><header><span class="dot" style="background:var(--anion)"></span><h2>الأيونات السالبة</h2></header><div class="chips" id="pa"></div></div>
+  </section>
+
+  <section class="bench">
+    <div class="stage">
+      <ol class="steps" id="steps">
+        <li><b>1</b>ذرات متعادلة</li><li><b>2</b>انتقال الإلكترونات</li><li><b>3</b>تكوّن الأيونات</li><li><b>4</b>التجاذب والرابطة</li>
+      </ol>
+      <p class="narr" id="narr"></p>
+      <div class="cvwrap" id="cvwrap"><canvas id="cv" aria-label="نموذج بور لانتقال الإلكترونات وتكوّن الرابطة الأيونية"></canvas></div>
+      <div class="ctrls">
+        <button class="btn primary" id="play" type="button"></button>
+        <button class="btn ghost" id="reset" type="button"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>إعادة</button>
+        <input type="range" id="tl" min="0" max="1000" value="0" aria-label="مراحل التفاعل">
+        <div class="toggles">
+          <label><input type="checkbox" id="tLab" checked>الرموز والشحنات</label>
+          <label><input type="checkbox" id="tHi" checked>تمييز الإلكترونات المنتقلة</label>
+          <label><input type="checkbox" id="tZ" checked>عدد البروتونات في النواة</label>
+        </div>
+      </div>
+    </div>
+    <aside class="readout" id="ro"></aside>
+  </section>
+
+  <section class="gridsec">
+    <header>
+      <div><h2>جدول صيغ المركبات</h2><p>اضغط أي خلية لعرض المركب في المحاكاة.</p></div>
+      <label class="lbl" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:.92rem"><input type="checkbox" id="quiz">وضع التدريب (إخفاء الصيغ)</label>
+    </header>
+    <div class="tscroll"><table class="fg" id="fg"></table></div>
+    <div class="legend">الخلايا ذات الإطار المتقطع: مركبات الهيدروجين مع اللافلزات، وهي جزيئات تساهمية.</div>
+  </section>
+</main>
+
+<script>
+const CATIONS=[
+ {s:'H',el:'الهيدروجين',z:1,c:1,sh:[1]},
+ {s:'Li',el:'الليثيوم',z:3,c:1,sh:[2,1]},
+ {s:'Na',el:'الصوديوم',z:11,c:1,sh:[2,8,1]},
+ {s:'K',el:'البوتاسيوم',z:19,c:1,sh:[2,8,8,1]},
+ {s:'Be',el:'البريليوم',z:4,c:2,sh:[2,2]},
+ {s:'Mg',el:'المغنيزيوم',z:12,c:2,sh:[2,8,2]},
+ {s:'Ca',el:'الكالسيوم',z:20,c:2,sh:[2,8,8,2]},
+ {s:'Ba',el:'الباريوم',z:56,c:2,sh:[2,8,18,18,8,2]},
+ {s:'Al',el:'الألومنيوم',z:13,c:3,sh:[2,8,3]}];
+const ANIONS=[
+ {s:'O',el:'الأكسجين',ion:'أكسيد',z:8,c:2,sh:[2,6]},
+ {s:'S',el:'الكبريت',ion:'كبريتيد',z:16,c:2,sh:[2,8,6]},
+ {s:'F',el:'الفلور',ion:'فلوريد',z:9,c:1,sh:[2,7]},
+ {s:'Cl',el:'الكلور',ion:'كلوريد',z:17,c:1,sh:[2,8,7]},
+ {s:'Br',el:'البروم',ion:'بروميد',z:35,c:1,sh:[2,8,18,7]},
+ {s:'I',el:'اليود',ion:'يوديد',z:53,c:1,sh:[2,8,18,18,7]},
+ {s:'N',el:'النيتروجين',ion:'نتريد',z:7,c:3,sh:[2,5]},
+ {s:'P',el:'الفوسفور',ion:'فوسفيد',z:15,c:3,sh:[2,8,5]}];
+const HNAMES={O:'الماء',S:'كبريتيد الهيدروجين',F:'فلوريد الهيدروجين',Cl:'كلوريد الهيدروجين',Br:'بروميد الهيدروجين',I:'يوديد الهيدروجين',N:'الأمونيا',P:'الفوسفين'};
+const NOBLE={0:'—',2:'He',10:'Ne',18:'Ar',36:'Kr',54:'Xe'};
+const NOM={1:'إلكترون واحد',2:'إلكترونان',3:'ثلاثة إلكترونات'};
+const ACC={1:'إلكترونًا واحدًا',2:'إلكترونين',3:'ثلاثة إلكترونات'};
+
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const chg=(c,s)=>c===1?s:c+s;
+const ionH=(s,c,sg)=>`<span class="chem">${s}<sup>${chg(c,sg)}</sup></span>`;
+function info(ci,ai){
+  const C=CATIONS[ci],A=ANIONS[ai],l=C.c*A.c/gcd(C.c,A.c),nC=l/C.c,nA=l/A.c;
+  let f=C.s+(nC>1?`<sub>${nC}</sub>`:'')+A.s+(nA>1?`<sub>${nA}</sub>`:'');
+  let name=A.ion+' '+C.el;
+  if(C.s==='H'){name=HNAMES[A.s];if(A.s==='N'||A.s==='P')f=A.s+'H<sub>3</sub>';}
+  return {C,A,l,nC,nA,f,name,cov:C.s==='H'};
+}
+
+/* ---------- state ---------- */
+let ci=2, ai=3, T=0, playing=false;
+const TMAX=2.2, SPEED=0.42;
+const $=id=>document.getElementById(id);
+const cv=$('cv'), cvwrap=$('cvwrap');
+let M=null, fit={s:1,ox:0,oy:0}, dpr=1;
+
+/* ---------- geometry ---------- */
+const R0=14, DR=20, shellR=n=>R0+n*DR;
+function rowLayout(radii,gap){
+  const xs=[0];for(let i=1;i<radii.length;i++)xs.push(xs[i-1]+radii[i-1]+radii[i]+gap);
+  const mid=((xs[0]-radii[0])+(xs[xs.length-1]+radii[radii.length-1]))/2;
+  return xs.map(x=>({x:x-mid,y:0}));
+}
+function layout(nC,nA,rc,ra,gap){
+  if(nC===1&&nA===1){const p=rowLayout([rc,ra],gap);return {c:[p[0]],a:[p[1]],two:false};}
+  if(nC===1&&nA===2){const p=rowLayout([ra,rc,ra],gap);return {c:[p[1]],a:[p[0],p[2]],two:false};}
+  if(nC===2&&nA===1){const p=rowLayout([rc,ra,rc],gap);return {c:[p[0],p[2]],a:[p[1]],two:false};}
+  const s=Math.max(2*rc,2*ra)+gap, need=rc+ra+gap;
+  const row=n=>n===1?[0]:n===2?[-s/2,s/2]:[-s,0,s];
+  const off=Math.abs(nC-nA)===1?s/2:0;
+  const dy=Math.max(Math.sqrt(Math.max(need*need-off*off,0)),(rc+ra)*0.75);
+  const c=row(nC).map(x=>({x,y:-dy/2}));
+  const a=row(nA).map(x=>({x,y:dy/2}));
+  return {c,a,two:true};
+}
+const angDiff=(a,b)=>{let d=Math.abs(a-b)%(2*Math.PI);return d>Math.PI?2*Math.PI-d:d};
+
+function build(){
+  const I=info(ci,ai), {C,A,nC,nA}=I;
+  const ionC=C.sh.slice(0,-1), ionA=A.sh.slice(); ionA[ionA.length-1]+=A.c;
+  const rcN=shellR(C.sh.length), raN=shellR(A.sh.length);
+  const rcI=ionC.length?shellR(ionC.length):18, raI=shellR(ionA.length);
+  const LA=layout(nC,nA,rcN,raN,72), LB=layout(nC,nA,rcI,raI,10);
+  const cats=LA.c.map((p,i)=>({pA:p,pB:LB.c[i],tr:[]}));
+  const ans=LA.a.map((p,i)=>({pA:p,pB:LB.a[i],tr:[],free:[0,1,2,3,4,5,6,7]}));
+  const cEl=[],aSl=[];
+  for(let i=0;i<nC;i++)for(let k=0;k<C.c;k++)cEl.push(i);
+  for(let j=0;j<nA;j++)for(let m=0;m<A.c;m++)aSl.push(j);
+  const tr=cEl.map((c,t)=>({c,a:aSl[t]}));
+  tr.forEach(t=>{cats[t.c].tr.push(t);ans[t.a].tr.push(t)});
+  // cation valence angles: point toward target
+  cats.forEach(c=>{
+    c.tr.forEach((t,k)=>{
+      const a=ans[t.a].pA, base=Math.atan2(a.y-c.pA.y,a.x-c.pA.x);
+      const same=c.tr.filter(u=>u.a===t.a);
+      const idx=same.indexOf(t), sp=same.length>2?0.6:0.9;
+      t.angC = base+(idx-(same.length-1)/2)*sp;
+    });
+  });
+  // anion receiving slots: nearest free slot toward donor
+  ans.forEach(a=>{
+    a.tr.forEach(t=>{
+      const c=cats[t.c].pA, dir=Math.atan2(c.y-a.pA.y,c.x-a.pA.x);
+      let best=a.free[0],bd=9;
+      a.free.forEach(m=>{const d=angDiff(m*Math.PI/4,dir);if(d<bd-1e-6){bd=d;best=m}});
+      a.free=a.free.filter(m=>m!==best);t.angA=best*Math.PI/4;
+    });
+    a.own=a.free.map(m=>m*Math.PI/4);
+  });
+  M={I,C,A,ionC,ionA,rcN,raN,rcI,raI,cats,ans,tr,two:LA.two};
+  computeFit();
+}
+
+function computeFit(){
+  if(!M)return;
+  const W=cv.clientWidth, H=cv.clientHeight; if(!W)return;
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9, room=48;
+  const add=(p,r,below)=>{x0=Math.min(x0,p.x-r);x1=Math.max(x1,p.x+r);
+    y0=Math.min(y0,p.y-r-(below?0:room));y1=Math.max(y1,p.y+r+(below?room:0));};
+  M.cats.forEach(c=>add(c.pA,M.rcN,false));
+  M.ans.forEach(a=>add(a.pA,M.raN,M.two));
+  const s=Math.min(W*0.94/(x1-x0),H*0.92/(y1-y0),1.55);
+  fit={s,ox:W/2-s*(x0+x1)/2,oy:H/2-s*(y0+y1)/2};
+}
+
+/* ---------- drawing ---------- */
+const clamp=v=>v<0?0:v>1?1:v;
+const ease=v=>v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+function rgba(hex,a){hex=hex.trim();if(hex[0]!=='#')return hex;let h=hex.slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');
+  const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+function colors(){const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();
+  return {stage:g('--stage'),ink:g('--ink'),muted:g('--muted'),cat:g('--cation'),an:g('--anion'),el:g('--electron'),core:g('--core'),on:g('--on-accent')};}
+
+function draw(){
+  if(!M)return;
+  const ctx=cv.getContext('2d'), col=colors(), s=fit.s;
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=col.stage;ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.setTransform(dpr*s,0,0,dpr*s,dpr*fit.ox,dpr*fit.oy);
+  const showLab=$('tLab').checked, hi=$('tHi').checked, showZ=$('tZ').checked;
+  const eR=Math.max(5,3.3/s), nR=Math.max(14,10.5/s), lw=1.25/s;
+  const n=M.tr.length, st=0.45, span=1+(n-1)*st, p1=clamp(T), e2=ease(clamp((T-1.2)/1));
+  M.tr.forEach((t,i)=>{t.l=ease(clamp(p1*span-i*st))});
+  M.cats.forEach(c=>{c.p={x:lerp(c.pA.x,c.pB.x,e2),y:lerp(c.pA.y,c.pB.y,e2)};
+    c.dep=c.tr.reduce((a,t)=>a+t.l,0)/c.tr.length; c.q=clamp((Math.min(...c.tr.map(t=>t.l))-.8)/.2);});
+  M.ans.forEach(a=>{a.p={x:lerp(a.pA.x,a.pB.x,e2),y:lerp(a.pA.y,a.pB.y,e2)};
+    a.q=clamp((Math.min(...a.tr.map(t=>t.l))-.8)/.2);});
+  const C=M.C, A=M.A, nCsh=C.sh.length, nAsh=A.sh.length;
+
+  const ring=(p,r,color,alpha,dash)=>{ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=lw;
+    if(dash)ctx.setLineDash([5/s,4/s]);ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.stroke();ctx.restore();};
+  const dot=(x,y,color,alpha=1)=>{ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,eR,0,7);ctx.fill();ctx.globalAlpha=1;};
+  const shellDots=(p,shells,color)=>shells.forEach((cnt,si)=>{const r=shellR(si+1);
+    for(let i=0;i<cnt;i++){const a=-Math.PI/2+si*0.5+i*2*Math.PI/cnt;dot(p.x+r*Math.cos(a),p.y+r*Math.sin(a),color)}});
+  const nucleus=(p,z,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,nR,0,7);ctx.fill();
+    if(showZ){ctx.fillStyle=col.on;ctx.font=`700 ${Math.max(11,8.5/s)}px "IBM Plex Sans",Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+'+z,p.x,p.y+0.5/s);}};
+  const label=(p,r,sym,c,sign,q,below,color)=>{
+    if(!showLab)return;const f=Math.max(22,15/s);
+    ctx.font=`600 ${f}px "IBM Plex Sans",Arial`;ctx.textAlign='center';ctx.textBaseline='middle';
+    const y=below?p.y+r+f*0.85:p.y-r-f*0.85;ctx.fillStyle=color;ctx.fillText(sym,p.x,y);
+    if(q>0){const w=ctx.measureText(sym).width;ctx.globalAlpha=q;ctx.font=`700 ${f*0.62}px "IBM Plex Sans",Arial`;ctx.textAlign='left';
+      ctx.fillText(chg(c,sign),p.x+w/2+2/s,y-f*0.38);ctx.globalAlpha=1;}};
+  ctx.direction='ltr';
+
+  // halos for formed ions
+  M.cats.forEach(c=>{if(c.q>0){const r=lerp(M.rcN,M.rcI,c.dep);ctx.fillStyle=rgba(col.cat,0.10*c.q);ctx.beginPath();ctx.arc(c.p.x,c.p.y,r+8,0,7);ctx.fill();}});
+  M.ans.forEach(a=>{if(a.q>0){ctx.fillStyle=rgba(col.an,0.10*a.q);ctx.beginPath();ctx.arc(a.p.x,a.p.y,M.raN+8,0,7);ctx.fill();}});
+
+  // cations
+  M.cats.forEach(c=>{
+    for(let k=1;k<nCsh;k++)ring(c.p,shellR(k),col.muted,.55,false);
+    ring(c.p,shellR(nCsh),col.muted,.55*(1-c.dep),c.dep>0);
+    shellDots(c.p,M.ionC,col.core);
+    nucleus(c.p,C.z,col.cat);
+    label(c.p,lerp(M.rcN,M.rcI,c.dep),C.s,C.c,'+',c.q,false,col.cat);
+  });
+  // anions
+  M.ans.forEach(a=>{
+    for(let k=1;k<=nAsh;k++)ring(a.p,shellR(k),col.muted,.55,false);
+    shellDots(a.p,A.sh.slice(0,-1),col.core);
+    const rv=shellR(nAsh);
+    a.own.forEach(ang=>dot(a.p.x+rv*Math.cos(ang),a.p.y+rv*Math.sin(ang),col.core));
+    if(hi)a.tr.forEach(t=>{if(t.l<1){ctx.save();ctx.globalAlpha=.7*(1-t.l);ctx.strokeStyle=col.el;ctx.lineWidth=lw*1.2;ctx.setLineDash([2.5/s,2.5/s]);
+      ctx.beginPath();ctx.arc(a.p.x+rv*Math.cos(t.angA),a.p.y+rv*Math.sin(t.angA),eR,0,7);ctx.stroke();ctx.restore();}});
+    nucleus(a.p,A.z,col.an);
+    label(a.p,M.raN,A.s,A.c,'−',a.q,M.two,col.an);
+  });
+  // transferred electrons
+  const rc=shellR(nCsh), ra=shellR(nAsh);
+  M.tr.forEach(t=>{
+    const c=M.cats[t.c].p, a=M.ans[t.a].p;
+    const S={x:c.x+rc*Math.cos(t.angC),y:c.y+rc*Math.sin(t.angC)}, E={x:a.x+ra*Math.cos(t.angA),y:a.y+ra*Math.sin(t.angA)};
+    const dx=E.x-S.x, dy=E.y-S.y, L=Math.hypot(dx,dy)||1, bulge=Math.sin(Math.PI*t.l)*Math.min(26,L*0.12);
+    const x=lerp(S.x,E.x,t.l)+(-dy/L)*bulge, y=lerp(S.y,E.y,t.l)+(dx/L)*bulge;
+    if(hi&&t.l>0&&t.l<1){ctx.save();ctx.globalAlpha=.35;ctx.strokeStyle=col.el;ctx.lineWidth=lw;ctx.setLineDash([3/s,4/s]);
+      ctx.beginPath();ctx.moveTo(S.x,S.y);ctx.lineTo(x,y);ctx.stroke();ctx.restore();}
+    dot(x,y,hi?col.el:col.core);
+  });
+}
+
+/* ---------- UI ---------- */
+const cfg=a=>a.length?`<span class="chem">${a.join(', ')}</span>`:'<span class="lbl">لا إلكترونات</span>';
+function renderReadout(){
+  const I=M.I,{C,A,nC,nA,l}=I;
+  const eC=C.z-C.c, eA=A.z+A.c;
+  $('ro').innerHTML=`
+   <div class="formula">${I.f}</div>
+   <div class="cname">${I.name}</div>
+   <div class="cross">
+     <span class="lbl">تبادل الشحنات (المقص)</span>
+     <div class="row"><span class="ic">${C.s}<sup>${chg(C.c,'+')}</sup></span><span class="ia">${A.s}<sup>${chg(A.c,'−')}</sup></span><span>→</span><span>${C.s}${nC>1?`<sub>${nC}</sub>`:''}${A.s}${nA>1?`<sub>${nA}</sub>`:''}</span></div>
+     <div class="sum">${nC}(+${C.c}) + ${nA}(−${A.c}) = 0</div>
+   </div>
+   <dl class="facts">
+     <div><dt>عدد أيونات ${ionH(C.s,C.c,'+')}</dt><dd>${nC}</dd></div>
+     <div><dt>عدد أيونات ${ionH(A.s,A.c,'−')}</dt><dd>${nA}</dd></div>
+     <div><dt>الإلكترونات المنتقلة</dt><dd>${l}</dd></div>
+   </dl>
+   <table class="cfg">
+     <thead><tr><th></th><th>توزيع الذرة</th><th>توزيع الأيون</th><th>يشبه</th></tr></thead>
+     <tbody>
+      <tr><td class="sp" style="color:var(--cation)">${C.el}</td><td>${cfg(C.sh)}</td><td>${cfg(M.ionC)}</td><td><span class="chem">${NOBLE[eC]}</span></td></tr>
+      <tr><td class="sp" style="color:var(--anion)">${A.el}</td><td>${cfg(A.sh)}</td><td>${cfg(M.ionA)}</td><td><span class="chem">${NOBLE[eA]}</span></td></tr>
+     </tbody>
+   </table>
+   ${I.cov?`<div class="note"><b>تنبيه:</b> الهيدروجين لا فلز، لذلك ${I.name} جزيء تساهمي تتشارك فيه الذرات الإلكترونات ولا تنتقل كليًا. تعرض المحاكاة انتقال الإلكترون لتوضيح النسبة وكتابة الصيغة فقط.${(A.s==='N'||A.s==='P')?` تُكتب الصيغة عادةً <span class="chem">${A.s}H<sub>3</sub></span>.`:''}</div>`:''}`;
+}
+function narrate(){
+  const {C,A,l}=M.I; let step, html;
+  const cI=ionH(C.s,C.c,'+'), aI=ionH(A.s,A.c,'−');
+  if(T<0.02){step=0;html=`ذرة ${C.el} لديها ${NOM[C.c]} في غلاف التكافؤ، وذرة ${A.el} تحتاج ${ACC[A.c]} لتكمل غلافها بثمانية إلكترونات.`;}
+  else if(T<1){step=1;html=`تنتقل إلكترونات التكافؤ من ذرات ${C.el} إلى ذرات ${A.el}. مجموع الإلكترونات المنتقلة: ${l}.`;}
+  else if(T<1.2){step=2;html=`تكوّن الأيون الموجب ${cI} والأيون السالب ${aI}، ولكل منهما توزيع إلكتروني مستقر يشبه الغاز النبيل.`;}
+  else if(T<TMAX-0.01){step=3;html=`تتجاذب الأيونات المختلفة في الشحنة بقوة كهروستاتيكية فتقترب من بعضها.`;}
+  else{step=3;html=`تكوّن المركب الأيوني <span class="chem">${M.I.f}</span> (${M.I.name})، ومجموع الشحنات فيه يساوي صفرًا.`;}
+  $('narr').innerHTML=html;
+  [...$('steps').children].forEach((li,i)=>li.classList.toggle('on',i===step));
+}
+const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>', ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+function updPlay(){$('play').innerHTML=playing?ICON_PAUSE+'إيقاف':ICON_PLAY+(T>=TMAX?'أعد التشغيل':'تشغيل');}
+function frame(){$('tl').value=Math.round(T/TMAX*1000);draw();narrate();updPlay();}
+
+let last=0;
+function tick(ts){if(!playing)return;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
+  T=Math.min(TMAX,T+dt*SPEED);if(T>=TMAX)playing=false;frame();if(playing)requestAnimationFrame(tick);}
+$('play').onclick=()=>{if(playing){playing=false;updPlay();return;}if(T>=TMAX)T=0;playing=true;last=0;requestAnimationFrame(tick);updPlay();};
+$('reset').onclick=()=>{playing=false;T=0;frame();};
+$('tl').oninput=e=>{playing=false;T=e.target.value/1000*TMAX;frame();};
+['tLab','tHi','tZ'].forEach(id=>$(id).onchange=draw);
+
+function select(c,a){
+  ci=c;ai=a;playing=false;T=0;build();renderReadout();frame();
+  document.querySelectorAll('#pc .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===ci));
+  document.querySelectorAll('#pa .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===ai));
+  document.querySelectorAll('.cell').forEach(b=>{const on=+b.dataset.c===ci&&+b.dataset.a===ai;b.classList.toggle('cur',on);if(on)b.classList.add('shown')});
+}
+
+// pickers
+$('pc').innerHTML=CATIONS.map((x,i)=>`<button class="chip" type="button" id="pc${i}" aria-pressed="false">${ionH(x.s,x.c,'+')}<span class="nm">${x.el}</span></button>`).join('');
+$('pa').innerHTML=ANIONS.map((x,i)=>`<button class="chip" type="button" id="pa${i}" aria-pressed="false">${ionH(x.s,x.c,'−')}<span class="nm">${x.ion}</span></button>`).join('');
+document.querySelectorAll('#pc .chip').forEach((b,i)=>b.onclick=()=>select(i,ai));
+document.querySelectorAll('#pa .chip').forEach((b,i)=>b.onclick=()=>select(ci,i));
+
+// grid
+$('fg').innerHTML=`<thead><tr><th></th>${ANIONS.map(x=>`<th>${ionH(x.s,x.c,'−')}${x.ion}</th>`).join('')}</tr></thead><tbody>${
+  CATIONS.map((c,i)=>`<tr><th>${ionH(c.s,c.c,'+')}${c.el}</th>${ANIONS.map((a,j)=>{const I=info(i,j);
+    return `<td><button class="cell${I.cov?' cov':''}" type="button" id="cell${i}-${j}" data-c="${i}" data-a="${j}" aria-label="${I.name}"><span class="f chem">${I.f}</span></button></td>`}).join('')}</tr>`).join('')}</tbody>`;
+document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{select(+b.dataset.c,+b.dataset.a);cvwrap.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});});
+$('quiz').onchange=e=>{$('fg').classList.toggle('quiz',e.target.checked);document.querySelectorAll('.cell').forEach(b=>b.classList.remove('shown'));};
+
+// sizing
+function resize(){const w=cvwrap.clientWidth;if(!w)return;dpr=window.devicePixelRatio||1;
+  const h=Math.round(w*(w<560?0.92:0.56));cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);computeFit();draw();}
+new ResizeObserver(resize).observe(cvwrap);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+
+select(ci,ai);resize();
+</script>
+
+</body></html>
